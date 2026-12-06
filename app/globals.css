@@ -7,7 +7,7 @@
   --color-primary-900: #756c00;
   --color-primary-800: #a39600;
   --color-primary-700: #d1c000;
-  --color-primary: #fbe400;
+  --color-primary: var(--theme-accent, #fbe400);
   --color-primary-500: #ffee2e;
   --color-primary-400: #fff15c;
   --color-primary-300: #fff58a;
@@ -15,7 +15,7 @@
   --color-primary-100: #fffde6;
   --color-primary-50: #fffef2;
 
-  --color-dark: #121212;
+  --color-dark: var(--theme-bg, #121212);
   --color-light: #fafafa;
   --color-neutral: #d4d4d4;
 
@@ -138,6 +138,56 @@
   }
 }
 
+/* Multi-theme CSS Variables */
+:root,
+[data-theme="dark"] {
+  --theme-bg: #0c0c0e;
+  --theme-surface: #16161a;
+  --theme-accent: #fbe400;
+  --theme-border: #262626;
+  --theme-text: #fafafa;
+}
+
+[data-theme="light"] {
+  --theme-bg: #fafafa;
+  --theme-surface: #ffffff;
+  --theme-accent: #d97706;
+  --theme-border: #e5e5e5;
+  --theme-text: #171717;
+}
+
+[data-theme="green"] {
+  --theme-bg: #06130e;
+  --theme-surface: #0d2118;
+  --theme-accent: #10b981;
+  --theme-border: #173a2b;
+  --theme-text: #ecfdf5;
+}
+
+[data-theme="blue"] {
+  --theme-bg: #06101f;
+  --theme-surface: #0d1d36;
+  --theme-accent: #38bdf8;
+  --theme-border: #1a3357;
+  --theme-text: #f0f9ff;
+}
+
+[data-theme="brown"] {
+  --theme-bg: #16110d;
+  --theme-surface: #231b15;
+  --theme-accent: #f59e0b;
+  --theme-border: #3a2d22;
+  --theme-text: #fef3c7;
+}
+
+[data-theme="pink"] {
+  --theme-bg: #170914;
+  --theme-surface: #241020;
+  --theme-accent: #f472b6;
+  --theme-border: #431d3a;
+  --theme-text: #fdf2f8;
+}
+
 @layer base {
   html,
   body {
@@ -146,13 +196,18 @@
   }
 
   body {
-    background-color: #fafafa;
-    color: #262626;
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+    transition:
+      background-color 0.35s ease,
+      color 0.25s ease;
   }
 
-  .dark body {
-    background-color: #121212;
-    color: #fafafa;
+  @media (min-width: 1024px) {
+    body.custom-cursor-enabled,
+    body.custom-cursor-enabled * {
+      cursor: none !important;
+    }
   }
 
   ::-webkit-scrollbar {
@@ -167,13 +222,8 @@
   ::-webkit-scrollbar-thumb {
     border-radius: 3px;
     border: 2px solid;
-    background-color: #525252;
-    border-color: #d4d4d4;
-  }
-
-  .dark ::-webkit-scrollbar-thumb {
-    background-color: #a3a3a3;
-    border-color: #262626;
+    background-color: var(--theme-accent);
+    border-color: var(--theme-border);
   }
 }
 

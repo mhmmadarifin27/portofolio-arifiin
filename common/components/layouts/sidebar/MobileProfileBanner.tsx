@@ -20,22 +20,22 @@ import AnimatedBanner from "../../elements/AnimatedBanner";
 const MOBILE_SOCIALS = [
   {
     name: "GitHub",
-    href: "https://github.com/satriabahari",
+    href: "https://github.com/mhmmadarifin27",
     icon: <GithubIcon size={19} />,
   },
   {
     name: "LinkedIn",
-    href: "https://www.linkedin.com/in/satria-bahari/",
+    href: "https://www.linkedin.com/in/arifin27/",
     icon: <LinkedinIcon size={19} />,
   },
   {
     name: "Email",
-    href: "mailto:satriaabaharii@gmail.com",
+    href: "mailto:mhmmadaarifin27@gmail.com",
     icon: <MailIcon size={21} />,
   },
   {
     name: "Instagram",
-    href: "https://www.instagram.com/satriabaharii_/",
+    href: "https://www.instagram.com/m_arifiin27/",
     icon: <InstagramIcon size={18} />,
   },
   {
@@ -104,7 +104,7 @@ const MobileProfileBanner = () => {
         </div>
 
         {/* Bio Intro Paragraph */}
-        <p className="mt-4 text-sm leading-6 text-neutral-600 dark:text-neutral-300">
+        <p className="mt-4 text-justify text-sm leading-6 text-neutral-600 dark:text-neutral-300">
           {tHome("resume.paragraph_1")}
         </p>
       </div>

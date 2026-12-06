@@ -9,11 +9,66 @@ import React, {
   useState,
 } from "react";
 
-type Theme = "light" | "dark";
+export type ThemeId = "dark" | "light" | "green" | "blue" | "brown" | "pink";
+
+export interface ThemeMeta {
+  id: ThemeId;
+  name: string;
+  swatch: string;
+  accent: string;
+  isDark: boolean;
+}
+
+export const THEMES: ThemeMeta[] = [
+  {
+    id: "dark",
+    name: "Hitam",
+    swatch: "#171717",
+    accent: "#fbe400",
+    isDark: true,
+  },
+  {
+    id: "light",
+    name: "Putih",
+    swatch: "#f5f5f5",
+    accent: "#d97706",
+    isDark: false,
+  },
+  {
+    id: "green",
+    name: "Hijau",
+    swatch: "#10b981",
+    accent: "#10b981",
+    isDark: true,
+  },
+  {
+    id: "blue",
+    name: "Biru",
+    swatch: "#38bdf8",
+    accent: "#38bdf8",
+    isDark: true,
+  },
+  {
+    id: "brown",
+    name: "Coklat",
+    swatch: "#b45309",
+    accent: "#f59e0b",
+    isDark: true,
+  },
+  {
+    id: "pink",
+    name: "Pink",
+    swatch: "#f472b6",
+    accent: "#f472b6",
+    isDark: true,
+  },
+];
+
+const VALID_THEMES = new Set<ThemeId>(THEMES.map((t) => t.id));
 
 interface ThemeContextValue {
-  theme: Theme;
-  resolvedTheme: Theme;
+  theme: ThemeId;
+  resolvedTheme: "light" | "dark";
   setTheme: (theme: string) => void;
 }
 
@@ -32,19 +87,22 @@ export default function ThemeProviderContext({
 }: {
   children: ReactNode;
 }) {
-  const [theme, setThemeState] = useState<Theme>("dark");
+  const [theme, setThemeState] = useState<ThemeId>("dark");
 
-  const applyTheme = useCallback((nextTheme: Theme) => {
+  const applyTheme = useCallback((nextTheme: ThemeId) => {
     const root = document.documentElement;
+    const isLight = nextTheme === "light";
+    root.setAttribute("data-theme", nextTheme);
     root.classList.remove("light", "dark");
-    root.classList.add(nextTheme);
-    root.style.colorScheme = nextTheme;
+    root.classList.add(isLight ? "light" : "dark");
+    root.style.colorScheme = isLight ? "light" : "dark";
   }, []);
 
   useEffect(() => {
     try {
-      const stored = window.localStorage.getItem("theme");
-      const initial: Theme = stored === "light" ? "light" : "dark";
+      const stored = window.localStorage.getItem("theme") as ThemeId | null;
+      const initial: ThemeId =
+        stored && VALID_THEMES.has(stored) ? stored : "dark";
       setThemeState(initial);
       applyTheme(initial);
     } catch {
@@ -54,7 +112,9 @@ export default function ThemeProviderContext({
 
   const setTheme = useCallback(
     (next: string) => {
-      const normalized: Theme = next === "light" ? "light" : "dark";
+      const normalized: ThemeId = VALID_THEMES.has(next as ThemeId)
+        ? (next as ThemeId)
+        : "dark";
       setThemeState(normalized);
       applyTheme(normalized);
       try {
@@ -70,7 +130,7 @@ export default function ThemeProviderContext({
     <ThemeContext.Provider
       value={{
         theme,
-        resolvedTheme: theme,
+        resolvedTheme: theme === "light" ? "light" : "dark",
         setTheme,
       }}
     >

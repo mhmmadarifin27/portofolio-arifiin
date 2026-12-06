@@ -1,12 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import AOS from "aos";
-import "aos/dist/aos.css";
-import { useEffect } from "react";
-
 import Sidebar from "./sidebar";
-import FallingDotPattern from "../elements/FallingDotPattern";
+import ThemePatternBackground from "../elements/ThemePatternBackground";
+import CustomCursor from "../elements/CustomCursor";
 
 const Notif = dynamic(() => import("../elements/Notif"), { ssr: false });
 
@@ -15,20 +12,14 @@ interface LayoutsProps {
 }
 
 const Layouts = ({ children }: LayoutsProps) => {
-  useEffect(() => {
-    AOS.init({
-      duration: 800,
-      delay: 50,
-    });
-  }, []);
-
   return (
     <>
-      <FallingDotPattern />
-      <div className="relative z-10 mx-auto w-full max-w-7xl overflow-x-clip pb-24 lg:px-12 lg:pb-0">
-        <div className="mx-auto flex w-full flex-col lg:flex-row-reverse lg:justify-between lg:gap-5 lg:py-4">
+      <ThemePatternBackground />
+      <CustomCursor />
+      <div className="relative z-10 mx-auto w-full max-w-7xl overflow-x-clip pb-24 lg:px-10 lg:pb-0">
+        <div className="mx-auto flex w-full flex-col lg:flex-row-reverse lg:items-start lg:justify-between lg:gap-8 lg:py-4">
           <Sidebar />
-          <main className="w-full min-w-0 max-w-[854px] transition-all duration-300 lg:w-4/5">
+          <main className="w-full min-w-0 flex-1 transition-all duration-300">
             {children}
           </main>
         </div>

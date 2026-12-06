@@ -9,7 +9,8 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { MENU_ITEMS } from "@/common/constants/menu";
 import IntlToggle from "./IntlToggle";
-import ThemeToggle from "./ThemeToggle";
+import ThemePalettePicker from "./ThemePalettePicker";
+import SoundToggle from "./SoundToggle";
 
 const MobileNavbar = () => {
   const selectedLayoutSegment = useSelectedLayoutSegment();
@@ -27,8 +28,9 @@ const MobileNavbar = () => {
         transition={{ type: "spring", stiffness: 320, damping: 26 }}
         className="fixed right-3 top-3 z-50 flex items-center gap-1.5 rounded-full border border-neutral-300/70 bg-light/75 p-1 shadow-lg shadow-black/10 backdrop-blur-xl dark:border-neutral-700/70 dark:bg-neutral-900/75 dark:shadow-black/40"
       >
+        <SoundToggle compact />
         <IntlToggle />
-        <ThemeToggle />
+        <ThemePalettePicker compact align="right" />
       </motion.div>
 
       {/* Floating Bottom Spotlight / Lamp Dock Navbar */}

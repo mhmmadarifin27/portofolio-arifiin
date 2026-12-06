@@ -11,7 +11,7 @@ const Story = () => {
   ];
 
   return (
-    <section className="space-y-4 leading-7 text-neutral-800 dark:text-neutral-300">
+    <section className="space-y-4 text-justify leading-7 text-neutral-800 dark:text-neutral-300">
       {paragraphData.map((paragraph) => (
         <div key={paragraph.index}>
           {t(`resume.paragraph_${paragraph.index}`)}

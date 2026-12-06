@@ -6,6 +6,7 @@ import "../globals.css";
 
 import Layouts from "@/common/components/layouts";
 import ThemeProviderContext from "@/common/stores/theme";
+import SoundProvider from "@/common/stores/sound";
 import { METADATA } from "@/common/constants/metadata";
 import { inter } from "@/common/styles/fonts";
 import SkeletonThemeProvider from "@/SkeletonThemeProvider";
@@ -54,13 +55,20 @@ const RootLayout = async ({ children, params }: RootLayoutProps) => {
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className="dark" suppressHydrationWarning={true}>
+    <html
+      lang={locale}
+      className="dark"
+      data-theme="dark"
+      suppressHydrationWarning={true}
+    >
       <body className={inter.className}>
         <NextIntlClientProvider messages={messages} locale={locale}>
           <ThemeProviderContext>
-            <SkeletonThemeProvider>
-              <Layouts>{children}</Layouts>
-            </SkeletonThemeProvider>
+            <SoundProvider>
+              <SkeletonThemeProvider>
+                <Layouts>{children}</Layouts>
+              </SkeletonThemeProvider>
+            </SoundProvider>
           </ThemeProviderContext>
         </NextIntlClientProvider>
       </body>
