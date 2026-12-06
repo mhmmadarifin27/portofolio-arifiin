@@ -1,6 +1,6 @@
 "use client";
 
-import { useTheme } from "next-themes";
+import { useTheme } from "@/common/stores/theme";
 import { BsCloudMoon, BsCloudSun } from "react-icons/bs";
 
 const ThemeSwitcher = () => {

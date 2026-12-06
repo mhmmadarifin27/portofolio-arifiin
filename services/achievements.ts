@@ -6,7 +6,7 @@ interface GetAchievementsDataProps {
   type?: string;
 }
 
-const MOCK_ACHIEVEMENTS: AchievementItem[] = [
+export const MOCK_ACHIEVEMENTS: AchievementItem[] = [
   {
     id: 1,
     credential_id: "BGKT-2024-MD-001",
@@ -110,10 +110,18 @@ export const getAchievementsData = async ({
   });
 };
 
+export const ACHIEVEMENT_TYPES = ["certificate", "badge", "award"];
+export const ACHIEVEMENT_CATEGORIES = [
+  "frontend",
+  "backend",
+  "mobile",
+  "organization",
+];
+
 export const getAchivementTypes = async () => {
-  return ["certificate", "badge", "award"];
+  return ACHIEVEMENT_TYPES;
 };
 
 export const getAchivementCategories = async () => {
-  return ["frontend", "backend", "mobile", "organization"];
+  return ACHIEVEMENT_CATEGORIES;
 };

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { useTheme } from "next-themes";
+import { useTheme } from "@/common/stores/theme";
 import {
   MdDarkMode as DarkModeIcon,
   MdLightMode as LightModeIcon,

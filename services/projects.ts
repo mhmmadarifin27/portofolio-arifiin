@@ -1,6 +1,6 @@
 import { ProjectItem } from "@/common/types/projects";
 
-const MOCK_PROJECTS: ProjectItem[] = [
+export const MOCK_PROJECTS: ProjectItem[] = [
   {
     id: 1,
     title: "satriabahari.my.id",

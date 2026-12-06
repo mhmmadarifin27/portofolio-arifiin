@@ -1,4 +1,3 @@
-import NextTopLoader from "nextjs-toploader";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -55,19 +54,8 @@ const RootLayout = async ({ children, params }: RootLayoutProps) => {
   const messages = await getMessages();
 
   return (
-    <html lang={locale} suppressHydrationWarning={true}>
+    <html lang={locale} className="dark" suppressHydrationWarning={true}>
       <body className={inter.className}>
-        <NextTopLoader
-          color="#fbe400"
-          initialPosition={0.08}
-          crawlSpeed={200}
-          height={3}
-          crawl={true}
-          showSpinner={false}
-          easing="ease"
-          speed={200}
-          shadow="0 0 10px #fbe400,0 0 5px #ffffb8"
-        />
         <NextIntlClientProvider messages={messages} locale={locale}>
           <ThemeProviderContext>
             <SkeletonThemeProvider>

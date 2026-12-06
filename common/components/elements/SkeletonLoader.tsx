@@ -1,4 +1,4 @@
-import { useTheme } from "next-themes";
+import { useTheme } from "@/common/stores/theme";
 import { ReactNode } from "react";
 import { SkeletonTheme } from "react-loading-skeleton";
 

@@ -2,7 +2,7 @@
 
 import { ReactNode, useEffect, useState } from "react";
 import { SkeletonTheme } from "react-loading-skeleton";
-import { useTheme } from "next-themes";
+import { useTheme } from "@/common/stores/theme";
 import "react-loading-skeleton/dist/skeleton.css";
 
 const SkeletonThemeProvider = ({ children }: { children: ReactNode }) => {

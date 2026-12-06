@@ -4,12 +4,23 @@ import React, { useEffect, useRef } from "react";
 
 interface AnimatedBannerProps {
   /**
-   * Optional custom animated media path inside /public (e.g. "/images/banner.mp4" or "/images/banner.gif").
-   * When omitted, renders the built-in animated pixel-art Space & Earth canvas banner.
+   * Optional custom animated media path inside /public (e.g. "/images/batman.mp4" or "/images/batman.gif").
+   * When omitted, renders the built-in animated pixel-art Batman Gotham Night & Bat-Signal banner.
    */
   mediaSrc?: string;
   className?: string;
 }
+
+// 15x7 iconic pixel Bat emblem for the Bat-Signal
+const BAT_EMBLEM = [
+  "001000101000100",
+  "011101111101110",
+  "111111111111111",
+  "111111111111111",
+  "011011111110110",
+  "000001111100000",
+  "000000010000000",
+];
 
 const AnimatedBanner: React.FC<AnimatedBannerProps> = ({
   mediaSrc,
@@ -29,97 +40,141 @@ const AnimatedBanner: React.FC<AnimatedBannerProps> = ({
     ).matches;
 
     const pixelScale = 3;
-    let cw = 0;
-    let ch = 0;
     let vw = 0;
     let vh = 0;
     let rafId = 0;
 
-    interface Star {
+    interface Building {
       x: number;
-      y: number;
-      phase: number;
-      speed: number;
-      bright: boolean;
+      w: number;
+      h: number;
+      spire: boolean;
+      windows: { rx: number; ry: number; lit: boolean; phase: number }[];
     }
 
-    let stars: Star[] = [];
+    interface RainDrop {
+      x: number;
+      y: number;
+      speed: number;
+      len: number;
+    }
 
-    const initStars = (w: number, h: number) => {
-      const count = Math.max(36, Math.floor((w * h) / 210));
-      stars = Array.from({ length: count }, (_, i) => {
-        // Deterministic pseudo-random scatter
-        const s1 = Math.sin(i * 127.1 + 311.7) * 43758.5453;
-        const s2 = Math.sin(i * 269.5 + 183.3) * 43758.5453;
-        const s3 = Math.sin(i * 419.2 + 71.9) * 43758.5453;
-        const rx = s1 - Math.floor(s1);
-        const ry = s2 - Math.floor(s2);
-        const rp = s3 - Math.floor(s3);
+    let buildings: Building[] = [];
+    let rain: RainDrop[] = [];
+
+    const initScene = (w: number, h: number) => {
+      // Generate Gothic Gotham skyline
+      buildings = [];
+      let bx = 0;
+      let idx = 0;
+      while (bx < w) {
+        const s1 = Math.sin(idx * 91.7 + 17.3) * 43758.5453;
+        const s2 = Math.sin(idx * 173.1 + 41.9) * 43758.5453;
+        const r1 = s1 - Math.floor(s1);
+        const r2 = s2 - Math.floor(s2);
+
+        const bw = 9 + Math.floor(r1 * 12);
+        const bh = Math.floor(h * (0.22 + r2 * 0.34));
+        const spire = idx % 3 === 1 && bw >= 11;
+
+        const windows: Building["windows"] = [];
+        for (let wy = 3; wy < bh - 3; wy += 4) {
+          for (let wx = 2; wx < bw - 2; wx += 3) {
+            const ws = Math.sin((idx * 31 + wx * 13 + wy * 7) * 12.9898) * 43758.5453;
+            const wr = ws - Math.floor(ws);
+            if (wr > 0.58) {
+              windows.push({
+                rx: wx,
+                ry: wy,
+                lit: wr > 0.68,
+                phase: wr * Math.PI * 2,
+              });
+            }
+          }
+        }
+
+        buildings.push({ x: bx, w: bw, h: bh, spire, windows });
+        bx += bw - 1;
+        idx++;
+      }
+
+      // Generate diagonal pixel rain
+      const dropCount = Math.max(30, Math.floor((w * h) / 190));
+      rain = Array.from({ length: dropCount }, (_, i) => {
+        const s1 = Math.sin(i * 127.1 + 31.7) * 43758.5453;
+        const s2 = Math.sin(i * 269.5 + 83.3) * 43758.5453;
+        const r1 = s1 - Math.floor(s1);
+        const r2 = s2 - Math.floor(s2);
         return {
-          x: Math.floor(rx * w),
-          y: Math.floor(ry * h * 0.72),
-          phase: rp * Math.PI * 2,
-          speed: 1.2 + rp * 2.4,
-          bright: i % 9 === 0,
+          x: r1 * w,
+          y: r2 * h,
+          speed: 28 + r1 * 24,
+          len: 2 + Math.floor(r2 * 2),
         };
       });
     };
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      cw = Math.max(1, Math.floor(rect.width));
-      ch = Math.max(1, Math.floor(rect.height));
-      vw = Math.max(40, Math.ceil(cw / pixelScale));
-      vh = Math.max(24, Math.ceil(ch / pixelScale));
+      const cw = Math.max(1, Math.floor(rect.width));
+      const ch = Math.max(1, Math.floor(rect.height));
+      vw = Math.max(64, Math.ceil(cw / pixelScale));
+      vh = Math.max(32, Math.ceil(ch / pixelScale));
 
       canvas.width = vw;
       canvas.height = vh;
       ctx.imageSmoothingEnabled = false;
-      initStars(vw, vh);
+      initScene(vw, vh);
     };
 
     resize();
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
 
-    const drawSatellite = (
-      sx: number,
-      sy: number,
-      blink: boolean,
-    ) => {
-      const x = Math.round(sx);
-      const y = Math.round(sy);
+    const drawBatman = (bx: number, by: number, t: number) => {
+      const x = Math.round(bx);
+      const y = Math.round(by);
+      const capeWave1 = Math.round(Math.sin(t * 5.2) * 1.4);
+      const capeWave2 = Math.round(Math.sin(t * 5.2 - 1.2) * 2.2);
 
-      // Left solar panel
-      ctx.fillStyle = "#1d4ed8";
-      ctx.fillRect(x - 8, y, 6, 4);
-      ctx.fillStyle = "#60a5fa";
-      ctx.fillRect(x - 7, y + 1, 2, 2);
-      ctx.fillRect(x - 4, y + 1, 1, 2);
+      // Rooftop ledge under Batman
+      ctx.fillStyle = "#090c14";
+      ctx.fillRect(x - 10, y, 22, vh - y);
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(x - 10, y, 22, 1);
 
-      // Connector struts
-      ctx.fillStyle = "#94a3b8";
-      ctx.fillRect(x - 2, y + 1, 2, 1);
-      ctx.fillRect(x + 4, y + 1, 2, 1);
+      // Billowing pixel cape (flows left in the wind)
+      ctx.fillStyle = "#05070d";
+      ctx.fillRect(x - 4, y - 9, 4, 9);
+      ctx.fillRect(x - 7, y - 8 + Math.min(0, capeWave1), 4, 8);
+      ctx.fillRect(x - 10, y - 6 + capeWave1, 4, 6);
+      ctx.fillRect(x - 13, y - 4 + capeWave2, 4, 4);
+      // Subtle yellow rim light on cape top from Bat-Signal
+      ctx.fillStyle = "rgba(251, 228, 0, 0.35)";
+      ctx.fillRect(x - 7, y - 8 + Math.min(0, capeWave1), 3, 1);
 
-      // Core body
-      ctx.fillStyle = "#cbd5e1";
-      ctx.fillRect(x, y - 1, 4, 5);
-      ctx.fillStyle = "#64748b";
-      ctx.fillRect(x + 1, y, 2, 3);
+      // Boots & legs
+      ctx.fillStyle = "#0b0f1a";
+      ctx.fillRect(x - 1, y - 4, 2, 4);
+      ctx.fillRect(x + 2, y - 4, 2, 4);
 
-      // Antenna + blinking beacon
-      ctx.fillStyle = "#e2e8f0";
-      ctx.fillRect(x + 2, y - 3, 1, 2);
-      ctx.fillStyle = blink ? "#fbe400" : "#38bdf8";
-      ctx.fillRect(x + 2, y - 4, 1, 1);
+      // Torso & shoulders
+      ctx.fillStyle = "#0d1321";
+      ctx.fillRect(x - 2, y - 10, 7, 6);
+      // Utility belt (iconic yellow!)
+      ctx.fillStyle = "#fbe400";
+      ctx.fillRect(x - 1, y - 5, 5, 1);
 
-      // Right solar panel
-      ctx.fillStyle = "#1d4ed8";
-      ctx.fillRect(x + 6, y - 1, 6, 4);
-      ctx.fillStyle = "#60a5fa";
-      ctx.fillRect(x + 7, y, 2, 2);
-      ctx.fillRect(x + 10, y, 1, 2);
+      // Head & iconic pointy Bat ears
+      ctx.fillStyle = "#070a12";
+      ctx.fillRect(x, y - 14, 4, 4);
+      ctx.fillRect(x, y - 16, 1, 2); // left ear
+      ctx.fillRect(x + 3, y - 16, 1, 2); // right ear
+
+      // Glowing white pixel eyes
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(x + 1, y - 13, 1, 1);
+      ctx.fillRect(x + 3, y - 13, 1, 1);
     };
 
     const startTime = performance.now();
@@ -127,129 +182,119 @@ const AnimatedBanner: React.FC<AnimatedBannerProps> = ({
     const draw = (now: number) => {
       const t = prefersReducedMotion ? 0 : (now - startTime) / 1000;
 
-      // 1. Deep space sky gradient bands
-      ctx.fillStyle = "#06080f";
+      // Occasional distant Gotham lightning flash
+      const flashCycle = t % 7.5;
+      const lightning =
+        !prefersReducedMotion && flashCycle > 7.15 && flashCycle < 7.32
+          ? 0.22
+          : 0;
+
+      // 1. Moody Gotham Night Sky Bands
+      ctx.fillStyle = lightning > 0 ? "#182038" : "#070912";
       ctx.fillRect(0, 0, vw, vh);
-      ctx.fillStyle = "#0a0f1d";
-      ctx.fillRect(0, Math.floor(vh * 0.35), vw, Math.ceil(vh * 0.65));
+      ctx.fillStyle = lightning > 0 ? "#1e2947" : "#0c1122";
+      ctx.fillRect(0, Math.floor(vh * 0.28), vw, Math.ceil(vh * 0.72));
+      ctx.fillStyle = "#12182b";
+      ctx.fillRect(0, Math.floor(vh * 0.56), vw, Math.ceil(vh * 0.44));
 
-      // 2. Twinkling pixel stars
-      for (const star of stars) {
-        const twinkle = Math.sin(t * star.speed + star.phase) * 0.5 + 0.5;
-        if (twinkle < 0.2) continue;
-
-        if (star.bright && twinkle > 0.72) {
-          ctx.fillStyle = "rgba(248, 250, 252, 0.95)";
-          ctx.fillRect(star.x, star.y, 1, 1);
-          ctx.fillStyle = "rgba(147, 197, 253, 0.45)";
-          ctx.fillRect(star.x - 1, star.y, 1, 1);
-          ctx.fillRect(star.x + 1, star.y, 1, 1);
-          ctx.fillRect(star.x, star.y - 1, 1, 1);
-          ctx.fillRect(star.x, star.y + 1, 1, 1);
-        } else {
-          ctx.fillStyle = `rgba(226, 232, 240, ${(0.25 + twinkle * 0.7).toFixed(2)})`;
-          ctx.fillRect(star.x, star.y, 1, 1);
-        }
+      // 2. Drifting Dark Pixel Storm Clouds
+      const cloudDrift = t * 2.8;
+      ctx.fillStyle = "rgba(30, 41, 59, 0.45)";
+      for (let i = 0; i < 6; i++) {
+        const cx = ((i * 42 + cloudDrift) % (vw + 36)) - 18;
+        const cy = 6 + (i % 3) * 7;
+        ctx.fillRect(Math.floor(cx), cy, 24, 3);
+        ctx.fillRect(Math.floor(cx) + 4, cy - 2, 14, 2);
       }
 
-      // 3. Occasional pixel shooting star
-      const shootCycle = t % 5.2;
-      if (!prefersReducedMotion && shootCycle < 0.85) {
-        const progress = shootCycle / 0.85;
-        const sx = Math.floor(vw * 0.15 + progress * vw * 0.55);
-        const sy = Math.floor(vh * 0.08 + progress * vh * 0.22);
-        for (let trail = 0; trail < 8; trail++) {
-          const alpha = (1 - trail / 8) * (1 - progress * 0.6);
-          ctx.fillStyle = `rgba(251, 228, 0, ${alpha.toFixed(2)})`;
-          ctx.fillRect(sx - trail * 2, sy - Math.floor(trail * 0.7), 2, 1);
-        }
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(sx, sy, 2, 1);
-      }
+      // 3. Glowing Yellow Bat-Signal Beam + Emblem in the Clouds
+      const sway = Math.sin(t * 0.7) * 3.5;
+      const sigX = Math.floor(vw * 0.34 + sway);
+      const sigY = Math.floor(vh * 0.29 + Math.cos(t * 0.5) * 1.2);
+      const sigR = Math.max(8, Math.min(12, Math.floor(vh * 0.21)));
 
-      // 4. Curved Pixel-Art Earth Horizon (scrolling continents + drifting clouds)
-      const cx = vw * 0.5;
-      const radius = Math.max(vw * 0.92, vh * 3.1);
-      const cy = vh * 0.42 + radius;
+      // Spotlight beam cone from rooftop projector up to sky circle
+      const projX = Math.floor(vw * 0.14);
+      const projY = Math.floor(vh * 0.88);
+      ctx.fillStyle = "rgba(251, 228, 0, 0.11)";
+      ctx.beginPath();
+      ctx.moveTo(projX - 2, projY);
+      ctx.lineTo(projX + 3, projY);
+      ctx.lineTo(sigX + sigR, sigY + 2);
+      ctx.lineTo(sigX - sigR, sigY - 2);
+      ctx.closePath();
+      ctx.fill();
 
-      const landDrift = t * 4.5;
-      const cloudDrift = t * 9.5;
-
-      const startY = Math.max(0, Math.floor(cy - radius - 4));
-      for (let py = startY; py < vh; py++) {
-        const dy = py - cy;
-        for (let px = 0; px < vw; px++) {
-          const dx = px - cx;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          // Outer atmosphere glow rim
-          if (dist > radius && dist <= radius + 3.2) {
-            if (dist <= radius + 1.2) {
-              ctx.fillStyle = "#93c5fd";
-            } else if (dist <= radius + 2.2) {
-              ctx.fillStyle = "rgba(56, 189, 248, 0.72)";
-            } else {
-              ctx.fillStyle = "rgba(37, 99, 235, 0.35)";
-            }
+      // Pixelated glowing yellow Bat-Signal circle
+      for (let py = sigY - sigR - 2; py <= sigY + sigR + 2; py++) {
+        for (let px = sigX - sigR - 2; px <= sigX + sigR + 2; px++) {
+          const d = Math.sqrt((px - sigX) ** 2 + (py - sigY) ** 2);
+          if (d <= sigR) {
+            ctx.fillStyle = d <= sigR - 2 ? "#fbe400" : "#facc15";
             ctx.fillRect(px, py, 1, 1);
-            continue;
+          } else if (d <= sigR + 2) {
+            ctx.fillStyle = "rgba(251, 228, 0, 0.28)";
+            ctx.fillRect(px, py, 1, 1);
           }
-
-          if (dist > radius) continue;
-
-          // Depth inside horizon (0 at top rim -> higher downward)
-          const depth = radius - dist;
-
-          // Smooth scrolling continent noise in curved planet coordinates
-          const lx = (px + landDrift) * 0.055;
-          const ly = py * 0.075;
-          const landVal =
-            Math.sin(lx) * Math.cos(ly * 0.9) +
-            0.55 * Math.sin(lx * 1.9 + 1.4) * Math.sin(ly * 1.5 - 0.8) +
-            0.3 * Math.cos(lx * 0.7 - ly * 1.2);
-
-          // Smooth faster-drifting cloud bands
-          const clx = (px + cloudDrift) * 0.068;
-          const cly = py * 0.14;
-          const cloudVal =
-            Math.sin(clx + Math.sin(cly) * 0.9) * Math.cos(cly * 1.25) +
-            0.45 * Math.sin(clx * 2.1 - 0.6);
-
-          if (cloudVal > 0.72) {
-            ctx.fillStyle = cloudVal > 0.95 ? "#ffffff" : "#e2e8f0";
-          } else if (cloudVal > 0.62 && py > startY + 3) {
-            ctx.fillStyle = "#cbd5e1";
-          } else if (landVal > 0.28) {
-            if (landVal > 0.78) {
-              ctx.fillStyle = "#22c55e";
-            } else if (landVal > 0.5) {
-              ctx.fillStyle = "#16a34a";
-            } else {
-              ctx.fillStyle = "#15803d";
-            }
-          } else {
-            // Ocean shading by depth
-            if (depth < 5) {
-              ctx.fillStyle = "#3b82f6";
-            } else if (depth < 18) {
-              ctx.fillStyle = "#2563eb";
-            } else if (depth < 34) {
-              ctx.fillStyle = "#1d4ed8";
-            } else {
-              ctx.fillStyle = "#1e3a8a";
-            }
-          }
-
-          ctx.fillRect(px, py, 1, 1);
         }
       }
 
-      // 5. Orbiting Pixel Satellite gliding gently across the sky
-      const satX = ((t * 5.2 + vw * 0.35) % (vw + 28)) - 14;
-      const satArc = Math.sin((satX / vw) * Math.PI) * 5;
-      const satY = Math.max(6, Math.floor(vh * 0.22 - satArc));
-      const blink = Math.floor(t * 2.2) % 2 === 0;
-      drawSatellite(satX, satY, blink);
+      // Crisp Pixel Bat Emblem inside the Bat-Signal
+      const emblemStartX = sigX - Math.floor(BAT_EMBLEM[0].length / 2);
+      const emblemStartY = sigY - Math.floor(BAT_EMBLEM.length / 2);
+      ctx.fillStyle = "#090b10";
+      for (let r = 0; r < BAT_EMBLEM.length; r++) {
+        for (let c = 0; c < BAT_EMBLEM[r].length; c++) {
+          if (BAT_EMBLEM[r][c] === "1") {
+            ctx.fillRect(emblemStartX + c, emblemStartY + r, 1, 1);
+          }
+        }
+      }
+
+      // 4. Gothic Gotham City Skyline
+      for (const b of buildings) {
+        const topY = vh - b.h;
+        ctx.fillStyle = "#0a0e1a";
+        ctx.fillRect(b.x, topY, b.w, b.h);
+
+        // Subtle rooftop highlight
+        ctx.fillStyle = "#1e293b";
+        ctx.fillRect(b.x, topY, b.w, 1);
+
+        // Gothic spire
+        if (b.spire) {
+          const mid = b.x + Math.floor(b.w / 2);
+          ctx.fillStyle = "#0a0e1a";
+          ctx.fillRect(mid - 1, topY - 4, 3, 4);
+          ctx.fillRect(mid, topY - 8, 1, 4);
+          // Tiny red aviation warning light
+          if (Math.floor(t * 2 + b.x) % 2 === 0) {
+            ctx.fillStyle = "#ef4444";
+            ctx.fillRect(mid, topY - 9, 1, 1);
+          }
+        }
+
+        // Lit apartment windows
+        for (const win of b.windows) {
+          const flicker = Math.sin(t * 0.9 + win.phase) > -0.75;
+          if (!win.lit && flicker) continue;
+          ctx.fillStyle = win.lit
+            ? "rgba(251, 228, 0, 0.72)"
+            : "rgba(148, 163, 184, 0.35)";
+          ctx.fillRect(b.x + win.rx, topY + win.ry, 1, 2);
+        }
+      }
+
+      // 5. Batman Silhouette on Rooftop Ledge (Right-Center)
+      drawBatman(Math.floor(vw * 0.74), Math.floor(vh * 0.78), t);
+
+      // 6. Soft Diagonal Gotham Pixel Rain
+      ctx.fillStyle = "rgba(148, 163, 184, 0.28)";
+      for (const drop of rain) {
+        const ry = (drop.y + t * drop.speed) % vh;
+        const rx = (drop.x - t * drop.speed * 0.22 + vw * 10) % vw;
+        ctx.fillRect(Math.floor(rx), Math.floor(ry), 1, drop.len);
+      }
 
       if (!prefersReducedMotion) {
         rafId = requestAnimationFrame(draw);
@@ -267,7 +312,7 @@ const AnimatedBanner: React.FC<AnimatedBannerProps> = ({
   if (mediaSrc) {
     const isVideo = /\.(mp4|webm|ogg)$/i.test(mediaSrc);
     return (
-      <div className={`relative overflow-hidden bg-[#06080f] ${className}`}>
+      <div className={`relative overflow-hidden bg-[#070912] ${className}`}>
         {isVideo ? (
           <video
             src={mediaSrc}
@@ -289,17 +334,16 @@ const AnimatedBanner: React.FC<AnimatedBannerProps> = ({
   }
 
   return (
-    <div className={`relative overflow-hidden bg-[#06080f] ${className}`}>
+    <div className={`relative overflow-hidden bg-[#070912] ${className}`}>
       <canvas
         ref={canvasRef}
         aria-hidden="true"
         className="block h-full w-full"
         style={{ imageRendering: "pixelated" }}
       />
-      {/* Subtle bottom vignette fade for smooth edge integration */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-black/35 to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-black/40 to-transparent"
       />
     </div>
   );

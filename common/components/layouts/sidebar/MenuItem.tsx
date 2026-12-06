@@ -118,6 +118,7 @@ const MenuItem = ({
     <Link
       aria-current={isActive ? "page" : undefined}
       href={href}
+      prefetch={true}
       target={isExternalUrl ? "_blank" : ""}
       onClick={handleClick}
     >
