@@ -1,21 +1,27 @@
+"use client";
+
 import Marquee from "react-fast-marquee";
 
 interface MarqueeElementProps {
   children: React.ReactNode;
-  direction?: "left" | "right" | "up";
+  direction?: "left" | "right" | "up" | "down";
+  speed?: number;
   withPadding?: boolean;
 }
 
 const MarqueeElement = ({
   children,
   direction = "left",
+  speed = 28,
   withPadding = true,
 }: MarqueeElementProps) => {
   return (
     <Marquee
       direction={direction}
-      speed={25}
-      className={withPadding ? "py-3" : ""}
+      speed={speed}
+      pauseOnHover
+      autoFill
+      className={withPadding ? "py-2" : ""}
     >
       {children}
     </Marquee>

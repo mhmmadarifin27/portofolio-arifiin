@@ -18,12 +18,18 @@ const EducationCard = ({
   return (
     <SpotlightCard className="flex items-start gap-5 p-6">
       {logo ? (
-        <Image width={70} height={70} src={logo} alt={school} />
+        <Image
+          width={70}
+          height={70}
+          src={logo}
+          alt={school}
+          className="shrink-0"
+        />
       ) : (
         <CompanyIcon size={65} />
       )}
 
-      <div className="space-y-1">
+      <div className="min-w-0 flex-1 space-y-1">
         <a href={link || "#"} target="_blank">
           <h6>{school}</h6>
         </a>

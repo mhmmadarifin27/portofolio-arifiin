@@ -78,7 +78,7 @@ const CareerCard = ({
         <CompanyIcon size={60} className="shrink-0 text-neutral-500" />
       )}
 
-      <div className="w-full space-y-1">
+      <div className="min-w-0 flex-1 space-y-1">
         <h5>{position}</h5>
         <div className="space-y-2 text-sm text-neutral-600 dark:text-neutral-400">
           <div className="flex flex-col gap-2 md:flex-row">

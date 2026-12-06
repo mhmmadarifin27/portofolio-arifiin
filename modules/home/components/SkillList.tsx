@@ -1,25 +1,51 @@
+"use client";
+
 import { BiCodeAlt as SkillsIcon } from "react-icons/bi";
 import { useTranslations } from "next-intl";
 
 import SectionHeading from "@/common/components/elements/SectionHeading";
 import SectionSubHeading from "@/common/components/elements/SectionSubHeading";
-import GlassIcon from "@/common/components/elements/GlassIcon";
+import MarqueeElement from "@/common/components/elements/MarqueeElement";
 import { STACKS } from "@/common/constants/stacks";
+import SkillCard from "./SkillCard";
 
 const SkillList = () => {
   const t = useTranslations("HomePage");
 
   const stacksInArray: Array<
-    [string, { icon: React.JSX.Element; background: string }]
+    [string, { icon: React.JSX.Element; color: string }]
   > = Object.entries(STACKS)
     .filter(([, value]) => value.isActive)
     .map(([name, value]) => [
       name,
-      { icon: value.icon, background: value.background },
+      { icon: value.icon, color: value.color },
     ]);
 
+  const chunkSize = Math.ceil(stacksInArray.length / 3);
+  const rows: Array<{
+    direction: "left" | "right";
+    speed: number;
+    items: typeof stacksInArray;
+  }> = [
+    {
+      direction: "right",
+      speed: 26,
+      items: stacksInArray.slice(0, chunkSize),
+    },
+    {
+      direction: "left",
+      speed: 24,
+      items: stacksInArray.slice(chunkSize, chunkSize * 2),
+    },
+    {
+      direction: "right",
+      speed: 28,
+      items: stacksInArray.slice(chunkSize * 2),
+    },
+  ];
+
   return (
-    <section className="space-y-6">
+    <section className="w-full space-y-5 overflow-hidden">
       <div className="space-y-2">
         <SectionHeading title={t("skills.title")} icon={<SkillsIcon />} />
         <SectionSubHeading>
@@ -27,14 +53,17 @@ const SkillList = () => {
         </SectionSubHeading>
       </div>
 
-      <div className="grid w-full grid-cols-6 gap-x-[1em] gap-y-[2.7em] py-2 md:grid-cols-10 lg:grid-cols-11">
-        {stacksInArray.map(([name, { icon, background }], index) => (
-          <GlassIcon
-            key={index}
-            name={name}
-            icon={icon}
-            background={background}
-          />
+      <div className="flex w-full flex-col gap-1 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+        {rows.map((row, rowIndex) => (
+          <MarqueeElement
+            key={rowIndex}
+            direction={row.direction}
+            speed={row.speed}
+          >
+            {row.items.map(([name, { icon, color }]) => (
+              <SkillCard key={name} name={name} icon={icon} color={color} />
+            ))}
+          </MarqueeElement>
         ))}
       </div>
     </section>

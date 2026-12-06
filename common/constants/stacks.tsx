@@ -118,13 +118,13 @@ export const STACKS: SkillProps = {
   "Shadcn UI": {
     icon: <SiShadcnui size={iconSize} />,
     background: "bg-neutral-800",
-    color: "text-neutral-800",
+    color: "text-neutral-900 dark:text-neutral-50",
     isActive: true,
   },
   "NextAuth.js": {
     icon: <RiShieldKeyholeFill size={iconSize} />,
     background: "bg-slate-800",
-    color: "text-slate-800",
+    color: "text-neutral-800 dark:text-neutral-200",
     isActive: true,
   },
   TanStack: {
@@ -184,7 +184,7 @@ export const STACKS: SkillProps = {
   "Next.js": {
     icon: <SiNextdotjs size={iconSize} />,
     background: "bg-neutral-800",
-    color: "text-neutral-50",
+    color: "text-neutral-900 dark:text-neutral-50",
     isActive: true,
   },
   "Node.js": {
@@ -196,7 +196,7 @@ export const STACKS: SkillProps = {
   "Express.js": {
     icon: <SiExpress size={iconSize} />,
     background: "bg-neutral-800",
-    color: "text-neutral-800",
+    color: "text-neutral-900 dark:text-neutral-50",
     isActive: true,
   },
   "Nest.js": {
@@ -310,13 +310,13 @@ export const STACKS: SkillProps = {
   bun: {
     icon: <SiBun size={iconSize} />,
     background: "bg-orange-100",
-    color: "text-yellow-50",
+    color: "text-amber-500 dark:text-yellow-50",
     isActive: true,
   },
   Github: {
     icon: <SiGithub size={iconSize} />,
     background: "bg-slate-800",
-    color: "text-neutral-50",
+    color: "text-neutral-900 dark:text-neutral-50",
     isActive: true,
   },
 };

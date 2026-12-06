@@ -25,10 +25,10 @@ const Layouts = ({ children }: LayoutsProps) => {
   return (
     <>
       <FallingDotPattern />
-      <div className="relative z-10 mx-auto max-w-7xl pt-16 lg:px-12 lg:pt-0">
-        <div className="mx-auto flex flex-col lg:flex-row-reverse lg:justify-between lg:gap-5 lg:py-4">
+      <div className="relative z-10 mx-auto w-full max-w-7xl overflow-x-clip pb-24 lg:px-12 lg:pb-0">
+        <div className="mx-auto flex w-full flex-col lg:flex-row-reverse lg:justify-between lg:gap-5 lg:py-4">
           <Sidebar />
-          <main className="max-w-[854px] transition-all duration-300 lg:w-4/5">
+          <main className="w-full min-w-0 max-w-[854px] transition-all duration-300 lg:w-4/5">
             {children}
           </main>
         </div>
