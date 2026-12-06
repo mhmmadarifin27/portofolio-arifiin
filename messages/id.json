@@ -50,8 +50,8 @@
     "no_data": "Konten tidak tersedia."
   },
   "AchievementsPage": {
-    "title": "Pencapaian",
-    "description": "Koleksi sertifikat dan lencana yang telah saya raih sepanjang perjalanan profesional dan akademik saya.",
+    "title": "Sertifikat",
+    "description": "Koleksi sertifikat dan kredensial yang telah saya raih sepanjang perjalanan profesional dan akademik saya.",
     "error": "Terjadi kesalahan pada server.",
     "no_data": "Data tidak tersedia.",
     "show_credential": "Lihat Kredensial"
@@ -217,7 +217,7 @@
     "Home": "Beranda",
     "About": "Tentang",
     "Contents": "Konten",
-    "Achievements": "Pencapaian",
+    "Achievements": "Sertifikat",
     "Projects": "Proyek",
     "Dashboard": "Dasbor",
     "Chat Room": "Ruang Obrolan",

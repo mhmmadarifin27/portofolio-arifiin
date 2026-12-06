@@ -1,14 +1,16 @@
 "use client";
 
 import React, { useEffect, useState, useTransition } from "react";
+import clsx from "clsx";
 import { motion } from "framer-motion";
 import { useLocale } from "next-intl";
 import { useRouter as useNextRouter } from "next/navigation";
+import { HiOutlineGlobeAlt as GlobeIcon } from "react-icons/hi";
 import { useRouter, usePathname } from "@/i18n/navigation";
 
 const LOCALES = [
-  { value: "en", flag: "🇺🇸" },
-  { value: "id", flag: "🇮🇩" },
+  { value: "en", label: "EN" },
+  { value: "id", label: "ID" },
 ] as const;
 
 const IntlToggle = () => {
@@ -23,22 +25,13 @@ const IntlToggle = () => {
     setActiveLocale(currentLocale);
   }, [currentLocale]);
 
-  // Prefetch the alternate locale URL using Next.js native router
   useEffect(() => {
     const otherLocale = currentLocale === "en" ? "id" : "en";
     const targetUrl = `/${otherLocale}${pathname === "/" ? "" : pathname}`;
     nextRouter.prefetch(targetUrl);
   }, [currentLocale, pathname, nextRouter]);
 
-  const currentIndex = Math.max(
-    0,
-    LOCALES.findIndex((locale) => locale.value === activeLocale),
-  );
-
-  const nextLocaleObj = LOCALES[(currentIndex + 1) % LOCALES.length];
-  const buttonWidth = 40;
-  const totalWidth = buttonWidth * LOCALES.length;
-  const slidePosition = currentIndex * buttonWidth;
+  const nextLocaleObj = activeLocale === "en" ? LOCALES[1] : LOCALES[0];
 
   const handleLocaleChange = (nextLocale: "en" | "id") => {
     if (nextLocale === activeLocale) return;
@@ -51,55 +44,49 @@ const IntlToggle = () => {
 
   return (
     <div className="flex items-center justify-center">
-      {/* Desktop Pill Switcher */}
-      <div
-        className="relative hidden items-center gap-1 rounded-full border-[1.5px] border-neutral-300 bg-neutral-100 p-1 dark:border-neutral-700 dark:bg-neutral-800 lg:flex"
-        style={{ width: `${totalWidth + (LOCALES.length - 1) * 4 + 10}px` }}
-      >
-        <motion.div
-          className="absolute bottom-1 top-1 w-10 rounded-full bg-primary"
-          animate={{
-            x: slidePosition + currentIndex * 4,
-          }}
-          transition={{
-            type: "spring",
-            stiffness: 420,
-            damping: 32,
-          }}
-        />
-
-        {LOCALES.map((locale, index) => (
-          <button
-            key={locale.value}
-            type="button"
-            onClick={() => handleLocaleChange(locale.value)}
-            aria-label={`Switch language to ${locale.value.toUpperCase()}`}
-            className="relative z-10 flex h-8 w-10 items-center justify-center transition duration-150 hover:scale-110 active:scale-90"
-          >
-            <motion.span
-              className="flex flex-col items-center justify-center text-xs font-medium"
-              animate={{
-                color: currentIndex === index ? "#121212" : "#737373",
-              }}
-              transition={{ duration: 0.2, ease: "easeInOut" }}
+      {/* Desktop Minimal Segmented EN / ID Switcher */}
+      <div className="hidden items-center gap-0.5 rounded-full border border-neutral-300/80 bg-neutral-100/80 p-0.5 backdrop-blur-sm dark:border-neutral-700/80 dark:bg-neutral-950/60 lg:flex">
+        <span className="pl-2 pr-1 text-neutral-500 dark:text-neutral-400">
+          <GlobeIcon size={14} />
+        </span>
+        {LOCALES.map((locale) => {
+          const isActive = activeLocale === locale.value;
+          return (
+            <button
+              key={locale.value}
+              type="button"
+              onClick={() => handleLocaleChange(locale.value)}
+              aria-label={`Switch language to ${locale.label}`}
+              className={clsx(
+                "relative rounded-full px-2.5 py-1 text-[11px] font-bold tracking-wide transition-colors duration-200",
+                isActive
+                  ? "text-neutral-950"
+                  : "text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100",
+              )}
             >
-              {locale.flag}
-            </motion.span>
-          </button>
-        ))}
+              {isActive && (
+                <motion.span
+                  layoutId="desktop-lang-pill"
+                  transition={{ type: "spring", stiffness: 420, damping: 30 }}
+                  className="absolute inset-0 rounded-full bg-primary shadow-sm"
+                />
+              )}
+              <span className="relative z-10">{locale.label}</span>
+            </button>
+          );
+        })}
       </div>
 
-      {/* Mobile Compact Flag Switcher */}
-      <button
+      {/* Mobile Compact EN / ID Button */}
+      <motion.button
         type="button"
+        whileTap={{ scale: 0.9 }}
         onClick={() => handleLocaleChange(nextLocaleObj.value)}
-        aria-label={`Switch language to ${nextLocaleObj.value.toUpperCase()}`}
-        className="flex items-center gap-2 rounded-full border-[1.5px] border-neutral-300 bg-neutral-100 p-1 transition duration-150 hover:scale-110 active:scale-95 dark:border-neutral-700 dark:bg-neutral-800 lg:hidden"
+        aria-label={`Switch language to ${nextLocaleObj.label}`}
+        className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-300 bg-neutral-100 text-[11px] font-bold tracking-wider text-neutral-900 transition-colors hover:border-primary dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-100 lg:hidden"
       >
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-xs text-dark">
-          {nextLocaleObj.flag}
-        </span>
-      </button>
+        {activeLocale.toUpperCase()}
+      </motion.button>
     </div>
   );
 };

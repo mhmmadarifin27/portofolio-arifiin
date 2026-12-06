@@ -50,8 +50,8 @@
     "no_data": "No data available."
   },
   "AchievementsPage": {
-    "title": "Achievements",
-    "description": "A curated collection of certificates and badges I’ve earned throughout my professional and academic journey.",
+    "title": "Certificates",
+    "description": "A curated collection of certificates and credentials I’ve earned throughout my professional and academic journey.",
     "error": "An error occurred on the server.",
     "no_data": "No data available.",
     "show_credential": "Show Credentials"
@@ -217,7 +217,7 @@
     "Home": "Home",
     "About": "About",
     "Contents": "Contents",
-    "Achievements": "Achievements",
+    "Achievements": "Certificates",
     "Projects": "Projects",
     "Dashboard": "Dashboard",
     "Chat Room": "Chat Room",

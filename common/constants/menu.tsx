@@ -1,54 +1,54 @@
 import {
-  BiHomeCircle as HomeIcon,
-  BiUser as AboutIcon,
-  BiCollection as ProjectIcon,
-  BiBook as ContactIcon,
-} from "react-icons/bi";
-import { PiCertificate as AchievementIcon } from "react-icons/pi";
+  HiOutlineHomeModern as HomeIcon,
+  HiOutlineIdentification as AboutIcon,
+  HiOutlineAcademicCap as CertificateIcon,
+  HiOutlineRocketLaunch as ProjectIcon,
+  HiOutlineChatBubbleLeftRight as ContactIcon,
+} from "react-icons/hi2";
 
 import { MenuItemProps } from "../types/menu";
 
-const iconSize = 20;
+const iconSize = 18;
 
 export const MENU_ITEMS: MenuItemProps[] = [
   {
     title: "Home",
-    href: "/",
+    href: "#home",
     icon: <HomeIcon size={iconSize} />,
     isShow: true,
     isExternal: false,
-    eventName: "Pages: Home",
+    eventName: "Section: Home",
   },
   {
     title: "About",
-    href: "/about",
+    href: "#about",
     icon: <AboutIcon size={iconSize} />,
     isShow: true,
     isExternal: false,
-    eventName: "Pages: About",
+    eventName: "Section: About",
   },
   {
     title: "Achievements",
-    href: "/achievements",
-    icon: <AchievementIcon size={iconSize} />,
+    href: "#certificates",
+    icon: <CertificateIcon size={iconSize} />,
     isShow: true,
     isExternal: false,
-    eventName: "Pages: Achievements",
+    eventName: "Section: Certificates",
   },
   {
     title: "Projects",
-    href: "/projects",
+    href: "#projects",
     icon: <ProjectIcon size={iconSize} />,
     isShow: true,
     isExternal: false,
-    eventName: "Pages: Projects",
+    eventName: "Section: Projects",
   },
   {
     title: "Contact",
-    href: "/contact",
+    href: "#contact",
     icon: <ContactIcon size={iconSize} />,
     isShow: true,
     isExternal: false,
-    eventName: "Pages: Contact",
+    eventName: "Section: Contact",
   },
 ];

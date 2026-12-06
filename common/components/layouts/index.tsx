@@ -1,9 +1,11 @@
 "use client";
 
 import dynamic from "next/dynamic";
+
 import Sidebar from "./sidebar";
 import ThemePatternBackground from "../elements/ThemePatternBackground";
 import CustomCursor from "../elements/CustomCursor";
+import BatmanMascot from "../elements/BatmanMascot";
 
 const Notif = dynamic(() => import("../elements/Notif"), { ssr: false });
 
@@ -16,13 +18,12 @@ const Layouts = ({ children }: LayoutsProps) => {
     <>
       <ThemePatternBackground />
       <CustomCursor />
-      <div className="relative z-10 mx-auto w-full max-w-7xl overflow-x-clip pb-24 lg:px-10 lg:pb-0">
-        <div className="mx-auto flex w-full flex-col lg:flex-row-reverse lg:items-start lg:justify-between lg:gap-8 lg:py-4">
-          <Sidebar />
-          <main className="w-full min-w-0 flex-1 transition-all duration-300">
-            {children}
-          </main>
-        </div>
+      <BatmanMascot />
+      <Sidebar />
+      <div className="relative z-10 w-full overflow-x-clip pb-24 lg:py-4 lg:pb-8 lg:pr-24 xl:pr-0">
+        <main className="mx-auto w-full min-w-0 max-w-[854px] transition-all duration-300">
+          {children}
+        </main>
         <Notif />
       </div>
     </>

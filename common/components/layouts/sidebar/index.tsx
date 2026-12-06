@@ -17,11 +17,15 @@ import {
 } from "react-icons/bs";
 import { HiOutlineMail as MailIcon } from "react-icons/hi";
 
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { MENU_ITEMS } from "@/common/constants/menu";
+import {
+  SectionId,
+  scrollToSection,
+  useActiveSection,
+} from "@/hooks/useActiveSection";
 import Image from "../../elements/Image";
 import Tooltip from "../../elements/Tooltip";
-import Copyright from "../../elements/Copyright";
 import IntlToggle from "./IntlToggle";
 import ThemePalettePicker from "./ThemePalettePicker";
 import SoundToggle from "./SoundToggle";
@@ -32,224 +36,255 @@ const SIDEBAR_SOCIALS = [
   {
     name: "GitHub",
     href: "https://github.com/mhmmadarifin27",
-    icon: <GithubIcon size={16} />,
+    icon: <GithubIcon size={15} />,
   },
   {
     name: "LinkedIn",
     href: "https://www.linkedin.com/in/arifin27/",
-    icon: <LinkedinIcon size={16} />,
+    icon: <LinkedinIcon size={15} />,
   },
   {
     name: "Email",
     href: "mailto:mhmmadaarifin27@gmail.com",
-    icon: <MailIcon size={18} />,
+    icon: <MailIcon size={17} />,
   },
   {
     name: "Instagram",
     href: "https://www.instagram.com/m_arifiin27/",
-    icon: <InstagramIcon size={15} />,
+    icon: <InstagramIcon size={14} />,
   },
 ];
 
 export default function Sidebar() {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const selectedLayoutSegment = useSelectedLayoutSegment();
-  const pathname = selectedLayoutSegment ? `/${selectedLayoutSegment}` : "/";
+  const isHomePage = !selectedLayoutSegment;
+  const router = useRouter();
   const tNav = useTranslations("Navigation");
 
+  const [activeSection, setActiveSection] = useActiveSection(isHomePage);
   const filteredMenu = MENU_ITEMS.filter((item) => item.isShow);
 
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    const sectionId = href.replace(/^#/, "") as SectionId;
+    if (isHomePage) {
+      e.preventDefault();
+      setActiveSection(sectionId);
+      scrollToSection(sectionId);
+    } else {
+      e.preventDefault();
+      router.push(`/#${sectionId}`);
+    }
+  };
+
   return (
-    <header className="w-full lg:w-auto lg:shrink-0">
+    <header className="w-full lg:w-0">
       {/* Mobile Floating Dock & Top Quick Controls */}
       <MobileNavbar />
 
       {/* Mobile Profile Banner (Home Page Only) */}
       <MobileProfileBanner />
 
-      {/* Desktop Collapsible Floating Right Sidebar */}
+      {/* Desktop Half-Circle Right-Edge Arch Sidebar */}
       <motion.aside
-        animate={{ width: isCollapsed ? 76 : 264 }}
-        transition={{ type: "spring", stiffness: 320, damping: 30 }}
-        className="sticky top-6 z-20 hidden flex-col lg:flex"
+        initial={false}
+        animate={{ width: isCollapsed ? 76 : 290 }}
+        transition={{ type: "spring", stiffness: 300, damping: 28 }}
+        className="fixed right-0 top-1/2 z-30 hidden -translate-y-1/2 lg:flex"
       >
-        <div className="relative flex flex-col rounded-2xl border border-neutral-300/75 bg-light/80 p-3.5 shadow-[0_12px_36px_rgba(0,0,0,0.08)] backdrop-blur-xl transition-colors duration-300 dark:border-neutral-800/90 dark:bg-neutral-900/75 dark:shadow-[0_16px_44px_rgba(0,0,0,0.45)]">
-          {/* Collapse / Expand Toggle Button on Left Edge */}
-          <button
+        <div
+          className={clsx(
+            "relative flex w-full flex-col justify-center border-y border-l border-neutral-300/80 bg-light/85 shadow-[-14px_0_44px_rgba(0,0,0,0.12)] backdrop-blur-2xl transition-all duration-300 dark:border-neutral-700/80 dark:bg-neutral-900/80 dark:shadow-[-16px_0_52px_rgba(0,0,0,0.65)]",
+            isCollapsed
+              ? "rounded-l-full py-8 pl-3 pr-2.5"
+              : "rounded-l-[170px] py-10 pl-10 pr-5",
+          )}
+        >
+          {/* Collapse / Expand Toggle Button at the Curved Apex */}
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.12 }}
+            whileTap={{ scale: 0.9 }}
             onClick={() => setIsCollapsed((prev) => !prev)}
             aria-label={isCollapsed ? "Buka sidebar" : "Tutup sidebar"}
             title={isCollapsed ? "Buka sidebar" : "Tutup sidebar"}
-            className="absolute -left-3.5 top-8 z-30 flex h-7 w-7 items-center justify-center rounded-full border border-neutral-300 bg-light text-neutral-700 shadow-md transition-all duration-200 hover:scale-110 hover:border-primary hover:text-neutral-950 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-primary dark:hover:text-primary"
+            className="absolute -left-4 top-1/2 z-40 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-neutral-300 bg-light text-neutral-800 shadow-lg transition-colors hover:border-primary hover:text-neutral-950 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:border-primary dark:hover:text-primary"
           >
             {isCollapsed ? (
-              <ChevronLeftIcon size={16} />
+              <ChevronLeftIcon size={18} />
             ) : (
-              <ChevronRightIcon size={16} />
+              <ChevronRightIcon size={18} />
             )}
-          </button>
+          </motion.button>
 
-          {/* Profile Header */}
+          {/* Profile Section */}
           <div
             className={clsx(
-              "flex flex-col items-center text-center transition-all duration-200",
-              isCollapsed ? "py-1" : "pb-4 pt-2",
+              "flex flex-col items-center text-center",
+              isCollapsed ? "mb-3" : "mb-4",
             )}
           >
             <div className="relative">
               <Image
                 src="/images/arifin.jpg"
-                width={isCollapsed ? 44 : 84}
-                height={isCollapsed ? 44 : 84}
+                width={isCollapsed ? 42 : 76}
+                height={isCollapsed ? 42 : 76}
                 alt="Muhammad Arifin"
                 className={clsx(
-                  "border-2 border-neutral-300 object-cover transition-all duration-300 dark:border-neutral-700",
+                  "border-2 border-primary/70 object-cover shadow-md transition-all duration-300",
                   isCollapsed
-                    ? "h-11 w-11 rounded-xl"
-                    : "h-[84px] w-[84px] rounded-2xl hover:scale-105",
+                    ? "h-10 w-10 rounded-full"
+                    : "h-[76px] w-[76px] rounded-full hover:scale-105",
                 )}
-                rounded={isCollapsed ? "rounded-xl" : "rounded-2xl"}
+                rounded="rounded-full"
               />
-              {/* Pulsing Available Status Dot */}
               <span
                 title="Available for work"
-                className="absolute -bottom-1 -right-1 flex h-3.5 w-3.5"
+                className="absolute bottom-0 right-0 flex h-3 w-3"
               >
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-light bg-emerald-500 dark:border-neutral-900" />
+                <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-light bg-emerald-500 dark:border-neutral-900" />
               </span>
             </div>
 
             {!isCollapsed && (
               <motion.div
-                initial={{ opacity: 0, y: 4 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="mt-3 space-y-0.5"
+                initial={{ opacity: 0, x: 8 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="mt-2.5 space-y-0.5"
               >
                 <div className="flex items-center justify-center gap-1.5">
                   <Link href="/">
-                    <h2 className="text-base font-semibold tracking-tight text-neutral-900 dark:text-neutral-50">
+                    <h2 className="text-sm font-bold tracking-tight text-neutral-900 dark:text-neutral-50">
                       Muhammad Arifin
                     </h2>
                   </Link>
                   <Tooltip title="Verified">
-                    <VerifiedIcon size={16} className="text-blue-400" />
+                    <VerifiedIcon size={15} className="text-blue-400" />
                   </Tooltip>
                 </div>
-                <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                   Full-Stack Developer
                 </p>
               </motion.div>
             )}
           </div>
 
-          <div className="my-2 border-t border-neutral-200/80 dark:border-neutral-800" />
-
-          {/* Navigation Menu */}
-          <nav aria-label="Desktop navigation" className="flex flex-col gap-1">
+          {/* Navigation Menu with Scroll-Spy (Distinctive Icon-Box + Active Rail) */}
+          <nav
+            aria-label="Desktop navigation"
+            className={clsx(
+              "relative flex flex-col gap-1.5",
+              isCollapsed ? "items-center" : "w-full",
+            )}
+          >
             {filteredMenu.map((item) => {
-              const isActive = pathname === item.href;
+              const sectionId = item.href.replace(/^#/, "") as SectionId;
+              const isActive = isHomePage
+                ? activeSection === sectionId
+                : selectedLayoutSegment === "projects" &&
+                  sectionId === "projects";
+
               return (
-                <Link
+                <a
                   key={item.href}
                   href={item.href}
-                  prefetch={true}
+                  onClick={(e) => handleNavClick(e, item.href)}
                   title={isCollapsed ? tNav(item.title) : undefined}
                   aria-current={isActive ? "page" : undefined}
                   className={clsx(
-                    "group relative flex items-center rounded-xl transition-all duration-200",
+                    "group relative flex items-center transition-all duration-200",
                     isCollapsed
-                      ? "h-11 justify-center px-0"
-                      : "gap-3 px-3.5 py-2.5",
+                      ? "h-10 w-10 justify-center rounded-xl"
+                      : "gap-3 rounded-xl px-2.5 py-2 hover:translate-x-1",
                     isActive
                       ? "text-neutral-950 dark:text-neutral-50"
-                      : "text-neutral-600 hover:bg-neutral-200/60 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800/70 dark:hover:text-neutral-100",
+                      : "text-neutral-500 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100",
                   )}
                 >
-                  {isActive && (
+                  {/* Animated Left Accent Bar */}
+                  {isActive && !isCollapsed && (
                     <motion.span
-                      layoutId="desktop-sidebar-active-pill"
+                      layoutId="desktop-nav-rail"
                       transition={{
                         type: "spring",
-                        stiffness: 380,
+                        stiffness: 400,
                         damping: 30,
                       }}
-                      className="absolute inset-0 rounded-xl border border-primary/40 bg-primary/15 dark:bg-primary/15"
+                      className="absolute -left-2 top-1/2 h-5 w-1 -translate-y-1/2 rounded-full bg-primary shadow-[0_0_10px_var(--theme-accent)]"
                     />
                   )}
+
+                  {/* Icon Badge Box */}
                   <span
                     className={clsx(
-                      "relative z-10 flex items-center justify-center transition-transform duration-200 group-hover:-rotate-12",
-                      isActive && "text-neutral-950 dark:text-primary",
+                      "relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-all duration-200",
+                      isActive
+                        ? "border-primary bg-primary text-neutral-950 shadow-[0_0_14px_rgba(251,228,0,0.3)]"
+                        : "border-neutral-300/70 bg-neutral-100/70 text-neutral-600 group-hover:border-primary/60 group-hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-950/60 dark:text-neutral-400 dark:group-hover:border-primary/60 dark:group-hover:text-primary",
                     )}
                   >
                     {item.icon}
                   </span>
+
                   {!isCollapsed && (
-                    <span className="relative z-10 flex-grow text-sm font-medium">
+                    <span
+                      className={clsx(
+                        "relative z-10 flex-grow text-xs tracking-wide transition-all",
+                        isActive ? "font-bold" : "font-medium",
+                      )}
+                    >
                       {tNav(item.title)}
                     </span>
                   )}
-                  {!isCollapsed && isActive && (
-                    <span className="relative z-10 h-1.5 w-1.5 rounded-full bg-primary" />
-                  )}
-                </Link>
+                </a>
               );
             })}
           </nav>
 
-          <div className="my-3 border-t border-neutral-200/80 dark:border-neutral-800" />
+          {/* Controls: Theme Palette, Sound, Language & Socials */}
+          <div className="mt-4">
+            {isCollapsed ? (
+              <div className="flex flex-col items-center gap-2">
+                <ThemePalettePicker compact align="right" />
+                <SoundToggle compact />
+              </div>
+            ) : (
+              <div className="space-y-3">
+                <ThemePalettePicker />
 
-          {/* Theme Palette Picker + Sound + Language Switcher */}
-          {isCollapsed ? (
-            <div className="flex flex-col items-center gap-2">
-              <ThemePalettePicker compact align="right" />
-              <SoundToggle compact />
-            </div>
-          ) : (
-            <div className="space-y-3">
-              <ThemePalettePicker />
-              <div className="flex items-center justify-between pt-1">
-                <span className="text-[11px] font-medium uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                  Sound
-                </span>
-                <SoundToggle />
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-medium uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
-                  Language
-                </span>
-                <IntlToggle />
-              </div>
+                <div className="flex items-center justify-between gap-2">
+                  <SoundToggle />
+                  <IntlToggle />
+                </div>
 
-              {/* Compact Social Links */}
-              <div className="flex items-center justify-center gap-3 pt-2 text-neutral-500 dark:text-neutral-400">
-                {SIDEBAR_SOCIALS.map((social) => (
-                  <a
-                    key={social.name}
-                    href={social.href}
-                    target={
-                      social.href.startsWith("http") ? "_blank" : undefined
-                    }
-                    rel={
-                      social.href.startsWith("http")
-                        ? "noopener noreferrer"
-                        : undefined
-                    }
-                    aria-label={social.name}
-                    title={social.name}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-neutral-200/80 bg-neutral-100/60 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-800/50 dark:hover:border-primary dark:hover:text-primary"
-                  >
-                    {social.icon}
-                  </a>
-                ))}
+                <div className="flex items-center justify-center gap-2.5 pt-1 text-neutral-500 dark:text-neutral-400">
+                  {SIDEBAR_SOCIALS.map((social) => (
+                    <a
+                      key={social.name}
+                      href={social.href}
+                      target={
+                        social.href.startsWith("http") ? "_blank" : undefined
+                      }
+                      rel={
+                        social.href.startsWith("http")
+                          ? "noopener noreferrer"
+                          : undefined
+                      }
+                      aria-label={social.name}
+                      title={social.name}
+                      className="flex h-7 w-7 items-center justify-center rounded-full border border-neutral-200/80 bg-neutral-100/60 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:text-neutral-950 dark:border-neutral-800 dark:bg-neutral-800/50 dark:hover:border-primary dark:hover:text-primary"
+                    >
+                      {social.icon}
+                    </a>
+                  ))}
+                </div>
               </div>
-
-              <div className="pt-1">
-                <Copyright />
-              </div>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </motion.aside>
     </header>

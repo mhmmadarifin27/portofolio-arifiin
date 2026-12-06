@@ -57,7 +57,7 @@ const ProjectDetailPage = async ({ params }: ProjectDetailPageProps) => {
 
   return (
     <Container data-aos="fade-up">
-      <BackButton url="/projects" />
+      <BackButton url="/#projects" />
       <PageHeading title={data?.title} description={data?.description} />
       <ProjectDetail {...data} />
     </Container>

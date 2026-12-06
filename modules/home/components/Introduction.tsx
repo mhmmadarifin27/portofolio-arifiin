@@ -19,11 +19,7 @@ const Introduction = () => {
         </div>
 
         <div className="space-y-4">
-          <ul className="ml-5 flex list-disc flex-col gap-x-10 gap-y-2 text-neutral-700 dark:text-neutral-400 md:flex-row">
-            <li>{t("location")}</li>
-            <li>{t("location_type")}</li>
-          </ul>
-          <div className="mt-6 space-y-4 text-justify leading-7 text-neutral-600 dark:text-neutral-300">
+          <div className="mt-4 space-y-4 text-justify leading-7 text-neutral-600 dark:text-neutral-300">
             {paragraphData.map((paragraph) => (
               <div key={paragraph.index}>
                 {t(`resume.paragraph_${paragraph.index}`)}

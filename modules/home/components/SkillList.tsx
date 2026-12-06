@@ -1,10 +1,7 @@
 "use client";
 
-import { BiCodeAlt as SkillsIcon } from "react-icons/bi";
 import { useTranslations } from "next-intl";
 
-import SectionHeading from "@/common/components/elements/SectionHeading";
-import SectionSubHeading from "@/common/components/elements/SectionSubHeading";
 import MarqueeElement from "@/common/components/elements/MarqueeElement";
 import { STACKS } from "@/common/constants/stacks";
 import SkillCard from "./SkillCard";
@@ -45,12 +42,16 @@ const SkillList = () => {
   ];
 
   return (
-    <section className="w-full space-y-5 overflow-hidden">
-      <div className="space-y-2">
-        <SectionHeading title={t("skills.title")} icon={<SkillsIcon />} />
-        <SectionSubHeading>
-          <p>{t("skills.sub_title")}</p>
-        </SectionSubHeading>
+    <section className="w-full space-y-6 overflow-hidden">
+      {/* Centered Clean Heading & Subtitle */}
+      <div className="flex flex-col items-center space-y-1.5 text-center">
+        <h2 className="text-2xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50">
+          {t("skills.title")}
+        </h2>
+        <p className="text-sm text-neutral-600 dark:text-neutral-400">
+          {t("skills.sub_title")}
+        </p>
+        <span className="mt-1 h-1 w-10 rounded-full bg-primary" />
       </div>
 
       <div className="flex w-full flex-col gap-1 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
