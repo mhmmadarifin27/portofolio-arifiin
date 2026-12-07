@@ -1,0 +1,74 @@
+{
+  "title": "PayoCatet — Aplikasi Pencatat Keuangan Pribadi & Scan Nota Offline",
+  "slug": "payocatet",
+  "summary": {
+    "id": "PayoCatet adalah aplikasi mobile pencatat keuangan pribadi berbasis Flutter dan Supabase yang dirancang agar pengguna dapat mencatat pemasukan dan pengeluaran harian dalam kurang dari 10 detik. Dilengkapi fitur Scan Nota OCR on-device (offline), target tabungan, transaksi rutin otomatis, grafik statistik bulanan, notifikasi pengingat lokal, serta 6 tema warna dinamis dengan Mode Gelap.",
+    "en": "PayoCatet is a cross-platform personal finance mobile application built with Flutter and Supabase, designed to record daily income and expenses in under 10 seconds. It features on-device offline receipt OCR scanning, savings goal tracking, automated recurring transactions, interactive monthly spending analytics, local scheduled reminders, and 6 dynamic color themes with Dark Mode."
+  },
+  "techStack": [
+    "Flutter",
+    "Dart",
+    "Material 3",
+    "Provider",
+    "Supabase",
+    "PostgreSQL",
+    "Row Level Security (RLS)",
+    "Google ML Kit OCR",
+    "fl_chart",
+    "Flutter Local Notifications",
+    "SharedPreferences"
+  ],
+  "links": {
+    "github": "https://github.com/mhmmadarifin27/Payocatet",
+    "liveDemo": null
+  },
+  "metrics": {
+    "automatedTests": 35,
+    "dynamicThemes": 6,
+    "defaultCategories": 24,
+    "offlineReceiptOcr": true
+  },
+  "screenshots": [
+    {
+      "role": "cover",
+      "file": "screenshots/01-cover-thumbnail-16x9.png",
+      "width": 1200,
+      "height": 675,
+      "aspectRatio": "16:9",
+      "caption": "PayoCatet — Dashboard Beranda dalam bingkai HP berlatar kode Flutter"
+    },
+    {
+      "role": "feature",
+      "file": "screenshots/02-beranda-dashboard-mobile.png",
+      "width": 900,
+      "height": 2000,
+      "aspectRatio": "9:20",
+      "caption": "Beranda Utama: Saldo, Aksi Cepat, Kategori, Transaksi Otomatis & Curved Sliding Navbar"
+    },
+    {
+      "role": "feature",
+      "file": "screenshots/03-login-modern-mobile.png",
+      "width": 900,
+      "height": 2000,
+      "aspectRatio": "9:20",
+      "caption": "Halaman Login & Daftar Modern dengan Validasi Inline dan Tema Dinamis"
+    },
+    {
+      "role": "feature",
+      "file": "screenshots/04-scan-nota-ocr-16x9.png",
+      "width": 1200,
+      "height": 675,
+      "aspectRatio": "16:9",
+      "caption": "Fitur Scan Nota Offline berbasis Google ML Kit OCR (2D Spatial Reconstruction)"
+    },
+    {
+      "role": "feature",
+      "file": "screenshots/05-tabungan-dark-mode-16x9.png",
+      "width": 1200,
+      "height": 675,
+      "aspectRatio": "16:9",
+      "caption": "Target Tabungan dalam Mode Gelap & Tema Merah Koral"
+    }
+  ],
+  "markdownFile": "payocatet-portfolio.md"
+}

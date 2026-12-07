@@ -1,0 +1,68 @@
+{
+  "title": "PosyanduGo — Multi-Tenant Community Health SaaS & SAW Nutrition DSS",
+  "slug": "posyandugo-saas-spk-gizi",
+  "summary": {
+    "id": "Platform SaaS multi-tenant berbasis web untuk digitalisasi layanan Posyandu terpadu (e-KMS digital standar WHO, skrining Ibu Hamil/Menyusui & Lansia PTM, serta pelaporan resmi), dilengkapi Sistem Pendukung Keputusan metode Simple Additive Weighting (SAW) guna menentukan prioritas penerima Menu Bergizi Gratis (MBG) secara objektif.",
+    "en": "A multi-tenant web SaaS platform for end-to-end community health post (Posyandu) digitization—featuring automated WHO e-KMS growth tracking, maternal & elderly screenings, and official reporting—integrated with a Simple Additive Weighting (SAW) Decision Support System for objective nutrition aid prioritization."
+  },
+  "techStack": [
+    "Next.js 16",
+    "React 19",
+    "TypeScript",
+    "Tailwind CSS v4",
+    "Supabase",
+    "PostgreSQL",
+    "Framer Motion",
+    "Recharts",
+    "SheetJS (xlsx)",
+    "Radix UI",
+    "Vercel"
+  ],
+  "links": {
+    "github": "https://github.com/mhmmadarifin27/Posyandu-melati",
+    "liveDemo": "https://posyandugo.vercel.app"
+  },
+  "coverImage": "screenshots/00-cover-posyandugo-1200x675.png",
+  "screenshots": [
+    {
+      "file": "screenshots/00-cover-posyandugo-1200x675.png",
+      "label": "Thumbnail Cover 16:9 (Multi-Screen Hero)",
+      "type": "cover"
+    },
+    {
+      "file": "screenshots/01-landing-hero-desktop.png",
+      "label": "Landing Page Hero (Desktop)",
+      "type": "desktop"
+    },
+    {
+      "file": "screenshots/02-dashboard-admin-desktop.png",
+      "label": "Dashboard Operasional Admin Posyandu",
+      "type": "desktop"
+    },
+    {
+      "file": "screenshots/03-ekms-who-desktop.png",
+      "label": "Kurva Pertumbuhan e-KMS Digital WHO",
+      "type": "desktop"
+    },
+    {
+      "file": "screenshots/04-spk-saw-mbg-desktop.png",
+      "label": "SPK Rekomendasi Menu MBG (Metode SAW)",
+      "type": "desktop"
+    },
+    {
+      "file": "screenshots/05-super-admin-supervisi-desktop.png",
+      "label": "Portal Super Admin Puskesmas (Multi-Tenant)",
+      "type": "desktop"
+    },
+    {
+      "file": "screenshots/06-mobile-dashboard.png",
+      "label": "Tampilan Mobile — Dashboard Posyandu",
+      "type": "mobile"
+    },
+    {
+      "file": "screenshots/07-mobile-spk-saw.png",
+      "label": "Tampilan Mobile — SPK SAW MBG",
+      "type": "mobile"
+    }
+  ]
+}

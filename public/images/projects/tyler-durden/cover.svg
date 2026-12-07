@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="55%" stop-color="#141417"/>
+      <stop offset="100%" stop-color="#1c0d10"/>
+    </linearGradient>
+    <radialGradient id="crimsonGlow" cx="78%" cy="32%" r="48%">
+      <stop offset="0%" stop-color="#dc2626" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#991b1b" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accentBar" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.035" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#222227"/>
+      <stop offset="100%" stop-color="#111114"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Base Dark Gritty Canvas -->
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+  <rect width="1200" height="675" fill="url(#crimsonGlow)"/>
+
+  <!-- Top Editorial Nav Strip -->
+  <rect x="0" y="0" width="1200" height="64" fill="#09090b" fill-opacity="0.72"/>
+  <line x1="0" y1="64" x2="1200" y2="64" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1"/>
+  <rect x="56" y="24" width="10" height="16" fill="#ef4444"/>
+  <text x="76" y="38" fill="#fafafa" font-family="'Arial Black', Impact, sans-serif" font-size="18" letter-spacing="4">TYLER DURDEN</text>
+  <text x="275" y="37" fill="#71717a" font-family="monospace" font-size="12" letter-spacing="2">// PROJECT MAYHEM</text>
+
+  <!-- Nav Links (Mock Editorial Topbar) -->
+  <text x="815" y="37" fill="#d4d4d8" font-family="monospace" font-size="12" letter-spacing="2">CATALOG [60]</text>
+  <text x="955" y="37" fill="#a1a1aa" font-family="monospace" font-size="12" letter-spacing="2">JOURNAL</text>
+  <rect x="1055" y="20" width="88" height="26" rx="2" fill="#ef4444"/>
+  <text x="1099" y="37" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="11" font-weight="700" letter-spacing="1.5">BAG (02)</text>
+
+  <!-- Left Editorial Headline -->
+  <g transform="translate(56, 132)">
+    <rect x="0" y="0" width="234" height="28" rx="2" fill="#ef4444" fill-opacity="0.14" stroke="#ef4444" stroke-opacity="0.5"/>
+    <circle cx="14" cy="14" r="3.5" fill="#ef4444"/>
+    <text x="28" y="18" fill="#fca5a5" font-family="monospace" font-size="11" font-weight="700" letter-spacing="2">ISSUE 04 • PAPER STREET</text>
+
+    <text x="0" y="106" fill="#fafafa" font-family="Impact, 'Arial Black', sans-serif" font-size="78" letter-spacing="2">YOU ARE NOT</text>
+    <text x="0" y="188" fill="#fafafa" font-family="Impact, 'Arial Black', sans-serif" font-size="78" letter-spacing="2">YOUR <tspan fill="#ef4444">KHAKIS.</tspan></text>
+
+    <rect x="0" y="214" width="84" height="4" fill="url(#accentBar)"/>
+
+    <text x="0" y="256" fill="#a1a1aa" font-family="system-ui, -apple-system, sans-serif" font-size="19">Streetwear Catalog &amp; Interactive Brand Journal.</text>
+    <text x="0" y="284" fill="#71717a" font-family="system-ui, -apple-system, sans-serif" font-size="15">60 curated pieces • Persistent cart • Direct WhatsApp checkout</text>
+
+    <!-- Primary CTA Mock -->
+    <rect x="0" y="320" width="248" height="48" rx="3" fill="#fafafa"/>
+    <text x="124" y="349" text-anchor="middle" fill="#09090b" font-family="monospace" font-size="13" font-weight="700" letter-spacing="2">EXPLORE THE MAYHEM →</text>
+
+    <rect x="264" y="320" width="166" height="48" rx="3" fill="none" stroke="#52525b" stroke-width="1.5"/>
+    <text x="347" y="349" text-anchor="middle" fill="#e4e4e7" font-family="monospace" font-size="13" font-weight="700" letter-spacing="2">READ JOURNAL</text>
+
+    <!-- Tech Stack Footer Strip -->
+    <g transform="translate(0, 412)">
+      <rect x="0" y="0" width="88" height="28" rx="14" fill="#18181b" stroke="#3f3f46"/>
+      <text x="44" y="18" text-anchor="middle" fill="#e4e4e7" font-family="monospace" font-size="11">ASTRO 5</text>
+
+      <rect x="98" y="0" width="92" height="28" rx="14" fill="#18181b" stroke="#3f3f46"/>
+      <text x="144" y="18" text-anchor="middle" fill="#e4e4e7" font-family="monospace" font-size="11">REACT 19</text>
+
+      <rect x="200" y="0" width="114" height="28" rx="14" fill="#18181b" stroke="#3f3f46"/>
+      <text x="257" y="18" text-anchor="middle" fill="#e4e4e7" font-family="monospace" font-size="11">TAILWIND V4</text>
+
+      <rect x="324" y="0" width="128" height="28" rx="14" fill="#18181b" stroke="#3f3f46"/>
+      <text x="388" y="18" text-anchor="middle" fill="#e4e4e7" font-family="monospace" font-size="11">WHATSAPP API</text>
+    </g>
+  </g>
+
+  <!-- Right Side Editorial Lookbook Showcase Cards -->
+  <g transform="translate(725, 118)">
+    <!-- Main Featured Streetwear Card -->
+    <rect x="0" y="0" width="418" height="466" rx="10" fill="url(#cardGrad)" stroke="#3f3f46" stroke-width="1.5"/>
+
+    <!-- Card Header -->
+    <text x="24" y="36" fill="#71717a" font-family="monospace" font-size="11" letter-spacing="2">ITEM #001 // LIMITED DROP</text>
+    <rect x="318" y="18" width="76" height="24" rx="2" fill="#ef4444"/>
+    <text x="356" y="34" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="10" font-weight="700" letter-spacing="1.5">LIMITED</text>
+
+    <!-- Stylized Jacket Silhouette Artwork -->
+    <rect x="24" y="54" width="370" height="236" rx="6" fill="#0d0d10" stroke="#27272a"/>
+    <g transform="translate(209, 172)">
+      <!-- Background target circle -->
+      <circle cx="0" cy="0" r="82" fill="none" stroke="#ef4444" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="6 6"/>
+      <circle cx="0" cy="0" r="56" fill="#ef4444" fill-opacity="0.08"/>
+      <!-- Minimalist Streetwear Jacket Vector -->
+      <path d="M -38 -62 L -14 -70 L 0 -52 L 14 -70 L 38 -62 L 64 -20 L 44 10 L 36 -8 L 36 68 L -36 68 L -36 -8 L -44 10 L -64 -20 Z" fill="#18181b" stroke="#f4f4f5" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="0" y1="-52" x2="0" y2="68" stroke="#ef4444" stroke-width="2"/>
+      <!-- Pocket & stripe details -->
+      <rect x="-26" y="-12" width="16" height="14" rx="1" fill="none" stroke="#a1a1aa" stroke-width="1.5"/>
+      <rect x="10" y="-12" width="16" height="14" rx="1" fill="none" stroke="#a1a1aa" stroke-width="1.5"/>
+      <line x1="-28" y1="46" x2="28" y2="46" stroke="#3f3f46" stroke-width="1.5"/>
+    </g>
+    <text x="40" y="274" fill="#52525b" font-family="monospace" font-size="10" letter-spacing="2">CONCEPT • SPECS • DIRECTIVE</text>
+
+    <!-- Product Info -->
+    <text x="24" y="328" fill="#fafafa" font-family="'Arial Black', Impact, sans-serif" font-size="22" letter-spacing="1.5">PAPER STREET JACKET</text>
+    <text x="24" y="354" fill="#a1a1aa" font-family="monospace" font-size="13">Heavyweight Distressed Canvas • Crimson Stitch</text>
+
+    <!-- Size Pills -->
+    <g transform="translate(24, 376)">
+      <rect x="0" y="0" width="38" height="30" rx="3" fill="#18181b" stroke="#3f3f46"/>
+      <text x="19" y="19" text-anchor="middle" fill="#a1a1aa" font-family="monospace" font-size="12">S</text>
+
+      <rect x="46" y="0" width="38" height="30" rx="3" fill="#fafafa"/>
+      <text x="65" y="19" text-anchor="middle" fill="#09090b" font-family="monospace" font-size="12" font-weight="700">M</text>
+
+      <rect x="92" y="0" width="38" height="30" rx="3" fill="#18181b" stroke="#3f3f46"/>
+      <text x="111" y="19" text-anchor="middle" fill="#a1a1aa" font-family="monospace" font-size="12">L</text>
+
+      <rect x="138" y="0" width="42" height="30" rx="3" fill="#18181b" stroke="#3f3f46"/>
+      <text x="159" y="19" text-anchor="middle" fill="#a1a1aa" font-family="monospace" font-size="12">XL</text>
+
+      <text x="370" y="21" text-anchor="end" fill="#ef4444" font-family="monospace" font-size="18" font-weight="700">$145.00</text>
+    </g>
+
+    <!-- Dispatch Button -->
+    <rect x="24" y="418" width="370" height="34" rx="3" fill="#ef4444"/>
+    <text x="209" y="439" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="12" font-weight="700" letter-spacing="2">DISPATCH ITEM VIA WHATSAPP</text>
+  </g>
+
+  <!-- Bottom Marquee Strip -->
+  <rect x="0" y="635" width="1200" height="40" fill="#ef4444"/>
+  <text x="600" y="660" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="13" font-weight="700" letter-spacing="3.5">
+    RULE #1: STREETWEAR ARCHIVE  •  60 CURATED ITEMS  •  INTERACTIVE STORYBOARD  •  ZERO-BACKEND COMMERCE
+  </text>
+</svg>

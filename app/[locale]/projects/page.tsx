@@ -20,7 +20,8 @@ export async function generateMetadata({
   return {
     title: `${t("title")} ${METADATA.exTitle}`,
     description: t("description"),
-    keywords: "portfolio frontend developer, software engineer jambi",
+    keywords:
+      "portfolio full-stack developer, software engineer palembang, Muhammad Arifin, Next.js, Flutter, Supabase",
     alternates: {
       canonical: `${domain}/${locale}/projects`,
     },

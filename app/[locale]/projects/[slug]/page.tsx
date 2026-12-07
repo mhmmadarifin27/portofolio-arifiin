@@ -1,4 +1,5 @@
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 
 import BackButton from "@/common/components/elements/BackButton";
@@ -7,8 +8,8 @@ import PageHeading from "@/common/components/elements/PageHeading";
 import ProjectDetail from "@/modules/projects/components/ProjectDetail";
 import { ProjectItem } from "@/common/types/projects";
 import { METADATA } from "@/common/constants/metadata";
-import { loadMdxFiles } from "@/common/libs/mdx";
-import { getProjectsDataBySlug } from "@/services/projects";
+import { routing } from "@/i18n/routing";
+import { PROJECTS_DATA, getProjectsDataBySlug } from "@/services/projects";
 
 interface ProjectDetailPageProps {
   params: Promise<{
@@ -17,12 +18,19 @@ interface ProjectDetailPageProps {
   }>;
 }
 
-const getProjectDetail = async (slug: string): Promise<ProjectItem> => {
-  const projects = await getProjectsDataBySlug(slug);
-  const contents = loadMdxFiles();
-  const content = contents.find((item) => item.slug === slug);
-  const response = { ...projects, content: content?.content || projects?.content };
-  return JSON.parse(JSON.stringify(response));
+export const generateStaticParams = () => {
+  return routing.locales.flatMap((locale) =>
+    PROJECTS_DATA.filter((item) => item.is_show).map((project) => ({
+      locale,
+      slug: project.slug,
+    })),
+  );
+};
+
+const getProjectDetail = async (slug: string): Promise<ProjectItem | null> => {
+  const project = await getProjectsDataBySlug(slug);
+  if (!project) return null;
+  return JSON.parse(JSON.stringify(project));
 };
 
 export const generateMetadata = async ({
@@ -30,20 +38,31 @@ export const generateMetadata = async ({
 }: ProjectDetailPageProps): Promise<Metadata> => {
   const { slug, locale } = await params;
   const project = await getProjectDetail(slug);
+
+  if (!project) {
+    return {
+      title: `Project Not Found ${METADATA.exTitle}`,
+    };
+  }
+
+  const isId = locale === "id";
+  const displayTitle = isId && project.title_id ? project.title_id : project.title;
+  const displayDesc =
+    isId && project.description_id ? project.description_id : project.description;
   const domain = process.env.DOMAIN || "http://localhost:3000";
 
   return {
-    title: `${project.title} ${METADATA.exTitle}`,
-    description: project.description,
+    title: `${displayTitle} ${METADATA.exTitle}`,
+    description: displayDesc,
     openGraph: {
       images: project.image,
       url: `${METADATA.openGraph.url || domain}/${project.slug}`,
       siteName: METADATA.openGraph.siteName,
-      locale: locale === "id" ? "id_ID" : "en_US",
+      locale: isId ? "id_ID" : "en_US",
       type: "article",
       authors: [METADATA.creator],
     },
-    keywords: project.title,
+    keywords: [displayTitle, ...project.stacks].join(", "),
     alternates: {
       canonical: `${domain}/${locale}/projects/${slug}`,
     },
@@ -55,10 +74,19 @@ const ProjectDetailPage = async ({ params }: ProjectDetailPageProps) => {
   setRequestLocale(locale);
   const data = await getProjectDetail(slug);
 
+  if (!data) {
+    notFound();
+  }
+
+  const isId = locale === "id";
+  const displayTitle = isId && data.title_id ? data.title_id : data.title;
+  const displayDesc =
+    isId && data.description_id ? data.description_id : data.description;
+
   return (
-    <Container data-aos="fade-up">
+    <Container>
       <BackButton url="/#projects" />
-      <PageHeading title={data?.title} description={data?.description} />
+      <PageHeading title={displayTitle} description={displayDesc} />
       <ProjectDetail {...data} />
     </Container>
   );

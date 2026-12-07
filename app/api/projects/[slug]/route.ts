@@ -9,6 +9,14 @@ export const GET = async (
   try {
     const { slug } = await params;
     const data = await getProjectsDataBySlug(slug);
+
+    if (!data) {
+      return NextResponse.json(
+        { message: "Project not found" },
+        { status: 404 },
+      );
+    }
+
     return NextResponse.json(data, { status: 200 });
   } catch {
     return NextResponse.json(

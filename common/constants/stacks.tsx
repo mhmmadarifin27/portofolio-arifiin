@@ -39,6 +39,7 @@ import {
   SiShadcnui,
   SiAxios,
   SiFlutter,
+  SiDart,
   SiFigma,
 } from "react-icons/si";
 import { RiShieldKeyholeFill } from "react-icons/ri";
@@ -227,6 +228,12 @@ export const STACKS: SkillProps = {
     icon: <SiFlutter size={iconSize} />,
     background: "bg-sky-500",
     color: "text-sky-500",
+    isActive: true,
+  },
+  Dart: {
+    icon: <SiDart size={iconSize} />,
+    background: "bg-cyan-500",
+    color: "text-cyan-400",
     isActive: true,
   },
   Figma: {
