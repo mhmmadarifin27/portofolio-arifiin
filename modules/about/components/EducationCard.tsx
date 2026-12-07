@@ -23,7 +23,8 @@ const EducationCard = ({
           height={70}
           src={logo}
           alt={school}
-          className="shrink-0"
+          unoptimized
+          className="h-[70px] w-[70px] shrink-0 rounded-lg border-[1.5px] border-neutral-300 bg-white object-contain p-1 dark:border-neutral-700"
         />
       ) : (
         <CompanyIcon size={65} />

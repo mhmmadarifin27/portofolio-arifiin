@@ -27,14 +27,29 @@ const CareerCard = ({
   end_date,
   link,
   type,
+  type_id,
   location_type,
+  location_type_id,
   responsibilities,
+  responsibilities_id,
   lessons_learned,
+  lessons_learned_id,
   impact,
+  impact_id,
 }: CareerProps) => {
   const [isShowDetails, setIsShowDetails] = useState(false);
 
   const locale = useLocale();
+  const isId = locale === "id";
+
+  const activeType = isId && type_id ? type_id : type;
+  const activeLocationType =
+    isId && location_type_id ? location_type_id : location_type;
+  const activeResponsibilities =
+    isId && responsibilities_id ? responsibilities_id : responsibilities;
+  const activeLessons =
+    isId && lessons_learned_id ? lessons_learned_id : lessons_learned;
+  const activeImpact = isId && impact_id ? impact_id : impact;
 
   const startDate = new Date(start_date);
   const endDate = end_date ? new Date(end_date) : new Date();
@@ -72,7 +87,8 @@ const CareerCard = ({
           height={60}
           src={logo}
           alt={company}
-          className="shrink-0 rounded-lg border-[1.5px] border-neutral-300 bg-neutral-100 dark:border-neutral-700"
+          unoptimized
+          className="h-[60px] w-[60px] shrink-0 rounded-lg border-[1.5px] border-neutral-300 bg-white object-contain p-1 dark:border-neutral-700"
         />
       ) : (
         <CompanyIcon size={60} className="shrink-0 text-neutral-500" />
@@ -108,14 +124,14 @@ const CareerCard = ({
               •
             </span>
             <span className="text-neutral-600 dark:text-neutral-400">
-              {type}
+              {activeType}
             </span>
 
             <span className="hidden text-neutral-300 dark:text-neutral-700 md:block">
               •
             </span>
             <span className="text-neutral-600 dark:text-neutral-400">
-              {location_type}
+              {activeLocationType}
             </span>
           </div>
 
@@ -147,31 +163,32 @@ const CareerCard = ({
                 >
                   <div className="space-y-4 py-3 leading-normal text-neutral-600 dark:text-neutral-400">
                     {/* Responsibilities Section */}
-                    {responsibilities && responsibilities.length > 0 && (
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2 font-semibold text-primary">
-                          <ResponsibilityIcon size={16} />
-                          <span className="text-xs uppercase tracking-wider">
-                            {responsibilityLabel}
-                          </span>
+                    {activeResponsibilities &&
+                      activeResponsibilities.length > 0 && (
+                        <div className="space-y-2">
+                          <div className="flex items-center gap-2 font-semibold text-primary">
+                            <ResponsibilityIcon size={16} />
+                            <span className="text-xs uppercase tracking-wider">
+                              {responsibilityLabel}
+                            </span>
+                          </div>
+                          <ul className="space-y-1 text-xs leading-relaxed opacity-90">
+                            {activeResponsibilities.map((item, index) => (
+                              <li key={index} className="flex items-start gap-2">
+                                <span className="font-bold text-neutral-700 dark:text-neutral-300">
+                                  ✓
+                                </span>
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
                         </div>
-                        <ul className="space-y-1 text-xs leading-relaxed opacity-90">
-                          {responsibilities.map((item, index) => (
-                            <li key={index} className="flex items-start gap-2">
-                              <span className="font-bold text-neutral-700 dark:text-neutral-300">
-                                ✓
-                              </span>
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
+                      )}
 
                     {/* Lessons Learned & Impact Grid */}
                     <div className="grid grid-cols-1 gap-4 dark:border-neutral-800 sm:grid-cols-2 md:mt-4 md:border-t md:border-neutral-200 md:pt-4">
                       {/* What I Learned */}
-                      {lessons_learned && lessons_learned.length > 0 && (
+                      {activeLessons && activeLessons.length > 0 && (
                         <div className="space-y-2">
                           <div className="flex items-center gap-2 font-semibold text-primary">
                             <LearnIcon size={16} />
@@ -180,7 +197,7 @@ const CareerCard = ({
                             </span>
                           </div>
                           <ul className="space-y-1 text-xs leading-relaxed opacity-90">
-                            {lessons_learned.map((item, index) => (
+                            {activeLessons.map((item, index) => (
                               <li
                                 key={index}
                                 className="flex items-start gap-2"
@@ -196,7 +213,7 @@ const CareerCard = ({
                       )}
 
                       {/* Impact */}
-                      {impact && impact.length > 0 && (
+                      {activeImpact && activeImpact.length > 0 && (
                         <div className="space-y-2">
                           <div className="flex items-center gap-2 font-semibold text-primary dark:text-primary">
                             <ImpactIcon size={16} />
@@ -205,7 +222,7 @@ const CareerCard = ({
                             </span>
                           </div>
                           <ul className="space-y-1 text-xs leading-relaxed opacity-90">
-                            {impact.map((item, index) => (
+                            {activeImpact.map((item, index) => (
                               <li
                                 key={index}
                                 className="flex items-start gap-2"
