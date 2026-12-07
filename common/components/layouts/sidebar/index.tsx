@@ -24,7 +24,7 @@ import {
   scrollToSection,
   useActiveSection,
 } from "@/hooks/useActiveSection";
-import Image from "../../elements/Image";
+import FlipAvatar from "../../elements/FlipAvatar";
 import Tooltip from "../../elements/Tooltip";
 import IntlToggle from "./IntlToggle";
 import ThemePalettePicker from "./ThemePalettePicker";
@@ -95,60 +95,57 @@ export default function Sidebar() {
         transition={{ type: "spring", stiffness: 300, damping: 28 }}
         className="fixed right-0 top-1/2 z-30 hidden -translate-y-1/2 lg:flex"
       >
+        {/* Collapse / Expand Toggle Button at the Curved Apex */}
+        <motion.button
+          type="button"
+          whileHover={{ scale: 1.12 }}
+          whileTap={{ scale: 0.9 }}
+          onClick={() => setIsCollapsed((prev) => !prev)}
+          aria-label={isCollapsed ? "Buka sidebar" : "Tutup sidebar"}
+          title={isCollapsed ? "Buka sidebar" : "Tutup sidebar"}
+          className="absolute -left-4 top-1/2 z-40 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-neutral-300 bg-light text-neutral-800 shadow-lg transition-colors hover:border-primary hover:text-neutral-950 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:border-primary dark:hover:text-primary"
+        >
+          {isCollapsed ? (
+            <ChevronLeftIcon size={18} />
+          ) : (
+            <ChevronRightIcon size={18} />
+          )}
+        </motion.button>
+
         <div
           className={clsx(
-            "relative flex w-full flex-col justify-center border-y border-l border-neutral-300/80 bg-light/85 shadow-[-14px_0_44px_rgba(0,0,0,0.12)] backdrop-blur-2xl transition-all duration-300 dark:border-neutral-700/80 dark:bg-neutral-900/80 dark:shadow-[-16px_0_52px_rgba(0,0,0,0.65)]",
+            "relative flex w-full flex-col justify-center border-y border-l border-neutral-300/80 bg-[var(--theme-surface)]/90 shadow-[-14px_0_44px_rgba(0,0,0,0.14)] backdrop-blur-2xl transition-all duration-300 dark:border-neutral-700/80 dark:shadow-[-16px_0_52px_rgba(0,0,0,0.7)]",
             isCollapsed
               ? "rounded-l-full py-8 pl-3 pr-2.5"
               : "rounded-l-[170px] py-10 pl-10 pr-5",
           )}
         >
-          {/* Collapse / Expand Toggle Button at the Curved Apex */}
-          <motion.button
-            type="button"
-            whileHover={{ scale: 1.12 }}
-            whileTap={{ scale: 0.9 }}
-            onClick={() => setIsCollapsed((prev) => !prev)}
-            aria-label={isCollapsed ? "Buka sidebar" : "Tutup sidebar"}
-            title={isCollapsed ? "Buka sidebar" : "Tutup sidebar"}
-            className="absolute -left-4 top-1/2 z-40 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-neutral-300 bg-light text-neutral-800 shadow-lg transition-colors hover:border-primary hover:text-neutral-950 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:hover:border-primary dark:hover:text-primary"
-          >
-            {isCollapsed ? (
-              <ChevronLeftIcon size={18} />
-            ) : (
-              <ChevronRightIcon size={18} />
+          {/* Decorative Theme-Aware Sidebar Background Texture & Ambient Glow */}
+          <div
+            aria-hidden="true"
+            className={clsx(
+              "pointer-events-none absolute inset-0 overflow-hidden opacity-60",
+              isCollapsed ? "rounded-l-full" : "rounded-l-[170px]",
             )}
-          </motion.button>
+            style={{
+              backgroundImage:
+                "radial-gradient(circle at 85% 12%, color-mix(in srgb, var(--theme-accent) 26%, transparent), transparent 52%), radial-gradient(circle at 20% 88%, color-mix(in srgb, var(--theme-accent) 18%, transparent), transparent 48%), radial-gradient(rgba(163, 163, 163, 0.14) 1px, transparent 1px)",
+              backgroundSize: "100% 100%, 100% 100%, 14px 14px",
+            }}
+          />
 
           {/* Profile Section */}
           <div
             className={clsx(
-              "flex flex-col items-center text-center",
+              "relative z-10 flex flex-col items-center text-center",
               isCollapsed ? "mb-3" : "mb-4",
             )}
           >
-            <div className="relative">
-              <Image
-                src="/images/arifin.jpg"
-                width={isCollapsed ? 42 : 76}
-                height={isCollapsed ? 42 : 76}
-                alt="Muhammad Arifin"
-                className={clsx(
-                  "border-2 border-primary/70 object-cover shadow-md transition-all duration-300",
-                  isCollapsed
-                    ? "h-10 w-10 rounded-full"
-                    : "h-[76px] w-[76px] rounded-full hover:scale-105",
-                )}
-                rounded="rounded-full"
-              />
-              <span
-                title="Available for work"
-                className="absolute bottom-0 right-0 flex h-3 w-3"
-              >
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex h-3 w-3 rounded-full border-2 border-light bg-emerald-500 dark:border-neutral-900" />
-              </span>
-            </div>
+            <FlipAvatar
+              size={isCollapsed ? 42 : 76}
+              roundedClass="rounded-full"
+              showStatusDot
+            />
 
             {!isCollapsed && (
               <motion.div

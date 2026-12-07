@@ -13,7 +13,7 @@ import {
 import { HiOutlineMail as MailIcon } from "react-icons/hi";
 
 import { Link } from "@/i18n/navigation";
-import Image from "../../elements/Image";
+import FlipAvatar from "../../elements/FlipAvatar";
 import Tooltip from "../../elements/Tooltip";
 import AnimatedBanner from "../../elements/AnimatedBanner";
 
@@ -59,16 +59,9 @@ const MobileProfileBanner = () => {
 
       {/* Profile Avatar + Identity + Socials + Bio */}
       <div className="relative bg-light/75 px-5 pb-5 backdrop-blur-[2px] dark:bg-dark/75">
-        {/* Overlapping Rounded-Square Avatar */}
+        {/* Overlapping Rounded-Square Flip Avatar (Click -> Pixel Batman!) */}
         <div className="relative z-10 -mt-10 mb-3 w-fit rounded-2xl border-[3px] border-light bg-light shadow-md dark:border-dark dark:bg-dark">
-          <Image
-            src="/images/arifin.jpg"
-            width={78}
-            height={78}
-            alt="Muhammad Arifin"
-            className="h-[78px] w-[78px] rounded-xl object-cover"
-            rounded="rounded-xl"
-          />
+          <FlipAvatar size={78} roundedClass="rounded-xl" />
         </div>
 
         {/* Name & Verified Badge */}

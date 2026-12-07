@@ -9,7 +9,15 @@ import React, {
   useState,
 } from "react";
 
-export type ThemeId = "dark" | "light" | "green" | "blue" | "brown" | "pink";
+export type ThemeId =
+  | "dark"
+  | "light"
+  | "green"
+  | "blue"
+  | "brown"
+  | "pink"
+  | "yellow"
+  | "red";
 
 export interface ThemeMeta {
   id: ThemeId;
@@ -60,6 +68,20 @@ export const THEMES: ThemeMeta[] = [
     name: "Pink",
     swatch: "#f472b6",
     accent: "#f472b6",
+    isDark: true,
+  },
+  {
+    id: "yellow",
+    name: "Kuning",
+    swatch: "#fde047",
+    accent: "#fde047",
+    isDark: true,
+  },
+  {
+    id: "red",
+    name: "Merah",
+    swatch: "#ef4444",
+    accent: "#ef4444",
     isDark: true,
   },
 ];

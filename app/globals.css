@@ -188,6 +188,22 @@
   --theme-text: #fdf2f8;
 }
 
+[data-theme="yellow"] {
+  --theme-bg: #261d04;
+  --theme-surface: #362a07;
+  --theme-accent: #fde047;
+  --theme-border: #6b530e;
+  --theme-text: #fefce8;
+}
+
+[data-theme="red"] {
+  --theme-bg: #19070a;
+  --theme-surface: #2a0c12;
+  --theme-accent: #ef4444;
+  --theme-border: #571824;
+  --theme-text: #fef2f2;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

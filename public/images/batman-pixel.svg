@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="crispEdges">
+  <!-- Gotham Night Sky Backdrop -->
+  <rect width="24" height="24" fill="#090d16"/>
+  <!-- Soft Yellow Bat-Signal Halo Behind Head -->
+  <rect x="6" y="4" width="12" height="14" fill="#fbe400" opacity="0.18"/>
+  <rect x="4" y="6" width="16" height="10" fill="#fbe400" opacity="0.14"/>
+  <!-- Pixel Stars -->
+  <rect x="2" y="3" width="1" height="1" fill="#fde047" opacity="0.8"/>
+  <rect x="20" y="4" width="1" height="1" fill="#e2e8f0" opacity="0.7"/>
+  <rect x="3" y="12" width="1" height="1" fill="#94a3b8" opacity="0.6"/>
+  <rect x="21" y="13" width="1" height="1" fill="#fde047" opacity="0.7"/>
+
+  <!-- Cape & Shoulders -->
+  <rect x="2" y="19" width="20" height="5" fill="#070a12"/>
+  <rect x="4" y="18" width="16" height="6" fill="#0f172a"/>
+  <!-- Chest Armor + Yellow Bat Emblem -->
+  <rect x="7" y="19" width="10" height="5" fill="#1e293b"/>
+  <rect x="9" y="20" width="6" height="3" fill="#fbe400"/>
+  <rect x="10" y="21" width="4" height="1" fill="#090d16"/>
+  <rect x="11" y="20" width="2" height="2" fill="#090d16"/>
+
+  <!-- Pointy Bat Ears -->
+  <rect x="6" y="2" width="2" height="5" fill="#111827"/>
+  <rect x="6" y="1" width="1" height="2" fill="#1e293b"/>
+  <rect x="16" y="2" width="2" height="5" fill="#111827"/>
+  <rect x="17" y="1" width="1" height="2" fill="#1e293b"/>
+
+  <!-- Cowl Head -->
+  <rect x="6" y="6" width="12" height="12" fill="#111827"/>
+  <rect x="7" y="5" width="10" height="1" fill="#1e293b"/>
+  <!-- Cowl Highlight Rim -->
+  <rect x="7" y="6" width="1" height="10" fill="#1e293b"/>
+  <rect x="16" y="6" width="1" height="10" fill="#1e293b"/>
+  <rect x="8" y="6" width="8" height="1" fill="#334155"/>
+
+  <!-- Glowing White Iconic Batman Eyes -->
+  <rect x="8" y="10" width="3" height="2" fill="#ffffff"/>
+  <rect x="13" y="10" width="3" height="2" fill="#ffffff"/>
+  <rect x="10" y="10" width="1" height="1" fill="#111827"/>
+  <rect x="13" y="10" width="1" height="1" fill="#111827"/>
+
+  <!-- Lower Face Jaw Cutout -->
+  <rect x="8" y="13" width="8" height="4" fill="#f3d2b3"/>
+  <rect x="9" y="17" width="6" height="1" fill="#e2b48c"/>
+  <!-- Serious Batman Mouth -->
+  <rect x="10" y="15" width="4" height="1" fill="#7c2d12"/>
+</svg>

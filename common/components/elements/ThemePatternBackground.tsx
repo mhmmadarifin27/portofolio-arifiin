@@ -231,6 +231,71 @@ const ThemePatternBackground: React.FC = () => {
           ctx.fill();
           ctx.restore();
         }
+      } else if (theme === "yellow") {
+        // 7. Kuning (Breaking Bad): Rich Golden Chemistry Hexagons & Glow Motes
+        for (const n of nodes) {
+          if (!prefersReducedMotion) {
+            n.y -= 0.4 + (n.size % 0.4);
+            n.x += Math.sin(t * 0.9 + n.phase) * 0.4;
+            n.rot += 0.009;
+            if (n.y < -20) {
+              n.y = height + 20;
+              n.x = Math.random() * width;
+            }
+          }
+          const alpha = 0.24 + 0.28 * (Math.sin(t * 1.6 + n.phase) * 0.5 + 0.5);
+          ctx.save();
+          ctx.translate(n.x, n.y);
+          ctx.rotate(n.rot);
+          ctx.strokeStyle =
+            n.phase > 1.4
+              ? `rgba(253, 224, 71, ${alpha.toFixed(2)})`
+              : `rgba(56, 189, 248, ${(alpha * 0.75).toFixed(2)})`;
+          ctx.lineWidth = 1.5;
+          const r = 7 + n.size * 2.2;
+          ctx.beginPath();
+          for (let s = 0; s < 6; s++) {
+            const ang = (s / 6) * Math.PI * 2;
+            const hx = Math.cos(ang) * r;
+            const hy = Math.sin(ang) * r;
+            if (s === 0) ctx.moveTo(hx, hy);
+            else ctx.lineTo(hx, hy);
+          }
+          ctx.closePath();
+          ctx.stroke();
+          ctx.restore();
+        }
+      } else if (theme === "red") {
+        // 8. Merah (Spider-Man): Crimson Web Nodes & Floating Sparks
+        for (const n of nodes) {
+          if (!prefersReducedMotion) {
+            n.x = (n.x + n.vx * 1.2 + width) % width;
+            n.y = (n.y + n.vy * 1.2 + height) % height;
+          }
+        }
+        ctx.lineWidth = 0.9;
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const dist = Math.hypot(a.x - b.x, a.y - b.y);
+            if (dist < 135) {
+              ctx.strokeStyle = `rgba(239, 68, 68, ${((1 - dist / 135) * 0.26).toFixed(3)})`;
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.stroke();
+            }
+          }
+          const glow = 0.4 + 0.5 * (Math.sin(t * 2.2 + a.phase) * 0.5 + 0.5);
+          ctx.fillStyle =
+            i % 4 === 0
+              ? `rgba(255, 255, 255, ${(glow * 0.75).toFixed(2)})`
+              : `rgba(239, 68, 68, ${glow.toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, a.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
       }
 
       if (!prefersReducedMotion) {

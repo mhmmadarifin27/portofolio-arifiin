@@ -24,6 +24,8 @@ const CURSOR_COLORS: Record<ThemeId, { primary: string; secondary: string }> = {
   blue: { primary: "#38bdf8", secondary: "#93c5fd" },
   brown: { primary: "#f59e0b", secondary: "#fcd34d" },
   pink: { primary: "#f472b6", secondary: "#fbcfe8" },
+  yellow: { primary: "#fde047", secondary: "#38bdf8" },
+  red: { primary: "#ef4444", secondary: "#ffffff" },
 };
 
 const CustomCursor: React.FC = () => {
@@ -387,6 +389,65 @@ const CustomCursor: React.FC = () => {
               strokeWidth="1.2"
             />
             <circle cx="13" cy="13" r="2.2" fill="#fdf2f8" />
+          </svg>
+        );
+
+      case "yellow":
+        // Breaking Bad Chemistry Flask / Crystal Pointer
+        return (
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 26 26"
+            fill="none"
+            className={`-ml-[13px] -mt-[13px] drop-shadow-[0_0_10px_rgba(253,224,71,0.9)] transition-transform duration-150 ${
+              isClicking
+                ? "-rotate-12 scale-90"
+                : isHovering
+                  ? "rotate-12 scale-125"
+                  : "scale-100"
+            }`}
+          >
+            <path
+              d="M10 3H16M11 3V9L5.5 19.5C4.8 20.8 5.7 22.5 7.2 22.5H18.8C20.3 22.5 21.2 20.8 20.5 19.5L15 9V3"
+              stroke="#fde047"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M7.5 17H18.5L19.6 19.6C20 20.4 19.4 21.5 18.4 21.5H7.6C6.6 21.5 6 20.4 6.4 19.6L7.5 17Z"
+              fill="#38bdf8"
+            />
+          </svg>
+        );
+
+      case "red":
+        // Spider-Man Emblem Cursor
+        return (
+          <svg
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            fill="none"
+            className={`-ml-[14px] -mt-[14px] drop-shadow-[0_0_10px_rgba(239,68,68,0.95)] transition-transform duration-150 ${
+              isClicking
+                ? "scale-75 rotate-12"
+                : isHovering
+                  ? "scale-125 -rotate-12"
+                  : "scale-100"
+            }`}
+          >
+            {/* Spider Body */}
+            <circle cx="14" cy="11" r="2.8" fill="#ef4444" stroke="#ffffff" strokeWidth="1" />
+            <ellipse cx="14" cy="17.5" rx="3.4" ry="4.5" fill="#ef4444" stroke="#ffffff" strokeWidth="1" />
+            {/* 8 Spider Legs */}
+            <path
+              d="M11.5 11L6 6M16.5 11L22 6M11 13L4 12M17 13L24 12M11 15.5L5 18M17 15.5L23 18M11.5 18.5L7 24M16.5 18.5L21 24"
+              stroke="#ef4444"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+            />
           </svg>
         );
     }
