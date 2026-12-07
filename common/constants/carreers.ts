@@ -4,7 +4,7 @@ export const CAREERS: CareerProps[] = [
   {
     position: "Information Technology Support Assistant",
     company: "Rumah Sakit Khusus Mata Provinsi Sumatera Selatan",
-    logo: "/images/careers/rsmata-sumsel.png",
+    logo: "/images/careers/rskm-binar.png",
     location: "Palembang, Sumatera Selatan, Indonesia 🇮🇩",
     location_type: "Onsite",
     location_type_id: "Di lokasi",
