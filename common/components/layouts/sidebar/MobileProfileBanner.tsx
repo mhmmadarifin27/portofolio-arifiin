@@ -8,7 +8,6 @@ import {
   BsGithub as GithubIcon,
   BsLinkedin as LinkedinIcon,
   BsInstagram as InstagramIcon,
-  BsTiktok as TiktokIcon,
 } from "react-icons/bs";
 import { HiOutlineMail as MailIcon } from "react-icons/hi";
 
@@ -37,11 +36,6 @@ const MOBILE_SOCIALS = [
     name: "Instagram",
     href: "https://www.instagram.com/m_arifiin27/",
     icon: <InstagramIcon size={18} />,
-  },
-  {
-    name: "TikTok",
-    href: "https://www.tiktok.com/@satriaabaharii/",
-    icon: <TiktokIcon size={18} />,
   },
 ];
 

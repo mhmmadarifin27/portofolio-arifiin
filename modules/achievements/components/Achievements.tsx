@@ -77,6 +77,26 @@ const Achievements = () => {
       : filteredCertificates.slice(0, INITIAL_VISIBLE);
   const hasMore = !isFiltering && filteredCertificates.length > INITIAL_VISIBLE;
 
+  if (MOCK_ACHIEVEMENTS.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-300/90 bg-neutral-100/60 px-6 py-12 text-center backdrop-blur-sm dark:border-neutral-800 dark:bg-neutral-900/50">
+        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/15 text-neutral-900 dark:text-primary">
+          <BadgeIcon size={26} />
+        </div>
+        <h3 className="text-base font-semibold text-neutral-900 dark:text-neutral-100">
+          {isId
+            ? "Koleksi Sertifikat Segera Hadir"
+            : "Certificates Collection Coming Soon"}
+        </h3>
+        <p className="mt-1.5 max-w-md text-xs leading-relaxed text-neutral-600 dark:text-neutral-400">
+          {isId
+            ? "Sertifikat, lisensi, dan kredensial profesional saya sedang dikurasi dan akan segera ditampilkan di sini."
+            : "My verified certificates, licenses, and professional credentials are currently being curated and will be showcased here shortly."}
+        </p>
+      </div>
+    );
+  }
+
   return (
     <section className="space-y-6">
       {/* Redesigned Filter Bar: Pill Tabs + Instant Search */}

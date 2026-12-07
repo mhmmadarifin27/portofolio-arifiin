@@ -21,7 +21,8 @@ export async function generateMetadata({
   return {
     title: `${t("title")} ${METADATA.exTitle}`,
     description: t("description"),
-    keywords: "software engineer achievements, certificates, satria bahari",
+    keywords:
+      "software engineer achievements, certificates, muhammad arifin, palembang",
     alternates: {
       canonical: `${domain}/${locale}/achievements`,
     },
