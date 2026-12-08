@@ -39,10 +39,10 @@ export const ACHIEVEMENT_CATEGORIES = [
   "organization",
 ];
 
-export const getAchivementTypes = async () => {
+export const getAchievementTypes = async () => {
   return ACHIEVEMENT_TYPES;
 };
 
-export const getAchivementCategories = async () => {
+export const getAchievementCategories = async () => {
   return ACHIEVEMENT_CATEGORIES;
 };

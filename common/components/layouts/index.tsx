@@ -1,13 +1,9 @@
 "use client";
 
-import dynamic from "next/dynamic";
-
 import Sidebar from "./sidebar";
 import ThemePatternBackground from "../elements/ThemePatternBackground";
 import CustomCursor from "../elements/CustomCursor";
 import BatmanMascot from "../elements/BatmanMascot";
-
-const Notif = dynamic(() => import("../elements/Notif"), { ssr: false });
 
 interface LayoutsProps {
   children: React.ReactNode;
@@ -24,7 +20,6 @@ const Layouts = ({ children }: LayoutsProps) => {
         <main className="mx-auto w-full min-w-0 max-w-[854px] transition-all duration-300">
           {children}
         </main>
-        <Notif />
       </div>
     </>
   );

@@ -9,7 +9,6 @@ import ThemeProviderContext from "@/common/stores/theme";
 import SoundProvider from "@/common/stores/sound";
 import { METADATA } from "@/common/constants/metadata";
 import { inter } from "@/common/styles/fonts";
-import SkeletonThemeProvider from "@/SkeletonThemeProvider";
 import { routing } from "@/i18n/routing";
 
 export function generateStaticParams() {
@@ -65,9 +64,7 @@ const RootLayout = async ({ children, params }: RootLayoutProps) => {
         <NextIntlClientProvider messages={messages} locale={locale}>
           <ThemeProviderContext>
             <SoundProvider>
-              <SkeletonThemeProvider>
-                <Layouts>{children}</Layouts>
-              </SkeletonThemeProvider>
+              <Layouts>{children}</Layouts>
             </SoundProvider>
           </ThemeProviderContext>
         </NextIntlClientProvider>

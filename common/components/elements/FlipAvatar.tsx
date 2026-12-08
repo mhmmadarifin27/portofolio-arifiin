@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import clsx from "clsx";
+import Image from "next/image";
 import { motion } from "framer-motion";
 
 interface FlipAvatarProps {
@@ -45,10 +46,13 @@ const FlipAvatar: React.FC<FlipAvatarProps> = ({
             roundedClass,
           )}
         >
-          <img
+          <Image
             src="/images/arifin.jpg"
             alt="Muhammad Arifin"
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            fill
+            unoptimized
+            sizes={`${size}px`}
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
           />
         </div>
 
@@ -59,10 +63,13 @@ const FlipAvatar: React.FC<FlipAvatarProps> = ({
             roundedClass,
           )}
         >
-          <img
+          <Image
             src="/images/batman-pixel.svg"
             alt="Batman Pixel Avatar"
-            className="h-full w-full object-cover"
+            fill
+            unoptimized
+            sizes={`${size}px`}
+            className="object-cover"
             style={{ imageRendering: "pixelated" }}
           />
         </div>

@@ -1,12 +1,12 @@
-import { NextRequest, NextResponse } from "next/server";
-import { getAchivementTypes } from "@/services/achievements";
+import { NextResponse } from "next/server";
+import { getAchievementTypes } from "@/services/achievements";
 
-export const GET = async (req: NextRequest) => {
+export const GET = async () => {
   try {
-    const data = await getAchivementTypes();
+    const data = await getAchievementTypes();
 
     return NextResponse.json(data, { status: 200 });
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { message: "Internal Server Error" },
       { status: 500 },

@@ -5,7 +5,6 @@ import { FaNpm, FaGolang } from "react-icons/fa6";
 import {
   SiCss,
   SiExpress,
-  SiFramer,
   SiGithub,
   SiHtml5,
   SiJavascript,

@@ -19,6 +19,7 @@ import { HiOutlineMail as MailIcon } from "react-icons/hi";
 
 import { Link, useRouter } from "@/i18n/navigation";
 import { MENU_ITEMS } from "@/common/constants/menu";
+import { SOCIAL_PROFILES, SocialKey } from "@/common/constants/socials";
 import {
   SectionId,
   scrollToSection,
@@ -32,28 +33,18 @@ import SoundToggle from "./SoundToggle";
 import MobileNavbar from "./MobileNavbar";
 import MobileProfileBanner from "./MobileProfileBanner";
 
-const SIDEBAR_SOCIALS = [
-  {
-    name: "GitHub",
-    href: "https://github.com/mhmmadarifin27",
-    icon: <GithubIcon size={15} />,
-  },
-  {
-    name: "LinkedIn",
-    href: "https://www.linkedin.com/in/arifin27/",
-    icon: <LinkedinIcon size={15} />,
-  },
-  {
-    name: "Email",
-    href: "mailto:mhmmadaarifin27@gmail.com",
-    icon: <MailIcon size={17} />,
-  },
-  {
-    name: "Instagram",
-    href: "https://www.instagram.com/m_arifiin27/",
-    icon: <InstagramIcon size={14} />,
-  },
-];
+const SIDEBAR_ICONS: Record<SocialKey, React.JSX.Element> = {
+  github: <GithubIcon size={15} />,
+  linkedin: <LinkedinIcon size={15} />,
+  email: <MailIcon size={17} />,
+  instagram: <InstagramIcon size={14} />,
+};
+
+const SIDEBAR_SOCIALS = SOCIAL_PROFILES.map((item) => ({
+  name: item.name,
+  href: item.href,
+  icon: SIDEBAR_ICONS[item.key],
+}));
 
 export default function Sidebar() {
   const [isCollapsed, setIsCollapsed] = useState(false);

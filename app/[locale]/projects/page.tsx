@@ -34,7 +34,7 @@ const ProjectsPage = async ({ params }: ProjectsPageProps) => {
   const t = await getTranslations({ locale, namespace: "ProjectsPage" });
 
   return (
-    <Container data-aos="fade-up">
+    <Container>
       <PageHeading title={t("title")} description={t("description")} />
       <Projects />
     </Container>

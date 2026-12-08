@@ -6,10 +6,12 @@ export const GET = async () => {
     const data = await getProjectsData();
 
     return NextResponse.json(data, { status: 200 });
-  } catch (error: any) {
-    console.error("Project API Error:", error.message);
+  } catch (error: unknown) {
+    const message =
+      error instanceof Error ? error.message : "Unknown error occurred";
+    console.error("Project API Error:", message);
     return NextResponse.json(
-      { message: "Internal Server Error", error: error.message },
+      { message: "Internal Server Error", error: message },
       { status: 500 },
     );
   }

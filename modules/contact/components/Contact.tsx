@@ -1,10 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import axios from "axios";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { useLocale, useTranslations } from "next-intl";
+import {
+  CONTACT_EMAIL,
+  SOCIAL_PROFILES,
+  SocialKey,
+} from "@/common/constants/socials";
 import {
   BsGithub as GithubIcon,
   BsLinkedin as LinkedinIcon,
@@ -25,37 +29,18 @@ interface FormValues {
   message: string;
 }
 
-const CONTACT_EMAIL = "mhmmadaarifin27@gmail.com";
+const SOCIAL_BENTO_ICONS: Partial<Record<SocialKey, React.JSX.Element>> = {
+  github: <GithubIcon size={22} />,
+  linkedin: <LinkedinIcon size={22} />,
+  instagram: <InstagramIcon size={22} />,
+};
 
-const SOCIAL_BENTO = [
-  {
-    name: "GitHub",
-    handle: "@mhmmadarifin27",
-    taglineId: "Lihat kode & repositori",
-    taglineEn: "Explore code & repos",
-    href: "https://github.com/mhmmadarifin27",
-    icon: <GithubIcon size={22} />,
-    accentGlow: "group-hover:border-neutral-400 dark:group-hover:border-neutral-500",
-  },
-  {
-    name: "LinkedIn",
-    handle: "in/arifin27",
-    taglineId: "Koneksi profesional",
-    taglineEn: "Professional network",
-    href: "https://www.linkedin.com/in/arifin27/",
-    icon: <LinkedinIcon size={22} />,
-    accentGlow: "group-hover:border-sky-400/70",
-  },
-  {
-    name: "Instagram",
-    handle: "@m_arifiin27",
-    taglineId: "Aktivitas & keseharian",
-    taglineEn: "Updates & daily stories",
-    href: "https://www.instagram.com/m_arifiin27/",
-    icon: <InstagramIcon size={22} />,
-    accentGlow: "group-hover:border-pink-400/70",
-  },
-];
+const SOCIAL_BENTO = SOCIAL_PROFILES.filter((item) => item.key !== "email").map(
+  (item) => ({
+    ...item,
+    icon: SOCIAL_BENTO_ICONS[item.key],
+  }),
+);
 
 const Contact = () => {
   const t = useTranslations("ContactPage");
@@ -89,8 +74,12 @@ const Contact = () => {
     setIsLoading(true);
     setSubmitState("idle");
     try {
-      const res = await axios.post("/api/email", data);
-      if (res.status === 200) {
+      const res = await fetch("/api/email", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (res.ok) {
         setSubmitState("success");
         reset();
       } else {

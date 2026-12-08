@@ -23,7 +23,7 @@ const AboutPage = async ({ params }: Props) => {
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "AboutPage" });
   return (
-    <Container data-aos="fade-up">
+    <Container>
       <PageHeading title={t("title")} description={t("description")} />
       <About />
     </Container>

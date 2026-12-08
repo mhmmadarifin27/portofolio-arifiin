@@ -16,35 +16,27 @@ const BackButton = ({ url }: BackButtonProps) => {
   const className =
     "flex gap-2 w-max hover:gap-3 items-center pb-5 transition-all duration-300 font-medium text-neutral-600 dark:text-neutral-400 cursor-pointer";
 
-  const handleOnClick = () => {
-    if (url) {
-      window.location.href = url;
-    } else {
-      router.back();
-    }
-  };
-
-  const BackButtonChildComponent = () => {
-    return (
-      <>
-        <BackButtonIcon size={20} />
-        <span>{t("back_button")}</span>
-      </>
-    );
-  };
+  const buttonContent = (
+    <>
+      <BackButtonIcon size={20} />
+      <span>{t("back_button")}</span>
+    </>
+  );
 
   return (
     <div className="w-fit">
       {url ? (
-        <Link href={url}>
-          <div className={className}>
-            <BackButtonChildComponent />
-          </div>
+        <Link href={url} className={className}>
+          {buttonContent}
         </Link>
       ) : (
-        <div className={className} onClick={handleOnClick}>
-          <BackButtonChildComponent />
-        </div>
+        <button
+          type="button"
+          className={className}
+          onClick={() => router.back()}
+        >
+          {buttonContent}
+        </button>
       )}
     </div>
   );

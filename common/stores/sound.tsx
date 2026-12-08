@@ -7,41 +7,61 @@ import React, {
   useContext,
   useEffect,
   useRef,
-  useState,
+  useSyncExternalStore,
 } from "react";
 
+const BGM_SRC = "/audio/bgm.mp3";
+const BGM_START_SECONDS = 20;
+const BGM_VOLUME = 0.65;
+const BGM_STORAGE_KEY = "bgm-playing";
+
 interface SoundContextValue {
-  isSoundOn: boolean;
-  toggleSound: () => void;
+  isBgmPlaying: boolean;
+  toggleBgm: () => void;
   playClick: () => void;
 }
 
 const SoundContext = createContext<SoundContextValue>({
-  isSoundOn: true,
-  toggleSound: () => {},
+  isBgmPlaying: false,
+  toggleBgm: () => {},
   playClick: () => {},
 });
+
+const bgmListeners = new Set<() => void>();
+
+function readBgmPlaying(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return window.sessionStorage.getItem(BGM_STORAGE_KEY) === "true";
+  } catch {
+    return false;
+  }
+}
+
+function subscribeBgm(callback: () => void) {
+  bgmListeners.add(callback);
+  return () => {
+    bgmListeners.delete(callback);
+  };
+}
+
+function getServerBgm(): boolean {
+  return false;
+}
 
 export function useSound() {
   return useContext(SoundContext);
 }
 
 export default function SoundProvider({ children }: { children: ReactNode }) {
-  const [isSoundOn, setIsSoundOn] = useState(true);
+  const isBgmPlaying = useSyncExternalStore(
+    subscribeBgm,
+    readBgmPlaying,
+    getServerBgm,
+  );
   const audioCtxRef = useRef<AudioContext | null>(null);
-  const isSoundOnRef = useRef(true);
-
-  useEffect(() => {
-    try {
-      const stored = window.localStorage.getItem("sound-enabled");
-      if (stored === "false") {
-        setIsSoundOn(false);
-        isSoundOnRef.current = false;
-      }
-    } catch {
-      // ignore storage errors
-    }
-  }, []);
+  const bgmAudioRef = useRef<HTMLAudioElement | null>(null);
+  const hasStartedOnceRef = useRef(false);
 
   const getAudioContext = useCallback(() => {
     if (typeof window === "undefined") return null;
@@ -65,8 +85,6 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
     if (!ctx) return;
 
     const now = ctx.currentTime;
-
-    // Crisp subtle tactile UI pop/click synthesized with Web Audio API
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
 
@@ -85,26 +103,37 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
     osc.stop(now + 0.055);
   }, [getAudioContext]);
 
-  const toggleSound = useCallback(() => {
-    setIsSoundOn((prev) => {
-      const next = !prev;
-      isSoundOnRef.current = next;
-      try {
-        window.localStorage.setItem("sound-enabled", String(next));
-      } catch {
-        // ignore storage errors
-      }
-      if (next) {
-        playClick();
-      }
-      return next;
-    });
-  }, [playClick]);
+  // Sync HTMLAudioElement with isBgmPlaying state
+  useEffect(() => {
+    const audio = bgmAudioRef.current;
+    if (!audio) return;
 
-  // Global listener for interactive clicks (buttons, links, tabs)
+    audio.volume = BGM_VOLUME;
+
+    if (isBgmPlaying) {
+      if (!hasStartedOnceRef.current && audio.currentTime < BGM_START_SECONDS) {
+        audio.currentTime = BGM_START_SECONDS;
+        hasStartedOnceRef.current = true;
+      }
+      audio.play().catch(() => {});
+    } else {
+      audio.pause();
+    }
+  }, [isBgmPlaying]);
+
+  const toggleBgm = useCallback(() => {
+    const next = !readBgmPlaying();
+    try {
+      window.sessionStorage.setItem(BGM_STORAGE_KEY, String(next));
+    } catch {
+      // ignore storage errors
+    }
+    bgmListeners.forEach((listener) => listener());
+  }, []);
+
+  // Always-on subtle UI click feedback
   useEffect(() => {
     const handlePointerDown = (e: PointerEvent) => {
-      if (!isSoundOnRef.current) return;
       const target = e.target as HTMLElement | null;
       if (!target) return;
       const isInteractive = Boolean(
@@ -124,8 +153,15 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
   }, [playClick]);
 
   return (
-    <SoundContext.Provider value={{ isSoundOn, toggleSound, playClick }}>
+    <SoundContext.Provider value={{ isBgmPlaying, toggleBgm, playClick }}>
       {children}
+      <audio
+        ref={bgmAudioRef}
+        src={BGM_SRC}
+        loop
+        preload="none"
+        aria-hidden="true"
+      />
     </SoundContext.Provider>
   );
 }
