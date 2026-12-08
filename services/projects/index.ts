@@ -3,11 +3,17 @@ import { foodQualityCertificationProject } from "./foodQualityCertification";
 import { posyanduGoProject } from "./posyandugo";
 import { payoCatetProject } from "./payocatet";
 import { tylerDurdenProject } from "./tylerDurden";
+import { fitArenaProject } from "./fitarena";
+import { rafaPegawaiProject } from "./rafapegawai";
+import { solereviveProject } from "./solerevive";
 
 export const PROJECTS_DATA: ProjectItem[] = [
   foodQualityCertificationProject,
   posyanduGoProject,
   payoCatetProject,
+  fitArenaProject,
+  rafaPegawaiProject,
+  solereviveProject,
   tylerDurdenProject,
 ];
 

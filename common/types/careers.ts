@@ -1,3 +1,9 @@
+export interface CareerDocItem {
+  src: string;
+  caption: string;
+  caption_id?: string;
+}
+
 export interface CareerProps {
   position: string;
   company: string;
@@ -17,6 +23,7 @@ export interface CareerProps {
   lessons_learned_id?: string[];
   impact?: string[];
   impact_id?: string[];
+  documentation?: CareerDocItem[];
   indexCareer?: number;
   isShow?: boolean;
 }

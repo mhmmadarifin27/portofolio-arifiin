@@ -33,6 +33,7 @@ const ProjectDetail = ({
   gallery,
   link_demo,
   link_github,
+  link_figma,
   content,
   content_id,
 }: ProjectItem) => {
@@ -113,6 +114,7 @@ const ProjectDetail = ({
           title={displayTitle}
           link_demo={link_demo}
           link_github={link_github}
+          link_figma={link_figma}
         />
       </div>
 

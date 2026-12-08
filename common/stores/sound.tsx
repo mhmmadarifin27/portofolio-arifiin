@@ -30,6 +30,38 @@ const SoundContext = createContext<SoundContextValue>({
 
 const bgmListeners = new Set<() => void>();
 
+// Module-level singleton Audio instance so locale switches never interrupt playback
+let sharedBgmAudio: HTMLAudioElement | null = null;
+let sharedAudioInitialized = false;
+
+function getSharedBgmAudio(): HTMLAudioElement | null {
+  if (typeof window === "undefined") return null;
+  if (!sharedBgmAudio) {
+    const audio = new Audio(BGM_SRC);
+    audio.volume = BGM_VOLUME;
+    audio.preload = "none";
+
+    audio.addEventListener("timeupdate", () => {
+      if (audio.currentTime >= BGM_LOOP_END_SECONDS) {
+        audio.currentTime = BGM_START_SECONDS;
+        if (readBgmPlaying()) {
+          audio.play().catch(() => {});
+        }
+      }
+    });
+
+    audio.addEventListener("ended", () => {
+      audio.currentTime = BGM_START_SECONDS;
+      if (readBgmPlaying()) {
+        audio.play().catch(() => {});
+      }
+    });
+
+    sharedBgmAudio = audio;
+  }
+  return sharedBgmAudio;
+}
+
 function readBgmPlaying(): boolean {
   if (typeof window === "undefined") return false;
   try {
@@ -61,8 +93,6 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
     getServerBgm,
   );
   const audioCtxRef = useRef<AudioContext | null>(null);
-  const bgmAudioRef = useRef<HTMLAudioElement | null>(null);
-  const hasStartedOnceRef = useRef(false);
 
   const getAudioContext = useCallback(() => {
     if (typeof window === "undefined") return null;
@@ -104,20 +134,22 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
     osc.stop(now + 0.055);
   }, [getAudioContext]);
 
-  // Sync HTMLAudioElement with isBgmPlaying state
+  // Sync singleton Audio with isBgmPlaying without resetting on locale remount
   useEffect(() => {
-    const audio = bgmAudioRef.current;
+    const audio = getSharedBgmAudio();
     if (!audio) return;
 
     audio.volume = BGM_VOLUME;
 
     if (isBgmPlaying) {
-      if (!hasStartedOnceRef.current && audio.currentTime < BGM_START_SECONDS) {
+      if (!sharedAudioInitialized && audio.currentTime < BGM_START_SECONDS) {
         audio.currentTime = BGM_START_SECONDS;
-        hasStartedOnceRef.current = true;
+        sharedAudioInitialized = true;
       }
-      audio.play().catch(() => {});
-    } else {
+      if (audio.paused) {
+        audio.play().catch(() => {});
+      }
+    } else if (!audio.paused) {
       audio.pause();
     }
   }, [isBgmPlaying]);
@@ -156,28 +188,6 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
   return (
     <SoundContext.Provider value={{ isBgmPlaying, toggleBgm, playClick }}>
       {children}
-      <audio
-        ref={bgmAudioRef}
-        src={BGM_SRC}
-        preload="none"
-        aria-hidden="true"
-        onTimeUpdate={(e) => {
-          const audio = e.currentTarget;
-          if (audio.currentTime >= BGM_LOOP_END_SECONDS) {
-            audio.currentTime = BGM_START_SECONDS;
-            if (isBgmPlaying) {
-              audio.play().catch(() => {});
-            }
-          }
-        }}
-        onEnded={(e) => {
-          const audio = e.currentTarget;
-          audio.currentTime = BGM_START_SECONDS;
-          if (isBgmPlaying) {
-            audio.play().catch(() => {});
-          }
-        }}
-      />
     </SoundContext.Provider>
   );
 }

@@ -40,6 +40,18 @@ export const CAREERS: CareerProps[] = [
       "Mempermudah pelaporan data operasional dan dokumentasi perencanaan strategis bagi divisi Perencanaan rumah sakit.",
       "Mempercepat proses digitalisasi internal untuk meningkatkan efisiensi administrasi harian.",
     ],
+    documentation: [
+      {
+        src: "/images/careers/docs/rskm-network.jpg",
+        caption: "Network cabling & IT hardware support at RSKM Sumsel",
+        caption_id: "Instalasi kabel jaringan & dukungan perangkat IT RSKM Sumsel",
+      },
+      {
+        src: "/images/careers/docs/rskm-it-desk.jpg",
+        caption: "Internal information system development at RSKM IT unit",
+        caption_id: "Pengembangan sistem informasi internal di ruang IT RSKM",
+      },
+    ],
     isShow: true,
   },
   {
@@ -81,6 +93,13 @@ export const CAREERS: CareerProps[] = [
       "Membantu mendigitalisasi alur kerja operasional internal sehingga mengurangi proses pencatatan manual.",
       "Menghasilkan komponen antarmuka yang bersih, mudah dipelihara, dan sesuai kebutuhan operasional instansi.",
     ],
+    documentation: [
+      {
+        src: "/images/careers/docs/pln-webdev.jpg",
+        caption: "Web development presentation & team discussion at PT PLN Nusantara Power",
+        caption_id: "Diskusi & presentasi pengembangan web di PT PLN Nusantara Power",
+      },
+    ],
     isShow: true,
   },
   {
@@ -121,6 +140,13 @@ export const CAREERS: CareerProps[] = [
     impact_id: [
       "Berhasil menyukseskan penyelenggaraan Seminar Kepemimpinan dengan antusiasme peserta yang tinggi dan pelaksanaan yang lancar.",
       "Meningkatkan kesadaran kepemimpinan dan kolaborasi antar mahasiswa Sistem Informasi UIN Raden Fatah Palembang.",
+    ],
+    documentation: [
+      {
+        src: "/images/careers/docs/hmps-seminar.jpg",
+        caption: "Opening speech as Chief Executive of the Leadership Seminar",
+        caption_id: "Sambutan Ketua Pelaksana Seminar Kepemimpinan HMPS SI",
+      },
     ],
     isShow: true,
   },

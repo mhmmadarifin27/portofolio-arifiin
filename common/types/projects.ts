@@ -11,7 +11,8 @@ export type ProjectCategory =
   | "Web Platform"
   | "SaaS / HealthTech"
   | "Mobile App"
-  | "E-Commerce";
+  | "E-Commerce"
+  | "UI/UX Design";
 
 export type ProjectItem = {
   id: number;
@@ -27,6 +28,7 @@ export type ProjectItem = {
   image: string;
   link_demo?: string | null;
   link_github?: string | null;
+  link_figma?: string | null;
   stacks: string[];
   highlights?: string[];
   highlights_id?: string[];

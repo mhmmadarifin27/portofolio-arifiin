@@ -15,12 +15,13 @@ import { PROJECTS_DATA } from "@/services/projects";
 
 const INITIAL_VISIBLE = 4;
 
-type FilterKey = "all" | "web" | "mobile" | "ecommerce";
+type FilterKey = "all" | "web" | "mobile" | "ecommerce" | "uiux";
 
 const FILTER_OPTIONS: { key: FilterKey; labelEn: string; labelId: string }[] = [
   { key: "all", labelEn: "All Projects", labelId: "Semua Proyek" },
   { key: "web", labelEn: "Web & SaaS", labelId: "Web & SaaS" },
   { key: "mobile", labelEn: "Mobile App", labelId: "Aplikasi Mobile" },
+  { key: "uiux", labelEn: "UI/UX Design", labelId: "Desain UI/UX" },
   { key: "ecommerce", labelEn: "E-Commerce", labelId: "E-Commerce" },
 ];
 
@@ -32,6 +33,7 @@ const matchesFilter = (item: ProjectItem, filter: FilterKey): boolean => {
     );
   }
   if (filter === "mobile") return item.category === "Mobile App";
+  if (filter === "uiux") return item.category === "UI/UX Design";
   if (filter === "ecommerce") return item.category === "E-Commerce";
   return true;
 };
