@@ -12,6 +12,7 @@ import React, {
 
 const BGM_SRC = "/audio/bgm.mp3";
 const BGM_START_SECONDS = 20;
+const BGM_LOOP_END_SECONDS = 70;
 const BGM_VOLUME = 0.65;
 const BGM_STORAGE_KEY = "bgm-playing";
 
@@ -158,9 +159,24 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
       <audio
         ref={bgmAudioRef}
         src={BGM_SRC}
-        loop
         preload="none"
         aria-hidden="true"
+        onTimeUpdate={(e) => {
+          const audio = e.currentTarget;
+          if (audio.currentTime >= BGM_LOOP_END_SECONDS) {
+            audio.currentTime = BGM_START_SECONDS;
+            if (isBgmPlaying) {
+              audio.play().catch(() => {});
+            }
+          }
+        }}
+        onEnded={(e) => {
+          const audio = e.currentTarget;
+          audio.currentTime = BGM_START_SECONDS;
+          if (isBgmPlaying) {
+            audio.play().catch(() => {});
+          }
+        }}
       />
     </SoundContext.Provider>
   );
