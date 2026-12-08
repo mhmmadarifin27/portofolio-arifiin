@@ -83,18 +83,35 @@ const CursorArtwork: React.FC<CursorArtworkProps> = ({
 
     case "blue":
       return (
-        <div className="relative flex items-center justify-center">
-          <span
-            className={`absolute rounded-full border border-sky-400/90 shadow-[0_0_12px_rgba(56,189,248,0.85)] transition-all duration-150 ${
-              isClicking
-                ? "h-5 w-5 bg-sky-400/30"
-                : isHovering
-                  ? "h-9 w-9 bg-sky-400/15"
-                  : "h-6 w-6"
-            }`}
+        <svg
+          width="28"
+          height="24"
+          viewBox="0 0 32 28"
+          fill="none"
+          className={`-ml-[14px] -mt-[12px] drop-shadow-[0_0_8px_rgba(56,189,248,0.9)] transition-transform duration-150 ${
+            isClicking
+              ? "scale-90"
+              : isHovering
+                ? "-rotate-6 scale-125"
+                : "scale-100"
+          }`}
+        >
+          {/* Classic Superman Diamond Shield */}
+          <path
+            d="M7 2H25L30 9L16 26L2 9L7 2Z"
+            fill="#facc15"
+            stroke="#dc2626"
+            strokeWidth="2.4"
+            strokeLinejoin="round"
           />
-          <span className="h-2 w-2 rounded-full bg-sky-300 shadow-[0_0_8px_#38bdf8]" />
-        </div>
+          {/* Iconic S Emblem */}
+          <path
+            d="M21.5 7.5C19.5 6.2 13.5 6 11.5 8.2C9.8 10.1 12.2 12 16 12.8C19.8 13.6 22 15.2 20.2 17.6C18.4 19.8 12.5 19.6 10.5 18"
+            stroke="#dc2626"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+        </svg>
       );
 
     case "brown":

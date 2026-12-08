@@ -23,7 +23,7 @@ interface SoundContextValue {
 }
 
 const SoundContext = createContext<SoundContextValue>({
-  isBgmPlaying: false,
+  isBgmPlaying: true,
   toggleBgm: () => {},
   playClick: () => {},
 });
@@ -63,11 +63,12 @@ function getSharedBgmAudio(): HTMLAudioElement | null {
 }
 
 function readBgmPlaying(): boolean {
-  if (typeof window === "undefined") return false;
+  if (typeof window === "undefined") return true;
   try {
-    return window.sessionStorage.getItem(BGM_STORAGE_KEY) === "true";
+    const saved = window.sessionStorage.getItem(BGM_STORAGE_KEY);
+    return saved === null ? true : saved === "true";
   } catch {
-    return false;
+    return true;
   }
 }
 
@@ -79,7 +80,7 @@ function subscribeBgm(callback: () => void) {
 }
 
 function getServerBgm(): boolean {
-  return false;
+  return true;
 }
 
 export function useSound() {
@@ -141,17 +142,42 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
 
     audio.volume = BGM_VOLUME;
 
+    let unlockCleanup: (() => void) | undefined;
+
     if (isBgmPlaying) {
       if (!sharedAudioInitialized && audio.currentTime < BGM_START_SECONDS) {
         audio.currentTime = BGM_START_SECONDS;
         sharedAudioInitialized = true;
       }
       if (audio.paused) {
-        audio.play().catch(() => {});
+        audio.play().catch(() => {
+          // Browser blocked autoplay before first gesture: start on first interaction
+          const resumeOnGesture = () => {
+            if (readBgmPlaying() && audio.paused) {
+              audio.play().catch(() => {});
+            }
+            window.removeEventListener("pointerdown", resumeOnGesture);
+            window.removeEventListener("keydown", resumeOnGesture);
+          };
+          window.addEventListener("pointerdown", resumeOnGesture, {
+            passive: true,
+          });
+          window.addEventListener("keydown", resumeOnGesture, {
+            passive: true,
+          });
+          unlockCleanup = () => {
+            window.removeEventListener("pointerdown", resumeOnGesture);
+            window.removeEventListener("keydown", resumeOnGesture);
+          };
+        });
       }
     } else if (!audio.paused) {
       audio.pause();
     }
+
+    return () => {
+      unlockCleanup?.();
+    };
   }, [isBgmPlaying]);
 
   const toggleBgm = useCallback(() => {

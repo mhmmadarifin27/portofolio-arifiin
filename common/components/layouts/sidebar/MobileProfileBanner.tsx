@@ -40,17 +40,17 @@ const MobileProfileBanner = () => {
   return (
     <div className="w-full lg:hidden">
       {/* Top Animated Pixel-Art Space/Earth Cover Banner */}
-      <AnimatedBanner className="h-44 w-full" />
+      <AnimatedBanner className="h-56 w-full sm:h-64" />
 
       {/* Profile Avatar + Identity + Socials + Bio */}
-      <div className="relative bg-light/75 px-5 pb-5 backdrop-blur-[2px] dark:bg-dark/75">
-        {/* Overlapping Rounded-Square Flip Avatar (Click -> Pixel Batman!) */}
-        <div className="relative z-10 -mt-10 mb-3 w-fit rounded-2xl border-[3px] border-light bg-light shadow-md dark:border-dark dark:bg-dark">
+      <div className="relative bg-light/75 px-5 pt-5 pb-5 backdrop-blur-[2px] dark:bg-dark/75">
+        {/* Centered Rounded-Square Flip Avatar (Click -> Pixel Batman!) */}
+        <div className="relative z-10 mx-auto mb-3 w-fit rounded-2xl border-[3px] border-light bg-light shadow-md dark:border-dark dark:bg-dark">
           <FlipAvatar size={78} roundedClass="rounded-xl" />
         </div>
 
         {/* Name & Verified Badge */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center justify-center gap-2 text-center">
           <Link href="/">
             <h1 className="text-xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50">
               Muhammad Arifin
@@ -62,7 +62,7 @@ const MobileProfileBanner = () => {
         </div>
 
         {/* Social Media Icons Row */}
-        <div className="mt-3 flex items-center gap-4 text-neutral-500 dark:text-neutral-400">
+        <div className="mt-3 flex items-center justify-center gap-4 text-neutral-500 dark:text-neutral-400">
           {MOBILE_SOCIALS.map((social) => (
             <a
               key={social.name}

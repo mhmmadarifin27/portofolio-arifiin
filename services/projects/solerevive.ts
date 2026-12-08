@@ -15,8 +15,7 @@ export const solereviveProject: ProjectItem = {
     "Desain UI/UX aplikasi mobile SOLEREVIVE.ID—platform layanan perawatan dan servis sepatu, tas, serta perlengkapan di Palembang. Mencakup pemesanan treatment (Cleaning, Repaint, Repair, Recolor), katalog produk perawatan, kupon promo, program referral, video edukasi, dan pelacakan pengiriman pesanan secara real-time.",
   image: "/images/projects/solerevive/00-cover-solerevive.png",
   link_demo: null,
-  link_figma:
-    "https://www.figma.com/design/Je7BE9zQosVqVtqCUwKSNL/uji-coba?node-id=0-1&p=f&t=29CETOEKjybkGIN6-0",
+  link_figma: null,
   link_github: null,
   stacks: ["Figma"],
   highlights: [

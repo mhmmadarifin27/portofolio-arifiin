@@ -15,7 +15,7 @@ export const tylerDurdenProject: ProjectItem = {
     "Website katalog streetwear bertema Project Mayhem dengan 60 produk terkurasi, filter kategori & tag interaktif, keranjang belanja persisten berbasis localStorage dengan checkout langsung ke WhatsApp, serta halaman jurnal naratif interaktif. Dibangun dengan Astro, React, dan Tailwind CSS v4 untuk performa statis super cepat.",
   image: "/images/projects/tyler-durden/01-hero-landing.jpg",
   link_demo: "https://tylerdurden.vercel.app/",
-  link_github: "https://github.com/mhmmadarifin27/tylerdurden",
+  link_github: null,
   stacks: ["Astro.js", "React.js", "TypeScript", "TailwindCSS", "Vite"],
   highlights: [
     "Astro 5 Static Site + React 19 Islands",

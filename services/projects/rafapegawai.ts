@@ -15,8 +15,7 @@ export const rafaPegawaiProject: ProjectItem = {
     "Desain UI/UX aplikasi mobile RafaPegawai—portal kepegawaian dan aktivitas akademik terpadu untuk UIN Raden Fatah Palembang yang mendukung alur kerja multi-peran (Admin, Dosen, Pegawai), presensi, verifikasi cuti, kegiatan Tri Dharma, slip gaji, serta bimbingan mahasiswa.",
   image: "/images/projects/rafapegawai/00-cover-rafapegawai.png",
   link_demo: null,
-  link_figma:
-    "https://www.figma.com/design/9Pdm58n8smPlfRmkonXcLs/RafaPegawai-kel-4-J?node-id=0-1&p=f&t=sYQZJB1FQoNPrOAP-0",
+  link_figma: null,
   link_github: null,
   stacks: ["Figma"],
   highlights: [

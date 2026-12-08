@@ -16,7 +16,7 @@ export const foodQualityCertificationProject: ProjectItem = {
   image:
     "/images/projects/food-quality-certification/01-cover-landing-desktop-16x9.png",
   link_demo: "https://www.foodqualitycertification.id",
-  link_github: "https://github.com/mhmmadarifin27/fqhaccpcertification-web",
+  link_github: null,
   stacks: [
     "Next.js",
     "React.js",

@@ -15,7 +15,7 @@ export const payoCatetProject: ProjectItem = {
     "Aplikasi mobile pencatat keuangan pribadi berbasis Flutter dan Supabase yang dirancang agar pengguna dapat mencatat pemasukan dan pengeluaran harian dalam kurang dari 10 detik. Dilengkapi Scan Nota OCR on-device (offline), target tabungan, transaksi rutin otomatis, grafik statistik bulanan, notifikasi pengingat lokal, serta 6 tema warna dinamis dengan Mode Gelap.",
   image: "/images/projects/payocatet/00-cover-payocatet-dual.png",
   link_demo: null,
-  link_github: "https://github.com/mhmmadarifin27/Payocatet",
+  link_github: null,
   stacks: ["Flutter", "Dart", "Supabase", "PostgreSql"],
   highlights: [
     "Under-10s Expense Logging + Built-in Calculator",

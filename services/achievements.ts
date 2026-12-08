@@ -1,48 +1,56 @@
 import { AchievementItem } from "@/common/types/achievements";
 
-interface GetAchievementsDataProps {
-  category?: string;
-  search?: string;
-  type?: string;
-}
-
-export const MOCK_ACHIEVEMENTS: AchievementItem[] = [];
-
-export const getAchievementsData = async ({
-  category,
-  search,
-  type,
-}: GetAchievementsDataProps) => {
-  return MOCK_ACHIEVEMENTS.filter((item) => {
-    if (category && item.category.toLowerCase() !== category.toLowerCase()) {
-      return false;
-    }
-    if (type && item.type.toLowerCase() !== type.toLowerCase()) {
-      return false;
-    }
-    if (
-      search &&
-      !item.name.toLowerCase().includes(search.toLowerCase()) &&
-      !item.issuing_organization.toLowerCase().includes(search.toLowerCase())
-    ) {
-      return false;
-    }
-    return true;
-  });
-};
-
-export const ACHIEVEMENT_TYPES = ["certificate", "badge", "award"];
-export const ACHIEVEMENT_CATEGORIES = [
-  "web",
-  "mobile",
-  "uiux",
-  "organization",
+export const MOCK_ACHIEVEMENTS: AchievementItem[] = [
+  {
+    id: 1,
+    slug: "google-gemini-certified-student-university",
+    name: "Gemini Certified Student — University",
+    issuing_organization: "Google for Education",
+    type: "certificate",
+    category: "web",
+    issue_date: "2026-12-04",
+    expiration_date: "2029-12-04",
+    image: "/images/achievements/01-gemini-certified-student.png",
+    is_show: true,
+  },
+  {
+    id: 2,
+    credential_id: "6965-4798-2212-1370",
+    slug: "skill-our-future-ai-in-education",
+    name: "Introduction to Artificial Intelligence and Responsible Use of AI in Education",
+    issuing_organization: "Skill Our Future · Movers",
+    type: "certificate",
+    category: "web",
+    issue_date: "2026-09-18",
+    image: "/images/achievements/02-skill-our-future-ai-education.png",
+    is_show: true,
+  },
+  {
+    id: 3,
+    credential_id: "QLZ9N6VY9Z5D",
+    slug: "dicoding-belajar-dasar-pemrograman-javascript",
+    name: "Belajar Dasar Pemrograman JavaScript",
+    issuing_organization: "Dicoding Indonesia",
+    type: "certificate",
+    category: "web",
+    url_credential: "https://dicoding.com/certificates/QLZ9N6VY9Z5D",
+    issue_date: "2026-05-22",
+    expiration_date: "2029-05-22",
+    image: "/images/achievements/03-dicoding-javascript.png",
+    is_show: true,
+  },
+  {
+    id: 4,
+    credential_id: "2VX3V5LWQPYQ",
+    slug: "dicoding-belajar-dasar-pemrograman-web",
+    name: "Belajar Dasar Pemrograman Web",
+    issuing_organization: "Dicoding Indonesia",
+    type: "certificate",
+    category: "web",
+    url_credential: "https://dicoding.com/certificates/2VX3V5LWQPYQ",
+    issue_date: "2026-03-27",
+    expiration_date: "2029-03-27",
+    image: "/images/achievements/04-dicoding-web.png",
+    is_show: true,
+  },
 ];
-
-export const getAchievementTypes = async () => {
-  return ACHIEVEMENT_TYPES;
-};
-
-export const getAchievementCategories = async () => {
-  return ACHIEVEMENT_CATEGORIES;
-};

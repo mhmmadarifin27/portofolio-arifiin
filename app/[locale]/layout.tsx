@@ -58,6 +58,7 @@ const RootLayout = async ({ children, params }: RootLayoutProps) => {
       lang={locale}
       className="dark"
       data-theme="dark"
+      data-scroll-behavior="smooth"
       suppressHydrationWarning={true}
     >
       <body className={inter.className}>

@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { createPortal } from "react-dom";
+import { useState } from "react";
 import {
   BsListCheck as ResponsibilityIcon,
   BsBuildings as CompanyIcon,
@@ -14,7 +13,6 @@ import {
   HiOutlineMagnifyingGlassPlus as ZoomIcon,
   HiOutlinePhoto as PhotoIcon,
   HiOutlineRocketLaunch as ImpactIcon,
-  HiOutlineXMark as CloseIcon,
 } from "react-icons/hi2";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLocale } from "next-intl";
@@ -22,6 +20,7 @@ import { differenceInMonths, differenceInYears, format } from "date-fns";
 
 import SpotlightCard from "@/common/components/elements/SpotlightCard";
 import { CareerDocItem, CareerProps } from "@/common/types/careers";
+import CareerPhotoLightbox from "./CareerPhotoLightbox";
 
 const CareerCard = ({
   position,
@@ -48,15 +47,6 @@ const CareerCard = ({
 
   const locale = useLocale();
   const isId = locale === "id";
-
-  useEffect(() => {
-    if (!activeDoc) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setActiveDoc(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeDoc]);
 
   const activeType = isId && type_id ? type_id : type;
   const activeLocationType =
@@ -300,48 +290,11 @@ const CareerCard = ({
         </div>
       </div>
 
-      {activeDoc &&
-        typeof document !== "undefined" &&
-        createPortal(
-          <div
-            onClick={() => setActiveDoc(null)}
-            role="dialog"
-            aria-modal="true"
-            className="fixed inset-0 z-[120] flex items-center justify-center bg-black/88 p-4 backdrop-blur-md"
-          >
-            <div
-              onClick={(e) => e.stopPropagation()}
-              className="relative flex max-w-3xl flex-col items-center gap-3"
-            >
-              <button
-                type="button"
-                onClick={() => setActiveDoc(null)}
-                aria-label={isId ? "Tutup foto" : "Close photo"}
-                className="absolute -right-2 -top-11 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-primary hover:text-neutral-950"
-              >
-                <CloseIcon size={20} />
-              </button>
-              <Image
-                src={activeDoc.src}
-                alt={
-                  isId && activeDoc.caption_id
-                    ? activeDoc.caption_id
-                    : activeDoc.caption
-                }
-                width={900}
-                height={700}
-                unoptimized
-                className="max-h-[78vh] w-auto rounded-xl border border-white/15 object-contain shadow-2xl"
-              />
-              <p className="text-center text-xs text-neutral-200 sm:text-sm">
-                {isId && activeDoc.caption_id
-                  ? activeDoc.caption_id
-                  : activeDoc.caption}
-              </p>
-            </div>
-          </div>,
-          document.body,
-        )}
+      <CareerPhotoLightbox
+        activeDoc={activeDoc}
+        isId={isId}
+        onClose={() => setActiveDoc(null)}
+      />
     </SpotlightCard>
   );
 };

@@ -15,7 +15,7 @@ export const telusuriKostProject: ProjectItem = {
     "Aplikasi WebGIS interaktif berbasis Next.js dan Leaflet.js yang memetakan 154 lokasi kost terverifikasi (1.995 kamar) di 12 kecamatan Kota Palembang & sekitarnya. Dilengkapi filter multi-kriteria, analisis radius jarak terdekat (Haversine), peta kepadatan kanvas, dan ekspor data standar GIS (GeoJSON/CSV).",
   image: "/images/projects/telusurikost/01-cover-peta-utama.jpg",
   link_demo: null,
-  link_github: "https://github.com/mhmmadarifin27/gis-kost",
+  link_github: null,
   stacks: ["Next.js", "React.js", "TypeScript", "TailwindCSS", "Node.js"],
   highlights: [
     "154 Verified Locations & 1,995 Rooms (EPSG:4326 GeoJSON)",

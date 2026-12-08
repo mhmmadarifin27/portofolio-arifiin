@@ -123,7 +123,7 @@ export function drawDoctorDoom({
   }
 }
 
-// 4. BLUE THEME: Pixel-Art Space, Curved Earth Horizon & Satellite
+// 4. BLUE THEME: Pixel-Art Space, Curved Earth Sunrise & Superman Aura Pose
 export function drawSpaceEarth({
   ctx,
   vw,
@@ -158,10 +158,27 @@ export function drawSpaceEarth({
     }
   }
 
-  // Curved Earth horizon
+  // Golden sunrise glow behind Earth horizon
   const cx = vw * 0.5;
+  const horizonY = vh * 0.42;
+  const sunGlow = ctx.createRadialGradient(
+    cx,
+    horizonY,
+    2,
+    cx,
+    horizonY,
+    Math.max(28, vw * 0.26),
+  );
+  sunGlow.addColorStop(0, "rgba(254, 249, 195, 0.95)");
+  sunGlow.addColorStop(0.28, "rgba(251, 191, 36, 0.68)");
+  sunGlow.addColorStop(0.6, "rgba(245, 158, 11, 0.22)");
+  sunGlow.addColorStop(1, "rgba(245, 158, 11, 0)");
+  ctx.fillStyle = sunGlow;
+  ctx.fillRect(0, 0, vw, vh);
+
+  // Curved Earth horizon
   const radius = Math.max(vw * 0.92, vh * 3.1);
-  const cy = vh * 0.42 + radius;
+  const cy = horizonY + radius;
   const startY = Math.max(0, Math.floor(cy - radius - 3));
   for (let py = startY; py < vh; py++) {
     const dy = py - cy;
@@ -169,8 +186,13 @@ export function drawSpaceEarth({
       const dx = px - cx;
       const dist = Math.hypot(dx, dy);
       if (dist > radius && dist <= radius + 3) {
+        const nearSun = Math.abs(dx) < vw * 0.22;
         ctx.fillStyle =
-          dist <= radius + 1.3 ? "#bae6fd" : "rgba(56, 189, 248, 0.55)";
+          dist <= radius + 1.3
+            ? nearSun
+              ? "#fef3c7"
+              : "#bae6fd"
+            : "rgba(56, 189, 248, 0.65)";
         ctx.fillRect(px, py, 1, 1);
         continue;
       }
@@ -190,11 +212,11 @@ export function drawSpaceEarth({
     }
   }
 
-  // Orbiting satellite
-  const satX = Math.round(((t * 5.2 + vw * 0.35) % (vw + 28)) - 14);
+  // Orbiting satellite in upper right
+  const satX = Math.round(((t * 5.2 + vw * 0.65) % (vw + 28)) - 14);
   const satY = Math.max(
     6,
-    Math.floor(vh * 0.22 - Math.sin((satX / vw) * Math.PI) * 5),
+    Math.floor(vh * 0.2 - Math.sin((satX / vw) * Math.PI) * 5),
   );
   ctx.fillStyle = "#0369a1";
   ctx.fillRect(satX - 7, satY, 5, 3);
@@ -203,4 +225,65 @@ export function drawSpaceEarth({
   ctx.fillRect(satX - 1, satY - 1, 4, 4);
   ctx.fillStyle = Math.floor(t * 2.5) % 2 === 0 ? "#38bdf8" : "#ffffff";
   ctx.fillRect(satX + 1, satY - 3, 1, 2);
+
+  // Superman rising from below into iconic outstretched-arms aura pose
+  const riseDur = 2.6;
+  const riseProg = prefersReducedMotion ? 1 : Math.min(1, t / riseDur);
+  const easedRise = 1 - Math.pow(1 - riseProg, 3);
+  const targetY = Math.floor(vh * 0.44);
+  const startSupY = vh + 24;
+  const hoverOffset = prefersReducedMotion
+    ? 0
+    : Math.sin(t * 2.2) * 1.6 * easedRise;
+  const sx = Math.floor(cx);
+  const sy = Math.round(startSupY + (targetY - startSupY) * easedRise + hoverOffset);
+
+  // Billowing cape (behind torso, drifting down-left)
+  for (let row = 0; row < 20; row++) {
+    const wave = prefersReducedMotion
+      ? 0
+      : Math.round(Math.sin(t * 4.2 - row * 0.32) * (row * 0.1));
+    const capeLeft = sx - 3 - Math.floor(row * 0.55) + wave;
+    const capeWidth = 5 + Math.floor(row * 0.5);
+    ctx.fillStyle = row % 4 === 0 ? "#450a0a" : "#1f0709";
+    ctx.fillRect(capeLeft, sy - 6 + row, capeWidth, 1);
+    // Golden sunrise rim highlight on cape edge
+    ctx.fillStyle = "#d97706";
+    ctx.fillRect(capeLeft, sy - 6 + row, 1, 1);
+  }
+
+  // Head & neck (silhouetted against sun)
+  ctx.fillStyle = "#0b0f19";
+  ctx.fillRect(sx - 1, sy - 13, 3, 4);
+  ctx.fillRect(sx, sy - 9, 2, 2);
+  ctx.fillStyle = "#fbbf24";
+  ctx.fillRect(sx - 1, sy - 13, 1, 1);
+  ctx.fillRect(sx + 1, sy - 13, 1, 1);
+
+  // Broad shoulders & torso
+  ctx.fillStyle = "#0b0f19";
+  ctx.fillRect(sx - 4, sy - 7, 9, 3);
+  ctx.fillRect(sx - 3, sy - 4, 7, 6);
+  ctx.fillRect(sx - 2, sy + 2, 5, 4);
+
+  // Outstretched arms (aura farming T-pose, slightly tilted up)
+  ctx.fillRect(sx - 9, sy - 7, 5, 2);
+  ctx.fillRect(sx - 13, sy - 8, 4, 2);
+  ctx.fillRect(sx - 15, sy - 8, 2, 1);
+  ctx.fillRect(sx + 5, sy - 7, 5, 2);
+  ctx.fillRect(sx + 10, sy - 8, 4, 2);
+  ctx.fillRect(sx + 14, sy - 8, 2, 1);
+
+  // Golden rim highlights on shoulders & arms
+  ctx.fillStyle = "#fde047";
+  ctx.fillRect(sx - 4, sy - 7, 9, 1);
+  ctx.fillRect(sx - 13, sy - 8, 4, 1);
+  ctx.fillRect(sx + 10, sy - 8, 4, 1);
+
+  // Floating legs & boots
+  ctx.fillStyle = "#0b0f19";
+  ctx.fillRect(sx - 2, sy + 6, 2, 8);
+  ctx.fillRect(sx + 1, sy + 6, 2, 7);
+  ctx.fillRect(sx - 2, sy + 14, 2, 2);
+  ctx.fillRect(sx + 1, sy + 13, 2, 2);
 }

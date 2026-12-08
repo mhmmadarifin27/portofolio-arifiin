@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import clsx from "clsx";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { format, parseISO } from "date-fns";
@@ -19,17 +18,13 @@ import { BsArrowsFullscreen as ExpandIcon } from "react-icons/bs";
 import Image from "@/common/components/elements/Image";
 import EmptyState from "@/common/components/elements/EmptyState";
 import { AchievementItem } from "@/common/types/achievements";
-import {
-  ACHIEVEMENT_CATEGORIES,
-  MOCK_ACHIEVEMENTS,
-} from "@/services/achievements";
+import { MOCK_ACHIEVEMENTS } from "@/services/achievements";
 
 const Achievements = () => {
   const t = useTranslations("AchievementsPage");
   const locale = useLocale();
   const isId = locale === "id";
 
-  const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [showAll, setShowAll] = useState<boolean>(false);
   const [previewItem, setPreviewItem] = useState<AchievementItem | null>(null);
@@ -39,38 +34,17 @@ const Achievements = () => {
   const filteredCertificates = useMemo(() => {
     return MOCK_ACHIEVEMENTS.filter((item) => {
       if (!item.is_show) return false;
-      const matchesCat =
-        selectedCategory === "all" ||
-        item.category.toLowerCase() === selectedCategory.toLowerCase();
       const q = searchQuery.trim().toLowerCase();
-      const matchesSearch =
+      return (
         !q ||
         item.name.toLowerCase().includes(q) ||
         item.issuing_organization.toLowerCase().includes(q) ||
-        (item.credential_id?.toLowerCase().includes(q) ?? false);
-      return matchesCat && matchesSearch;
+        (item.credential_id?.toLowerCase().includes(q) ?? false)
+      );
     }).sort((a, b) => b.id - a.id);
-  }, [selectedCategory, searchQuery]);
+  }, [searchQuery]);
 
-  const categories = ["all", ...ACHIEVEMENT_CATEGORIES];
-
-  const getCategoryLabel = (cat: string) => {
-    switch (cat) {
-      case "all":
-        return isId ? "Semua" : "All";
-      case "web":
-        return "Web / Full-Stack";
-      case "mobile":
-        return "Mobile";
-      case "uiux":
-        return "UI/UX";
-      case "organization":
-        return isId ? "Organisasi / Lomba" : "Org & Awards";
-      default:
-        return cat.charAt(0).toUpperCase() + cat.slice(1);
-    }
-  };
-  const isFiltering = selectedCategory !== "all" || searchQuery.trim() !== "";
+  const isFiltering = searchQuery.trim() !== "";
   const visibleCertificates =
     showAll || isFiltering
       ? filteredCertificates
@@ -99,33 +73,18 @@ const Achievements = () => {
 
   return (
     <section className="space-y-6">
-      {/* Redesigned Filter Bar: Pill Tabs + Instant Search */}
+      {/* Compact Search Bar & Count Info */}
       <div className="flex flex-col gap-3 rounded-2xl border border-neutral-300/80 bg-neutral-100/70 p-3.5 backdrop-blur-md dark:border-neutral-800 dark:bg-neutral-900/60 sm:flex-row sm:items-center sm:justify-between">
-        {/* Category Pill Tabs */}
-        <div className="flex flex-wrap items-center gap-1.5">
-          {categories.map((cat) => {
-            const active = selectedCategory === cat;
-            const label = getCategoryLabel(cat);
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={clsx(
-                  "relative rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all duration-200",
-                  active
-                    ? "bg-primary text-neutral-950 shadow-sm"
-                    : "bg-light/70 text-neutral-600 hover:bg-neutral-200/80 hover:text-neutral-900 dark:bg-neutral-950/50 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100",
-                )}
-              >
-                {label}
-              </button>
-            );
-          })}
-        </div>
+        <span className="px-1 text-xs text-neutral-500 dark:text-neutral-400">
+          {isId ? "Menampilkan" : "Showing"}{" "}
+          <strong className="text-neutral-900 dark:text-neutral-100">
+            {filteredCertificates.length}
+          </strong>{" "}
+          {isId ? "sertifikat" : "certificates"}
+        </span>
 
         {/* Compact Instant Search Input */}
-        <div className="relative w-full sm:w-56">
+        <div className="relative w-full sm:w-64">
           <SearchIcon
             size={15}
             className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400"
@@ -148,17 +107,6 @@ const Achievements = () => {
             </button>
           )}
         </div>
-      </div>
-
-      {/* Count Info */}
-      <div className="flex items-center justify-between px-1 text-xs text-neutral-500 dark:text-neutral-400">
-        <span>
-          {isId ? "Menampilkan" : "Showing"}{" "}
-          <strong className="text-neutral-900 dark:text-neutral-100">
-            {filteredCertificates.length}
-          </strong>{" "}
-          {isId ? "sertifikat" : "certificates"}
-        </span>
       </div>
 
       {/* Redesigned Certificate Cards Grid */}

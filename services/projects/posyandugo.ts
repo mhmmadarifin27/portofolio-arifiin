@@ -15,7 +15,7 @@ export const posyanduGoProject: ProjectItem = {
     "Platform SaaS multi-tenant berbasis web untuk digitalisasi layanan Posyandu terpadu (e-KMS digital standar WHO, skrining Ibu Hamil/Menyusui & Lansia PTM, serta pelaporan resmi), dilengkapi Sistem Pendukung Keputusan metode Simple Additive Weighting (SAW) guna menentukan prioritas penerima Menu Bergizi Gratis (MBG) secara objektif.",
   image: "/images/projects/posyandugo/00-cover-posyandugo-1200x675.png",
   link_demo: "https://posyandugo.vercel.app",
-  link_github: "https://github.com/mhmmadarifin27/Posyandu-melati",
+  link_github: null,
   stacks: [
     "Next.js",
     "React.js",

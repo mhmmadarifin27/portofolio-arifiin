@@ -16,8 +16,7 @@ export const fitArenaProject: ProjectItem = {
   image: "/images/projects/fitarena/00-cover-fitarena.png",
   link_demo:
     "https://www.figma.com/proto/6Cp0Dv8u2ba6F8Ev9JQ4mq/Untitled?node-id=0-1&t=QsbfiakWouPbSJzQ-1",
-  link_figma:
-    "https://www.figma.com/design/6Cp0Dv8u2ba6F8Ev9JQ4mq/Fitarena?node-id=0-1&t=3v8IEcQyjXgbpS46-1",
+  link_figma: null,
   link_github: null,
   stacks: ["Figma"],
   highlights: [

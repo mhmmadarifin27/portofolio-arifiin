@@ -8,10 +8,13 @@ import { rafaPegawaiProject } from "./rafapegawai";
 import { solereviveProject } from "./solerevive";
 import { ponpesProject } from "./ponpes";
 import { telusuriKostProject } from "./telusurikost";
+import { portfolioArifinProject } from "./portfolioArifin";
+import { ponpesCendekiaProject } from "./ponpesCendekia";
 
 export const PROJECTS_DATA: ProjectItem[] = [
   foodQualityCertificationProject,
   posyanduGoProject,
+  ponpesCendekiaProject,
   telusuriKostProject,
   payoCatetProject,
   fitArenaProject,
@@ -19,6 +22,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
   solereviveProject,
   ponpesProject,
   tylerDurdenProject,
+  portfolioArifinProject,
 ];
 
 export const getProjectsData = async (): Promise<ProjectItem[]> => {

@@ -16,8 +16,7 @@ export const ponpesProject: ProjectItem = {
   image: "/images/projects/ponpes/00-cover-ponpes.png",
   link_demo:
     "https://www.figma.com/proto/WX8iRND76KttOlyGSpejLS/ui-ponpes?node-id=63-2404&starting-point-node-id=51%3A4664",
-  link_figma:
-    "https://www.figma.com/design/WX8iRND76KttOlyGSpejLS/ui-ponpes?node-id=0-1&p=f&t=0OUDb7GqQOaptomy-0",
+  link_figma: null,
   link_github: null,
   stacks: ["Figma"],
   highlights: [
