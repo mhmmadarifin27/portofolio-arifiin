@@ -39,7 +39,14 @@ function getSharedBgmAudio(): HTMLAudioElement | null {
   if (!sharedBgmAudio) {
     const audio = new Audio(BGM_SRC);
     audio.volume = BGM_VOLUME;
-    audio.preload = "none";
+    audio.preload = "auto";
+
+    audio.addEventListener("loadedmetadata", () => {
+      if (!sharedAudioInitialized && audio.currentTime < BGM_START_SECONDS) {
+        audio.currentTime = BGM_START_SECONDS;
+        sharedAudioInitialized = true;
+      }
+    });
 
     audio.addEventListener("timeupdate", () => {
       if (audio.currentTime >= BGM_LOOP_END_SECONDS) {
@@ -143,32 +150,51 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
     audio.volume = BGM_VOLUME;
 
     let unlockCleanup: (() => void) | undefined;
+    const gestureEvents = ["click", "touchend", "pointerdown", "keydown"] as const;
 
-    if (isBgmPlaying) {
-      if (!sharedAudioInitialized && audio.currentTime < BGM_START_SECONDS) {
+    const removeGestureListeners = () => {
+      gestureEvents.forEach((evt) =>
+        window.removeEventListener(evt, resumeOnGesture, true),
+      );
+    };
+
+    const tryStartPlayback = () => {
+      if (!readBgmPlaying() || !audio.paused) {
+        removeGestureListeners();
+        return;
+      }
+      if (
+        !sharedAudioInitialized &&
+        audio.readyState >= 1 &&
+        audio.currentTime < BGM_START_SECONDS
+      ) {
         audio.currentTime = BGM_START_SECONDS;
         sharedAudioInitialized = true;
       }
+      audio
+        .play()
+        .then(() => {
+          removeGestureListeners();
+        })
+        .catch(() => {
+          // Keep listeners active until a trusted gesture succeeds
+        });
+    };
+
+    function resumeOnGesture() {
+      tryStartPlayback();
+    }
+
+    if (isBgmPlaying) {
       if (audio.paused) {
         audio.play().catch(() => {
-          // Browser blocked autoplay before first gesture: start on first interaction
-          const resumeOnGesture = () => {
-            if (readBgmPlaying() && audio.paused) {
-              audio.play().catch(() => {});
-            }
-            window.removeEventListener("pointerdown", resumeOnGesture);
-            window.removeEventListener("keydown", resumeOnGesture);
-          };
-          window.addEventListener("pointerdown", resumeOnGesture, {
-            passive: true,
-          });
-          window.addEventListener("keydown", resumeOnGesture, {
-            passive: true,
-          });
-          unlockCleanup = () => {
-            window.removeEventListener("pointerdown", resumeOnGesture);
-            window.removeEventListener("keydown", resumeOnGesture);
-          };
+          gestureEvents.forEach((evt) =>
+            window.addEventListener(evt, resumeOnGesture, {
+              capture: true,
+              passive: true,
+            }),
+          );
+          unlockCleanup = removeGestureListeners;
         });
       }
     } else if (!audio.paused) {
@@ -187,6 +213,24 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
     } catch {
       // ignore storage errors
     }
+
+    const audio = getSharedBgmAudio();
+    if (audio) {
+      if (next) {
+        if (
+          !sharedAudioInitialized &&
+          audio.readyState >= 1 &&
+          audio.currentTime < BGM_START_SECONDS
+        ) {
+          audio.currentTime = BGM_START_SECONDS;
+          sharedAudioInitialized = true;
+        }
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+      }
+    }
+
     bgmListeners.forEach((listener) => listener());
   }, []);
 

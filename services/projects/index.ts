@@ -10,9 +10,11 @@ import { ponpesProject } from "./ponpes";
 import { telusuriKostProject } from "./telusurikost";
 import { portfolioArifinProject } from "./portfolioArifin";
 import { ponpesCendekiaProject } from "./ponpesCendekia";
+import { halalLifestyleProject } from "./halalLifestyle";
 
 export const PROJECTS_DATA: ProjectItem[] = [
   foodQualityCertificationProject,
+  halalLifestyleProject,
   posyanduGoProject,
   ponpesCendekiaProject,
   telusuriKostProject,
