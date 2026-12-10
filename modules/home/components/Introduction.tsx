@@ -1,8 +1,11 @@
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { HiOutlineDownload as DownloadIcon } from "react-icons/hi";
 import AnimatedBanner from "@/common/components/elements/AnimatedBanner";
 
 const Introduction = () => {
   const t = useTranslations("HomePage");
+  const locale = useLocale();
+  const isId = locale === "id";
 
   const paragraphData = [{ index: 1 }];
 
@@ -25,6 +28,17 @@ const Introduction = () => {
                 {t(`resume.paragraph_${paragraph.index}`)}
               </div>
             ))}
+          </div>
+
+          <div className="pt-1">
+            <a
+              href="/cv/Muhammad-Arifin-CV.pdf"
+              download="Muhammad-Arifin-CV.pdf"
+              className="inline-flex items-center gap-2 rounded-xl border border-primary/40 bg-primary/15 px-4 py-2 text-sm font-semibold text-neutral-900 transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary hover:text-neutral-950 dark:text-primary dark:hover:text-neutral-950"
+            >
+              <DownloadIcon size={17} />
+              <span>{isId ? "Unduh CV" : "Download CV"}</span>
+            </a>
           </div>
         </div>
       </div>

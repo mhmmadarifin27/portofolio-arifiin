@@ -2,14 +2,17 @@
 
 import React from "react";
 import { useSelectedLayoutSegment } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { MdVerified as VerifiedIcon } from "react-icons/md";
 import {
   BsGithub as GithubIcon,
   BsLinkedin as LinkedinIcon,
   BsInstagram as InstagramIcon,
 } from "react-icons/bs";
-import { HiOutlineMail as MailIcon } from "react-icons/hi";
+import {
+  HiOutlineDownload as DownloadIcon,
+  HiOutlineMail as MailIcon,
+} from "react-icons/hi";
 
 import { Link } from "@/i18n/navigation";
 import { SOCIAL_PROFILES, SocialKey } from "@/common/constants/socials";
@@ -34,6 +37,8 @@ const MobileProfileBanner = () => {
   const selectedLayoutSegment = useSelectedLayoutSegment();
   const isHomePage = !selectedLayoutSegment;
   const tHome = useTranslations("HomePage");
+  const locale = useLocale();
+  const isId = locale === "id";
 
   if (!isHomePage) return null;
 
@@ -85,6 +90,18 @@ const MobileProfileBanner = () => {
         <p className="mt-4 text-justify text-sm leading-6 text-neutral-600 dark:text-neutral-300">
           {tHome("resume.paragraph_1")}
         </p>
+
+        {/* Download CV Button */}
+        <div className="mt-4 flex justify-center">
+          <a
+            href="/cv/Muhammad-Arifin-CV.pdf"
+            download="Muhammad-Arifin-CV.pdf"
+            className="inline-flex items-center gap-2 rounded-xl border border-primary/40 bg-primary/15 px-4 py-2 text-xs font-semibold text-neutral-900 transition-all duration-200 hover:bg-primary hover:text-neutral-950 dark:text-primary dark:hover:text-neutral-950"
+          >
+            <DownloadIcon size={16} />
+            <span>{isId ? "Unduh CV" : "Download CV"}</span>
+          </a>
+        </div>
       </div>
 
       {/* Diagonal Hatched Pattern Divider Band */}
