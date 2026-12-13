@@ -3,7 +3,6 @@
 import React from "react";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { MdVerified as VerifiedIcon } from "react-icons/md";
 import {
   BsGithub as GithubIcon,
   BsLinkedin as LinkedinIcon,
@@ -17,7 +16,6 @@ import {
 import { Link } from "@/i18n/navigation";
 import { SOCIAL_PROFILES, SocialKey } from "@/common/constants/socials";
 import FlipAvatar from "../../elements/FlipAvatar";
-import Tooltip from "../../elements/Tooltip";
 import AnimatedBanner from "../../elements/AnimatedBanner";
 
 const MOBILE_ICONS: Record<SocialKey, React.JSX.Element> = {
@@ -54,16 +52,13 @@ const MobileProfileBanner = () => {
           <FlipAvatar size={78} roundedClass="rounded-xl" />
         </div>
 
-        {/* Name & Verified Badge */}
-        <div className="flex items-center justify-center gap-2 text-center">
+        {/* Name */}
+        <div className="flex items-center justify-center text-center">
           <Link href="/">
             <h1 className="text-xl font-bold tracking-tight text-neutral-900 dark:text-neutral-50">
               Muhammad Arifin
             </h1>
           </Link>
-          <Tooltip title="Verified">
-            <VerifiedIcon size={18} className="text-blue-400" />
-          </Tooltip>
         </div>
 
         {/* Social Media Icons Row */}

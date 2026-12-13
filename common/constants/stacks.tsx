@@ -131,13 +131,13 @@ export const STACKS: SkillProps = {
     icon: <TbBeach size={iconSize} />,
     background: "bg-amber-500",
     color: "text-amber-500",
-    isActive: true,
+    isActive: false,
   },
   "React Table": {
     icon: <SiReacttable size={iconSize} />,
     background: "bg-rose-600",
     color: "text-rose-600",
-    isActive: false,
+    isActive: true,
   },
   "React Hook Form": {
     icon: <SiReacthookform size={iconSize} />,
@@ -149,19 +149,19 @@ export const STACKS: SkillProps = {
     icon: <SiReactrouter size={iconSize} />,
     background: "bg-red-500",
     color: "text-red-500",
-    isActive: false,
+    isActive: true,
   },
   Axios: {
     icon: <SiAxios size={iconSize} />,
     background: "bg-violet-600",
     color: "text-violet-600",
-    isActive: true,
+    isActive: false,
   },
   Zod: {
     icon: <SiZod size={iconSize} />,
     background: "bg-blue-600",
     color: "text-blue-600",
-    isActive: true,
+    isActive: false,
   },
   "Framer Motion": {
     icon: <TbBrandFramerMotion size={iconSize} />,
@@ -173,7 +173,7 @@ export const STACKS: SkillProps = {
     icon: <SiRedux size={iconSize} />,
     background: "bg-violet-500",
     color: "text-violet-500",
-    isActive: true,
+    isActive: false,
   },
   Prisma: {
     icon: <SiPrisma size={iconSize} />,
@@ -197,7 +197,7 @@ export const STACKS: SkillProps = {
     icon: <SiExpress size={iconSize} />,
     background: "bg-neutral-800",
     color: "text-neutral-900 dark:text-neutral-50",
-    isActive: true,
+    isActive: false,
   },
   "Nest.js": {
     icon: <SiNestjs size={iconSize} />,
@@ -209,7 +209,7 @@ export const STACKS: SkillProps = {
     icon: <FaGolang size={iconSize} />,
     background: "bg-sky-500",
     color: "text-sky-500",
-    isActive: true,
+    isActive: false,
   },
   PHP: {
     icon: <SiPhp size={iconSize} />,
@@ -245,13 +245,13 @@ export const STACKS: SkillProps = {
     icon: <SiKotlin size={iconSize} />,
     background: "bg-violet-600",
     color: "text-violet-600",
-    isActive: true,
+    isActive: false,
   },
   "Jetpack Compose": {
     icon: <SiJetpackcompose size={iconSize} />,
     background: "bg-cyan-800",
     color: "text-cyan-800",
-    isActive: true,
+    isActive: false,
   },
   PostgreSql: {
     icon: <BiLogoPostgresql size={iconSize} />,
@@ -275,7 +275,7 @@ export const STACKS: SkillProps = {
     icon: <SiFirebase size={iconSize} />,
     background: "bg-amber-500",
     color: "text-amber-500",
-    isActive: true,
+    isActive: false,
   },
   Supabase: {
     icon: <SiSupabase size={iconSize} />,
@@ -293,7 +293,7 @@ export const STACKS: SkillProps = {
     icon: <SiDocker size={iconSize} />,
     background: "bg-blue-600",
     color: "text-blue-500",
-    isActive: true,
+    isActive: false,
   },
   AI: {
     icon: <BsRobot size={iconSize} />,
@@ -305,19 +305,19 @@ export const STACKS: SkillProps = {
     icon: <FaNpm size={iconSize} />,
     background: "bg-red-700",
     color: "text-red-500",
-    isActive: true,
+    isActive: false,
   },
   Yarn: {
     icon: <SiYarn size={iconSize} />,
     background: "bg-violet-800",
     color: "text-sky-400",
-    isActive: true,
+    isActive: false,
   },
   bun: {
     icon: <SiBun size={iconSize} />,
     background: "bg-orange-100",
     color: "text-amber-500 dark:text-yellow-50",
-    isActive: true,
+    isActive: false,
   },
   Github: {
     icon: <SiGithub size={iconSize} />,

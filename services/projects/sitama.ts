@@ -17,7 +17,7 @@ export const sitamaProject: ProjectItem = {
     "Aplikasi web manajemen tamu, verifikasi keselamatan kerja (K3), dan inventaris Alat Pelindung Diri (APD) berbasis multi-role untuk lingkungan pembangkit listrik PT PLN Indonesia Power UBP Keramasan. Mendigitalisasi alur registrasi pos gerbang depan, persetujuan Unit K3, konfirmasi pos lobi, hingga pencatatan checkout secara terintegrasi dan real-time.",
   image: "/images/projects/sitama/01-cover-landing.png",
   link_demo: null,
-  link_github: "https://github.com/mhmmadarifin27/sitama",
+  link_github: null,
   stacks: [
     "Laravel",
     "PHP",

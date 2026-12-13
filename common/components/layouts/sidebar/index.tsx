@@ -5,7 +5,6 @@ import clsx from "clsx";
 import { motion } from "framer-motion";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { MdVerified as VerifiedIcon } from "react-icons/md";
 import {
   HiChevronLeft as ChevronLeftIcon,
   HiChevronRight as ChevronRightIcon,
@@ -26,7 +25,6 @@ import {
   useActiveSection,
 } from "@/hooks/useActiveSection";
 import FlipAvatar from "../../elements/FlipAvatar";
-import Tooltip from "../../elements/Tooltip";
 import IntlToggle from "./IntlToggle";
 import ThemePalettePicker from "./ThemePalettePicker";
 import SoundToggle from "./SoundToggle";
@@ -135,7 +133,6 @@ export default function Sidebar() {
             <FlipAvatar
               size={isCollapsed ? 42 : 76}
               roundedClass="rounded-full"
-              showStatusDot
             />
 
             {!isCollapsed && (
@@ -144,15 +141,12 @@ export default function Sidebar() {
                 animate={{ opacity: 1, x: 0 }}
                 className="mt-2.5 space-y-0.5"
               >
-                <div className="flex items-center justify-center gap-1.5">
+                <div className="flex items-center justify-center">
                   <Link href="/">
                     <h2 className="text-sm font-bold tracking-tight text-neutral-900 dark:text-neutral-50">
                       Muhammad Arifin
                     </h2>
                   </Link>
-                  <Tooltip title="Verified">
-                    <VerifiedIcon size={15} className="text-blue-400" />
-                  </Tooltip>
                 </div>
                 <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                   Full-Stack Developer

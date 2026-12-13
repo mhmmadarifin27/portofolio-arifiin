@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   HiOutlineChevronLeft as PrevIcon,
@@ -53,7 +54,9 @@ const ProjectLightbox = ({
 
   const activeSlide = activeIndex !== null ? slides[activeIndex] : null;
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <AnimatePresence>
       {activeSlide && activeIndex !== null && (
         <motion.div
@@ -62,7 +65,7 @@ const ProjectLightbox = ({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.18 }}
           onClick={onClose}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-between bg-black/92 p-4 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-between bg-black/92 p-4 pt-[max(1rem,env(safe-area-inset-top))] backdrop-blur-md sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-label={isId ? "Pratinjau Gambar Proyek" : "Project Image Lightbox"}
@@ -91,10 +94,11 @@ const ProjectLightbox = ({
             <button
               type="button"
               onClick={onClose}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-white transition-colors hover:bg-primary hover:text-neutral-950"
+              className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3.5 text-xs font-semibold text-white transition-colors hover:bg-primary hover:text-neutral-950"
               aria-label={isId ? "Tutup pratinjau" : "Close preview"}
             >
-              <CloseIcon size={20} />
+              <CloseIcon size={18} />
+              <span className="sm:hidden">{isId ? "Tutup" : "Close"}</span>
             </button>
           </div>
 
@@ -194,7 +198,8 @@ const ProjectLightbox = ({
           </div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 };
 
