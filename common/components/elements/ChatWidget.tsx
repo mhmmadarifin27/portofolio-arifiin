@@ -55,8 +55,8 @@ const ChatWidget = () => {
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
   const greeting = isId
-    ? "Halo! Saya Arifin AI. Tanya apa saja tentang proyek, keahlian, pengalaman, sertifikat, atau cara menghubungi Muhammad Arifin."
-    : "Hi! I'm Arifin AI. Ask me anything about Muhammad Arifin's projects, tech stack, experience, certificates, or how to get in touch.";
+    ? "Halo! Ada yang ingin ditanyakan seputar proyek, keahlian, pengalaman, atau cara menghubungi Muhammad Arifin?"
+    : "Hi! Feel free to ask anything about Muhammad Arifin's projects, tech stack, experience, or how to get in touch.";
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -173,7 +173,7 @@ const ChatWidget = () => {
               transition={{ duration: 0.18 }}
               className="relative mb-3 flex h-[410px] max-h-[70vh] w-[calc(100vw-2rem)] max-w-[350px] flex-col overflow-hidden rounded-2xl border border-neutral-300/90 bg-light/95 shadow-2xl backdrop-blur-xl dark:border-neutral-800 dark:bg-neutral-950/95"
               role="dialog"
-              aria-label="Arifin AI Assistant"
+              aria-label={isId ? "Tanya Arifin" : "Ask Arifin"}
             >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-neutral-200 px-3.5 py-2.5 dark:border-neutral-800">
@@ -183,10 +183,10 @@ const ChatWidget = () => {
                 </span>
                 <div>
                   <h3 className="text-sm font-bold leading-tight text-neutral-900 dark:text-neutral-50">
-                    Arifin AI
+                    {isId ? "Tanya Arifin" : "Ask Arifin"}
                   </h3>
                   <p className="text-[10px] text-neutral-500 dark:text-neutral-400">
-                    {isId ? "Asisten Portofolio" : "Portfolio Assistant"}
+                    {isId ? "Info Proyek & Karier" : "Projects & Career Guide"}
                   </p>
                 </div>
               </div>
@@ -348,7 +348,15 @@ const ChatWidget = () => {
       <button
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
-        aria-label={isOpen ? "Tutup Arifin AI" : "Buka Arifin AI"}
+        aria-label={
+          isOpen
+            ? isId
+              ? "Tutup obrolan"
+              : "Close chat"
+            : isId
+              ? "Buka obrolan"
+              : "Open chat"
+        }
         className="relative flex h-[54px] w-[54px] items-center justify-center rounded-full border-2 border-primary bg-neutral-900 text-white shadow-xl transition-transform duration-200 hover:scale-105 active:scale-95 xl:hidden"
       >
         {isOpen ? (
@@ -378,9 +386,6 @@ const ChatWidget = () => {
             <path d="M43 31L36 33L42 35Z" fill="#ffffff" />
           </svg>
         )}
-        <span className="absolute -right-1 -top-1 rounded-full bg-primary px-1.5 py-0.5 text-[9px] font-extrabold leading-none text-neutral-950 shadow">
-          AI
-        </span>
       </button>
     </div>
     </>

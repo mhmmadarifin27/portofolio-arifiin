@@ -6,14 +6,14 @@ import { useLocale } from "next-intl";
 
 const QUOTES_ID = [
   "Klik aku untuk tanya soal Arifin! 💬",
-  "Aku Arifin AI! 🦇",
+  "Aku Batman-nya Arifin! 🦇",
   "Tanya proyek & skill di sini ⚡",
   "Salam dari Palembang! 🇮🇩",
 ];
 
 const QUOTES_EN = [
   "Click me to ask about Arifin! 💬",
-  "I'm Arifin AI! 🦇",
+  "Arifin's Bat-Guide! 🦇",
   "Ask about projects & skills ⚡",
   "Click me to chat! ✨",
 ];
