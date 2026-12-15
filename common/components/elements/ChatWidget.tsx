@@ -180,10 +180,11 @@ const ChatWidget = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
               transition={{ duration: 0.18 }}
-              className="pointer-events-auto relative mb-3 flex h-[430px] max-h-[72vh] w-[calc(100vw-2rem)] max-w-[350px] flex-col overflow-hidden rounded-2xl border border-neutral-300/90 bg-light/95 shadow-2xl backdrop-blur-xl dark:border-neutral-800 dark:bg-neutral-950/95"
+              className="pointer-events-auto relative mb-3 w-[calc(100vw-2rem)] max-w-[350px]"
               role="dialog"
               aria-label={isId ? "Tanya Batman" : "Ask Batman"}
             >
+            <div className="relative flex h-[430px] max-h-[72vh] w-full flex-col overflow-hidden rounded-2xl border border-neutral-300/90 bg-light/95 shadow-2xl backdrop-blur-xl dark:border-neutral-800 dark:bg-neutral-950/95">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-neutral-200 px-3.5 py-2.5 dark:border-neutral-800">
               <div>
@@ -357,6 +358,12 @@ const ChatWidget = () => {
                 <SendIcon size={15} className="rotate-45" />
               </button>
             </form>
+            </div>
+            {/* Speech-bubble tail pointing down toward Batman */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-2 right-[19px] h-4 w-4 rotate-45 border-b border-r border-neutral-300/90 bg-light/95 dark:border-neutral-800 dark:bg-neutral-950/95 xl:left-[88px] xl:right-auto"
+            />
           </motion.div>
         )}
       </AnimatePresence>
