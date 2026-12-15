@@ -172,7 +172,7 @@ const ChatWidget = () => {
       />
 
       {/* Chat Dialog + Mobile/Tablet Mini Batman FAB */}
-      <div className="pointer-events-none fixed bottom-[88px] right-4 z-[70] flex flex-col items-end lg:bottom-6 lg:right-6 xl:bottom-[215px] xl:left-4 xl:right-auto xl:items-start">
+      <div className="pointer-events-none fixed bottom-[88px] right-4 z-[70] flex flex-col items-end lg:bottom-6 lg:right-6 xl:bottom-[215px] xl:left-2 xl:right-auto xl:items-start">
         <AnimatePresence>
           {isOpen && (
             <motion.div
@@ -180,7 +180,7 @@ const ChatWidget = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
               transition={{ duration: 0.18 }}
-              className="pointer-events-auto relative mb-3 flex h-[390px] max-h-[60vh] w-[calc(100vw-2rem)] max-w-[330px] flex-col overflow-hidden rounded-2xl border border-neutral-300/90 bg-light/95 shadow-2xl backdrop-blur-xl dark:border-neutral-800 dark:bg-neutral-950/95 xl:max-w-[270px]"
+              className="pointer-events-auto relative mb-3 flex h-[430px] max-h-[72vh] w-[calc(100vw-2rem)] max-w-[350px] flex-col overflow-hidden rounded-2xl border border-neutral-300/90 bg-light/95 shadow-2xl backdrop-blur-xl dark:border-neutral-800 dark:bg-neutral-950/95"
               role="dialog"
               aria-label={isId ? "Tanya Batman" : "Ask Batman"}
             >
