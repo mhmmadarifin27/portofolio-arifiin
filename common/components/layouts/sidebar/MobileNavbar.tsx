@@ -61,11 +61,12 @@ const MobileNavbar = () => {
         <AnimatePresence>
           {isMenuOpen && (
             <motion.div
-              initial={{ opacity: 0, y: -8, scale: 0.94 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.94 }}
-              transition={{ duration: 0.16 }}
-              className="flex items-center gap-1.5 rounded-full border border-neutral-300/80 bg-light/90 p-1.5 shadow-xl shadow-black/15 backdrop-blur-xl dark:border-neutral-700/80 dark:bg-neutral-900/90 dark:shadow-black/50"
+              initial={{ opacity: 0, y: -12, scaleY: 0.7 }}
+              animate={{ opacity: 1, y: 0, scaleY: 1 }}
+              exit={{ opacity: 0, y: -12, scaleY: 0.7 }}
+              transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+              style={{ transformOrigin: "top center" }}
+              className="flex flex-col items-center gap-2 rounded-full border border-neutral-300/80 bg-light/90 p-1.5 shadow-xl shadow-black/15 backdrop-blur-xl dark:border-neutral-700/80 dark:bg-neutral-900/90 dark:shadow-black/50"
             >
               <SoundToggle compact />
               <IntlToggle />

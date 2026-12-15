@@ -6,13 +6,14 @@ import { useLocale } from "next-intl";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import {
-  HiOutlineLightningBolt as TokenIcon,
   HiOutlinePaperAirplane as SendIcon,
   HiOutlinePlusCircle as NewChatIcon,
   HiOutlineSparkles as SparklesIcon,
   HiOutlineX as CloseIcon,
 } from "react-icons/hi";
 import BatmanMascot from "./BatmanMascot";
+
+const SESSION_TOKEN_LIMIT = 8000;
 
 interface TokenUsage {
   promptTokens: number;
@@ -153,6 +154,22 @@ const ChatWidget = () => {
   };
 
   const quickPrompts = isId ? QUICK_PROMPTS_ID : QUICK_PROMPTS_EN;
+  const usageRatio = Math.min(1, tokenStats.total / SESSION_TOKEN_LIMIT);
+  const usagePct = Math.min(100, Math.round(usageRatio * 100));
+  const ringCircumference = 2 * Math.PI * 7;
+  const ringOffset = ringCircumference * (1 - usageRatio);
+  const usageTone =
+    usagePct >= 90
+      ? "text-red-500"
+      : usagePct >= 70
+        ? "text-amber-500"
+        : "text-emerald-500 dark:text-primary";
+  const barTone =
+    usagePct >= 90
+      ? "bg-red-500"
+      : usagePct >= 70
+        ? "bg-amber-500"
+        : "bg-emerald-500 dark:bg-primary";
 
   return (
     <>
@@ -195,15 +212,50 @@ const ChatWidget = () => {
                 <button
                   type="button"
                   onClick={() => setShowTokens((prev) => !prev)}
-                  title={isId ? "Cek penggunaan token AI" : "Check AI token usage"}
-                  className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-medium transition-colors ${
+                  title={
+                    isId
+                      ? `Batas token sesi: ${tokenStats.total.toLocaleString()} / ${SESSION_TOKEN_LIMIT.toLocaleString()} (${usagePct}%)`
+                      : `Session token limit: ${tokenStats.total.toLocaleString()} / ${SESSION_TOKEN_LIMIT.toLocaleString()} (${usagePct}%)`
+                  }
+                  aria-label={
+                    isId ? "Cek status batas token" : "Check token limit status"
+                  }
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[11px] font-semibold transition-colors ${
                     showTokens
                       ? "border-primary bg-primary/15 text-neutral-900 dark:text-primary"
-                      : "border-neutral-200 text-neutral-600 hover:border-primary hover:text-neutral-900 dark:border-neutral-800 dark:text-neutral-300 dark:hover:border-primary dark:hover:text-primary"
+                      : "border-neutral-200 text-neutral-700 hover:border-primary dark:border-neutral-800 dark:text-neutral-200 dark:hover:border-primary"
                   }`}
                 >
-                  <TokenIcon size={13} />
-                  <span>{tokenStats.total.toLocaleString()}</span>
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 18 18"
+                    className="-rotate-90"
+                    aria-hidden="true"
+                  >
+                    <circle
+                      cx="9"
+                      cy="9"
+                      r="7"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      className="text-neutral-300 dark:text-neutral-700"
+                    />
+                    <circle
+                      cx="9"
+                      cy="9"
+                      r="7"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeDasharray={ringCircumference}
+                      strokeDashoffset={ringOffset}
+                      className={`transition-all duration-300 ${usageTone}`}
+                    />
+                  </svg>
+                  <span>{usagePct}%</span>
                 </button>
                 <button
                   type="button"
@@ -227,19 +279,34 @@ const ChatWidget = () => {
               </div>
             </div>
 
-            {/* Collapsible Token Usage Bar */}
+            {/* Collapsible Token Limit Status Bar */}
             {showTokens && (
-              <div className="flex items-center justify-between border-b border-neutral-200 bg-neutral-100/80 px-3.5 py-2 text-[11px] text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900/80 dark:text-neutral-300">
-                <span>
-                  Prompt: <strong>{tokenStats.prompt.toLocaleString()}</strong>
-                </span>
-                <span>
-                  {isId ? "Balasan" : "Reply"}:{" "}
-                  <strong>{tokenStats.completion.toLocaleString()}</strong>
-                </span>
-                <span className="text-neutral-900 dark:text-primary">
-                  Total: <strong>{tokenStats.total.toLocaleString()}</strong>
-                </span>
+              <div className="space-y-1.5 border-b border-neutral-200 bg-neutral-100/80 px-3.5 py-2.5 text-[11px] text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900/80 dark:text-neutral-300">
+                <div className="flex items-center justify-between font-medium">
+                  <span>{isId ? "Kapasitas Sesi" : "Session Limit"}</span>
+                  <span className="text-neutral-900 dark:text-neutral-100">
+                    {tokenStats.total.toLocaleString()} /{" "}
+                    {SESSION_TOKEN_LIMIT.toLocaleString()} ({usagePct}%)
+                  </span>
+                </div>
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-300/80 dark:bg-neutral-800">
+                  <div
+                    className={`h-full rounded-full transition-all duration-300 ${barTone}`}
+                    style={{ width: `${usagePct}%` }}
+                  />
+                </div>
+                <div className="flex items-center justify-between text-[10px] text-neutral-500 dark:text-neutral-400">
+                  <span>
+                    Prompt: {tokenStats.prompt.toLocaleString()} ·{" "}
+                    {isId ? "Balasan" : "Reply"}:{" "}
+                    {tokenStats.completion.toLocaleString()}
+                  </span>
+                  {usagePct >= 80 && (
+                    <span className="font-semibold text-amber-600 dark:text-amber-400">
+                      {isId ? "Mendekati batas" : "Near limit"}
+                    </span>
+                  )}
+                </div>
               </div>
             )}
 
