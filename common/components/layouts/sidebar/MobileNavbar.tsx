@@ -1,10 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import clsx from "clsx";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { HiOutlineMenu as MenuIcon, HiOutlineX as CloseIcon } from "react-icons/hi";
 
 import { useRouter } from "@/i18n/navigation";
 import { MENU_ITEMS } from "@/common/constants/menu";
@@ -24,6 +25,7 @@ const MobileNavbar = () => {
   const tNav = useTranslations("Navigation");
 
   const [activeSection, setActiveSection] = useActiveSection(isHomePage);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const filteredMenu = MENU_ITEMS.filter((item) => item.isShow);
 
   const handleNavClick = (
@@ -43,17 +45,35 @@ const MobileNavbar = () => {
 
   return (
     <div className="lg:hidden">
-      {/* Compact Floating Top-Right Controls (Sound, Language & Theme) */}
-      <motion.div
-        initial={{ y: -24, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ type: "spring", stiffness: 320, damping: 26 }}
-        className="fixed right-3 top-3 z-50 flex items-center gap-1.5 rounded-full border border-neutral-300/70 bg-light/75 p-1 shadow-lg shadow-black/10 backdrop-blur-xl dark:border-neutral-700/70 dark:bg-neutral-900/75 dark:shadow-black/40"
-      >
-        <SoundToggle compact />
-        <IntlToggle />
-        <ThemePalettePicker compact align="right" />
-      </motion.div>
+      {/* Compact Floating Top-Right Hamburger Menu (expands Sound, Language & Theme) */}
+      <div className="fixed right-3 top-3 z-50 flex flex-col items-end gap-2">
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.92 }}
+          onClick={() => setIsMenuOpen((prev) => !prev)}
+          aria-label={isMenuOpen ? "Tutup menu pengaturan" : "Buka menu pengaturan"}
+          aria-expanded={isMenuOpen}
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-300/80 bg-light/85 text-neutral-800 shadow-lg shadow-black/10 backdrop-blur-xl transition-colors hover:border-primary dark:border-neutral-700/80 dark:bg-neutral-900/85 dark:text-neutral-100 dark:shadow-black/40"
+        >
+          {isMenuOpen ? <CloseIcon size={20} /> : <MenuIcon size={20} />}
+        </motion.button>
+
+        <AnimatePresence>
+          {isMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -8, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.94 }}
+              transition={{ duration: 0.16 }}
+              className="flex items-center gap-1.5 rounded-full border border-neutral-300/80 bg-light/90 p-1.5 shadow-xl shadow-black/15 backdrop-blur-xl dark:border-neutral-700/80 dark:bg-neutral-900/90 dark:shadow-black/50"
+            >
+              <SoundToggle compact />
+              <IntlToggle />
+              <ThemePalettePicker compact align="right" />
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
 
       {/* Floating Bottom Spotlight / Lamp Dock Navbar with Scroll-Spy */}
       <div className="pointer-events-none fixed inset-x-0 bottom-4 z-50 flex justify-center px-4">

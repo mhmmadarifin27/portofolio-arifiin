@@ -5,20 +5,28 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useLocale } from "next-intl";
 
 const QUOTES_ID = [
-  "Aku Batman! 🦇",
-  "Scroll ke bawah ya!",
-  "Butuh Full-Stack Dev? ⚡",
+  "Klik aku untuk tanya soal Arifin! 💬",
+  "Aku Arifin AI! 🦇",
+  "Tanya proyek & skill di sini ⚡",
   "Salam dari Palembang! 🇮🇩",
 ];
 
 const QUOTES_EN = [
-  "I'm Batman! 🦇",
-  "Keep scrolling!",
-  "Need a Full-Stack Dev? ⚡",
-  "Click me for a flip!",
+  "Click me to ask about Arifin! 💬",
+  "I'm Arifin AI! 🦇",
+  "Ask about projects & skills ⚡",
+  "Click me to chat! ✨",
 ];
 
-const BatmanMascot: React.FC = () => {
+interface BatmanMascotProps {
+  isChatOpen?: boolean;
+  onToggleChat?: () => void;
+}
+
+const BatmanMascot: React.FC<BatmanMascotProps> = ({
+  isChatOpen = false,
+  onToggleChat,
+}) => {
   const locale = useLocale();
   const quotes = locale === "id" ? QUOTES_ID : QUOTES_EN;
 
@@ -40,14 +48,19 @@ const BatmanMascot: React.FC = () => {
   const handleClick = () => {
     setFlipCount((c) => c + 1);
     setQuoteIdx((prev) => (prev + 1) % quotes.length);
-    setShowBubble(true);
+    if (onToggleChat) {
+      onToggleChat();
+      setShowBubble(false);
+    } else {
+      setShowBubble(true);
+    }
   };
 
   return (
     <div className="fixed bottom-8 left-6 z-30 hidden w-[160px] flex-col items-center xl:flex">
-      {/* Cute Speech Bubble (absolute so it never shifts Batman's position) */}
+      {/* Cute Speech Bubble (hidden while chat dialog is open) */}
       <AnimatePresence mode="wait">
-        {showBubble && (
+        {showBubble && !isChatOpen && (
           <motion.div
             key={quoteIdx}
             initial={{ opacity: 0, y: 8, scale: 0.85 }}
@@ -65,9 +78,11 @@ const BatmanMascot: React.FC = () => {
       {/* Interactive Hovering Chibi Batman Mascot */}
       <motion.button
         type="button"
-        aria-label="Batman Mascot"
+        aria-label={isChatOpen ? "Tutup Arifin AI" : "Buka Arifin AI"}
         onClick={handleClick}
-        onMouseEnter={() => setShowBubble(true)}
+        onMouseEnter={() => {
+          if (!isChatOpen) setShowBubble(true);
+        }}
         onMouseLeave={() => setShowBubble(false)}
         animate={{
           y: [0, -9, 0],
@@ -81,6 +96,10 @@ const BatmanMascot: React.FC = () => {
         whileTap={{ scale: 0.92 }}
         className="group relative flex flex-col items-center focus:outline-none"
       >
+        <span className="absolute right-1 top-1 z-10 flex items-center gap-1 rounded-full border border-neutral-900 bg-primary px-2 py-0.5 text-[10px] font-extrabold tracking-wide text-neutral-950 shadow-md">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-600" />
+          AI
+        </span>
         <motion.div
           key={flipCount}
           initial={flipCount > 0 ? { rotate: -360, scale: 0.85 } : false}
