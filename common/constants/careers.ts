@@ -99,6 +99,16 @@ export const CAREERS: CareerProps[] = [
         caption: "Web development presentation & team discussion at PT PLN Nusantara Power",
         caption_id: "Diskusi & presentasi pengembangan web di PT PLN Nusantara Power",
       },
+      {
+        src: "/images/projects/sitama/01-cover-landing.png",
+        caption: "SITAMA — Visitor & K3 Safety Management web application developed during internship",
+        caption_id: "SITAMA — Aplikasi web Sistem Informasi Tamu & Keamanan (K3) yang dibangun saat PKL",
+      },
+      {
+        src: "/images/achievements/05-pln-pkl-keramasan.jpg",
+        caption: "Official Internship Completion Certificate from PT PLN Indonesia Power UBP Keramasan",
+        caption_id: "Sertifikat resmi Program Kerja Lapangan PT PLN Indonesia Power UBP Keramasan",
+      },
     ],
     isShow: true,
   },
