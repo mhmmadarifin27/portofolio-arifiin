@@ -96,10 +96,6 @@ const BatmanMascot: React.FC<BatmanMascotProps> = ({
         whileTap={{ scale: 0.92 }}
         className="group relative flex flex-col items-center focus:outline-none"
       >
-        <span className="absolute right-1 top-1 z-10 flex items-center gap-1 rounded-full border border-neutral-900 bg-primary px-2 py-0.5 text-[10px] font-extrabold tracking-wide text-neutral-950 shadow-md">
-          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-600" />
-          AI
-        </span>
         <motion.div
           key={flipCount}
           initial={flipCount > 0 ? { rotate: -360, scale: 0.85 } : false}

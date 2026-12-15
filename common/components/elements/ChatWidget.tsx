@@ -8,7 +8,6 @@ import remarkGfm from "remark-gfm";
 import {
   HiOutlinePaperAirplane as SendIcon,
   HiOutlinePlusCircle as NewChatIcon,
-  HiOutlineSparkles as SparklesIcon,
   HiOutlineX as CloseIcon,
 } from "react-icons/hi";
 import BatmanMascot from "./BatmanMascot";
@@ -52,7 +51,6 @@ const ChatWidget = () => {
     completion: 0,
     total: 0,
   });
-  const [showTokens, setShowTokens] = useState(false);
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
   const greeting = isId
@@ -164,12 +162,6 @@ const ChatWidget = () => {
       : usagePct >= 70
         ? "text-amber-500"
         : "text-emerald-500 dark:text-primary";
-  const barTone =
-    usagePct >= 90
-      ? "bg-red-500"
-      : usagePct >= 70
-        ? "bg-amber-500"
-        : "bg-emerald-500 dark:bg-primary";
 
   return (
     <>
@@ -180,7 +172,7 @@ const ChatWidget = () => {
       />
 
       {/* Chat Dialog + Mobile/Tablet Mini Batman FAB */}
-      <div className="fixed bottom-[88px] right-4 z-[70] flex flex-col items-end lg:bottom-6 lg:right-6 xl:bottom-[215px] xl:left-6 xl:right-auto xl:items-start">
+      <div className="pointer-events-none fixed bottom-[88px] right-4 z-[70] flex flex-col items-end lg:bottom-6 lg:right-6 xl:bottom-[215px] xl:left-4 xl:right-auto xl:items-start">
         <AnimatePresence>
           {isOpen && (
             <motion.div
@@ -188,47 +180,36 @@ const ChatWidget = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
               transition={{ duration: 0.18 }}
-              className="relative mb-3 flex h-[410px] max-h-[70vh] w-[calc(100vw-2rem)] max-w-[350px] flex-col overflow-hidden rounded-2xl border border-neutral-300/90 bg-light/95 shadow-2xl backdrop-blur-xl dark:border-neutral-800 dark:bg-neutral-950/95"
+              className="pointer-events-auto relative mb-3 flex h-[390px] max-h-[60vh] w-[calc(100vw-2rem)] max-w-[330px] flex-col overflow-hidden rounded-2xl border border-neutral-300/90 bg-light/95 shadow-2xl backdrop-blur-xl dark:border-neutral-800 dark:bg-neutral-950/95 xl:max-w-[270px]"
               role="dialog"
-              aria-label={isId ? "Tanya Arifin" : "Ask Arifin"}
+              aria-label={isId ? "Tanya Batman" : "Ask Batman"}
             >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-neutral-200 px-3.5 py-2.5 dark:border-neutral-800">
-              <div className="flex items-center gap-2">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-primary text-neutral-950 shadow-sm">
-                  <SparklesIcon size={17} />
-                </span>
-                <div>
-                  <h3 className="text-sm font-bold leading-tight text-neutral-900 dark:text-neutral-50">
-                    {isId ? "Tanya Arifin" : "Ask Arifin"}
-                  </h3>
-                  <p className="text-[10px] text-neutral-500 dark:text-neutral-400">
-                    {isId ? "Info Proyek & Karier" : "Projects & Career Guide"}
-                  </p>
-                </div>
+              <div>
+                <h3 className="text-sm font-bold leading-tight text-neutral-900 dark:text-neutral-50">
+                  {isId ? "Tanya Batman" : "Ask Batman"}
+                </h3>
+                <p className="text-[10px] text-neutral-500 dark:text-neutral-400">
+                  {isId ? "Info Proyek & Karier" : "Projects & Career Guide"}
+                </p>
               </div>
 
               <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => setShowTokens((prev) => !prev)}
+                <div
                   title={
                     isId
-                      ? `Batas token sesi: ${tokenStats.total.toLocaleString()} / ${SESSION_TOKEN_LIMIT.toLocaleString()} (${usagePct}%)`
-                      : `Session token limit: ${tokenStats.total.toLocaleString()} / ${SESSION_TOKEN_LIMIT.toLocaleString()} (${usagePct}%)`
+                      ? `Penggunaan token sesi: ${usagePct}%`
+                      : `Session token usage: ${usagePct}%`
                   }
                   aria-label={
-                    isId ? "Cek status batas token" : "Check token limit status"
+                    isId ? "Status batas token" : "Token limit status"
                   }
-                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-[11px] font-semibold transition-colors ${
-                    showTokens
-                      ? "border-primary bg-primary/15 text-neutral-900 dark:text-primary"
-                      : "border-neutral-200 text-neutral-700 hover:border-primary dark:border-neutral-800 dark:text-neutral-200 dark:hover:border-primary"
-                  }`}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 px-2 py-1 text-[11px] font-semibold text-neutral-700 dark:border-neutral-800 dark:text-neutral-200"
                 >
                   <svg
-                    width="18"
-                    height="18"
+                    width="16"
+                    height="16"
                     viewBox="0 0 18 18"
                     className="-rotate-90"
                     aria-hidden="true"
@@ -256,7 +237,7 @@ const ChatWidget = () => {
                     />
                   </svg>
                   <span>{usagePct}%</span>
-                </button>
+                </div>
                 <button
                   type="button"
                   onClick={handleNewChat}
@@ -278,37 +259,6 @@ const ChatWidget = () => {
                 </button>
               </div>
             </div>
-
-            {/* Collapsible Token Limit Status Bar */}
-            {showTokens && (
-              <div className="space-y-1.5 border-b border-neutral-200 bg-neutral-100/80 px-3.5 py-2.5 text-[11px] text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900/80 dark:text-neutral-300">
-                <div className="flex items-center justify-between font-medium">
-                  <span>{isId ? "Kapasitas Sesi" : "Session Limit"}</span>
-                  <span className="text-neutral-900 dark:text-neutral-100">
-                    {tokenStats.total.toLocaleString()} /{" "}
-                    {SESSION_TOKEN_LIMIT.toLocaleString()} ({usagePct}%)
-                  </span>
-                </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-neutral-300/80 dark:bg-neutral-800">
-                  <div
-                    className={`h-full rounded-full transition-all duration-300 ${barTone}`}
-                    style={{ width: `${usagePct}%` }}
-                  />
-                </div>
-                <div className="flex items-center justify-between text-[10px] text-neutral-500 dark:text-neutral-400">
-                  <span>
-                    Prompt: {tokenStats.prompt.toLocaleString()} ·{" "}
-                    {isId ? "Balasan" : "Reply"}:{" "}
-                    {tokenStats.completion.toLocaleString()}
-                  </span>
-                  {usagePct >= 80 && (
-                    <span className="font-semibold text-amber-600 dark:text-amber-400">
-                      {isId ? "Mendekati batas" : "Near limit"}
-                    </span>
-                  )}
-                </div>
-              </div>
-            )}
 
             {/* Messages */}
             <div
@@ -424,7 +374,7 @@ const ChatWidget = () => {
               ? "Buka obrolan"
               : "Open chat"
         }
-        className="relative flex h-[54px] w-[54px] items-center justify-center rounded-full border-2 border-primary bg-neutral-900 text-white shadow-xl transition-transform duration-200 hover:scale-105 active:scale-95 xl:hidden"
+        className="pointer-events-auto relative flex h-[54px] w-[54px] items-center justify-center rounded-full border-2 border-primary bg-neutral-900 text-white shadow-xl transition-transform duration-200 hover:scale-105 active:scale-95 xl:hidden"
       >
         {isOpen ? (
           <CloseIcon size={22} className="text-primary" />
