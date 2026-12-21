@@ -25,9 +25,9 @@ const FlipAvatar: React.FC<FlipAvatarProps> = ({
       type="button"
       onClick={() => setIsBatman((prev) => !prev)}
       aria-label={
-        isBatman ? "Kembali ke foto Muhammad Arifin" : "Ubah ke mode Batman"
+        isBatman ? "Kembali ke foto Muhammad Arifin" : "Ubah ke avatar pixel"
       }
-      title={isBatman ? "Klik untuk kembali" : "Klik untuk Batman Pixel 🦇"}
+      title={isBatman ? "Klik untuk kembali" : "Klik untuk Pixel Avatar ✨"}
       className={clsx(
         "group relative block shrink-0 focus:outline-none [perspective:600px]",
         className,
@@ -56,7 +56,7 @@ const FlipAvatar: React.FC<FlipAvatarProps> = ({
           />
         </div>
 
-        {/* Back Face: Pixel-Art Batman */}
+        {/* Back Face: Pixel-Art Avatar */}
         <div
           className={clsx(
             "absolute inset-0 overflow-hidden border-2 border-primary bg-[#090d16] shadow-[0_0_18px_rgba(251,228,0,0.45)] [backface-visibility:hidden] [transform:rotateY(180deg)]",
@@ -64,13 +64,12 @@ const FlipAvatar: React.FC<FlipAvatarProps> = ({
           )}
         >
           <Image
-            src="/images/batman-pixel.svg"
-            alt="Batman Pixel Avatar"
+            src="/images/arifin-pixel.jpg"
+            alt="Muhammad Arifin Pixel Avatar"
             fill
             unoptimized
             sizes={`${size}px`}
             className="object-cover"
-            style={{ imageRendering: "pixelated" }}
           />
         </div>
       </motion.div>
