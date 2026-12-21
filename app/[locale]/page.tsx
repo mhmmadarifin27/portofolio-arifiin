@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 
 import Container from "@/common/components/elements/Container";
 import Home from "@/modules/home";
@@ -13,22 +13,41 @@ export async function generateMetadata({
   params,
 }: HomePageProps): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: "HomePage" });
-  const domain = process.env.DOMAIN || "http://localhost:3000";
+  const isId = locale === "id";
+  const domain = process.env.DOMAIN || "https://muhammadarifin.web.id";
+
+  const title = `${METADATA.creator} — Full-Stack Developer & UI/UX Designer`;
+  const description = isId
+    ? "Portofolio resmi Muhammad Arifin. Membangun aplikasi web, mobile, dan UI/UX siap produksi dengan Next.js, Laravel, dan Flutter."
+    : "Official portfolio of Muhammad Arifin. Building fast, production-ready web, mobile, and UI/UX products with Next.js, Laravel, and Flutter.";
 
   return {
-    title: `${METADATA.creator} | Portfolio`,
-    description: t("resume.paragraph_1"),
+    title,
+    description,
     alternates: {
       canonical: `${domain}/${locale}`,
     },
     openGraph: {
-      title: `${METADATA.creator} | Personal Website`,
-      description: t("resume.paragraph_1"),
+      title,
+      description,
       url: `${domain}/${locale}`,
       siteName: METADATA.openGraph.siteName,
-      locale: locale === "id" ? "id_ID" : "en_US",
+      locale: isId ? "id_ID" : "en_US",
       type: "website",
+      images: [
+        {
+          url: METADATA.profile,
+          width: 1440,
+          height: 810,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [METADATA.profile],
     },
   };
 }

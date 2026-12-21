@@ -14,7 +14,7 @@ export const portfolioArifinProject: ProjectItem = {
   description_id:
     "Website portofolio personal interaktif berbasis Next.js 16 dan React 19 dengan dukungan dwibahasa (ID/EN), 8 tema warna dinamis, banner animasi HTML5 Canvas bertema pop-culture, kursor SVG kustom, dan sistem audio BGM persisten lintas bahasa.",
   image: "/images/projects/portfolio-arifin/01-cover-home.png",
-  link_demo: null,
+  link_demo: "https://muhammadarifin.web.id",
   link_github: null,
   stacks: ["Next.js", "React.js", "TypeScript", "TailwindCSS", "Framer Motion"],
   highlights: [

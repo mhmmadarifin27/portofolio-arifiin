@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NODE_ENV === "development"
       ? "http://localhost:3000"
-      : process.env.DOMAIN || "http://localhost:3000",
+      : process.env.DOMAIN || "https://muhammadarifin.web.id",
   ),
   description: METADATA.description,
   keywords: METADATA.keyword,

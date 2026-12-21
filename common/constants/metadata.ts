@@ -1,16 +1,20 @@
+const SITE_URL = process.env.DOMAIN || "https://muhammadarifin.web.id";
+
 export const METADATA = {
   creator: "Muhammad Arifin",
-  description: "Personal website, portfolio, and software engineering showcase",
-  keyword: "muhammad arifin, arifin, software engineer, full-stack developer, palembang",
+  description:
+    "Portofolio resmi Muhammad Arifin — Full-Stack Developer & UI/UX Designer. Membangun aplikasi web, mobile, dan UI/UX dengan Next.js, Laravel, dan Flutter.",
+  keyword:
+    "muhammad arifin, arifin, software engineer, full-stack developer, ui ux designer, palembang, nextjs, laravel, flutter",
   authors: {
     name: "Muhammad Arifin",
-    url: process.env.DOMAIN,
+    url: SITE_URL,
   },
   openGraph: {
-    url: process.env.DOMAIN,
+    url: SITE_URL,
     siteName: "Muhammad Arifin",
-    locale: "id-ID",
+    locale: "id_ID",
   },
   exTitle: "| Muhammad Arifin",
-  profile: "/images/arifin.jpg",
+  profile: "/images/projects/portfolio-arifin/01-cover-home.png",
 };
