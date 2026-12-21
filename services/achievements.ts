@@ -53,4 +53,16 @@ export const MOCK_ACHIEVEMENTS: AchievementItem[] = [
     image: "/images/achievements/04-dicoding-web.png",
     is_show: true,
   },
+  {
+    id: 5,
+    credential_id: "0161.SKU/STH.01.04/PLNIP260000/2025",
+    slug: "pln-indonesia-power-pkl-keramasan",
+    name: "Sertifikat Program Kerja Lapangan — PT PLN Indonesia Power UBP Keramasan",
+    issuing_organization: "PT PLN Indonesia Power UBP Keramasan",
+    type: "certificate",
+    category: "web",
+    issue_date: "2025-10-30",
+    image: "/images/achievements/05-pln-pkl-keramasan.jpg",
+    is_show: true,
+  },
 ];
