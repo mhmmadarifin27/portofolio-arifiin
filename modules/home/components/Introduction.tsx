@@ -1,5 +1,9 @@
 import { useLocale, useTranslations } from "next-intl";
-import { HiOutlineDownload as DownloadIcon } from "react-icons/hi";
+import {
+  HiOutlineDownload as DownloadIcon,
+  HiOutlineMail as MailIcon,
+} from "react-icons/hi";
+import { CONTACT_EMAIL } from "@/common/constants/socials";
 import AnimatedBanner from "@/common/components/elements/AnimatedBanner";
 
 const Introduction = () => {
@@ -30,7 +34,7 @@ const Introduction = () => {
             ))}
           </div>
 
-          <div className="pt-1">
+          <div className="flex flex-wrap items-center gap-3 pt-1">
             <a
               href="/cv/Muhammad-Arifin-CV.pdf"
               download="Muhammad-Arifin-CV.pdf"
@@ -38,6 +42,14 @@ const Introduction = () => {
             >
               <DownloadIcon size={17} />
               <span>{isId ? "Unduh CV" : "Download CV"}</span>
+            </a>
+
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="inline-flex items-center gap-2 rounded-xl border border-neutral-300 bg-neutral-100/80 px-4 py-2 text-sm font-semibold text-neutral-800 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:text-neutral-950 dark:border-neutral-700 dark:bg-neutral-900/70 dark:text-neutral-100 dark:hover:border-primary dark:hover:text-primary"
+            >
+              <MailIcon size={17} />
+              <span>{isId ? "Hubungi Saya" : "Contact Me"}</span>
             </a>
           </div>
         </div>

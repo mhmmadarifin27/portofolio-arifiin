@@ -14,7 +14,11 @@ import {
 } from "react-icons/hi";
 
 import { Link } from "@/i18n/navigation";
-import { SOCIAL_PROFILES, SocialKey } from "@/common/constants/socials";
+import {
+  CONTACT_EMAIL,
+  SOCIAL_PROFILES,
+  SocialKey,
+} from "@/common/constants/socials";
 import FlipAvatar from "../../elements/FlipAvatar";
 import AnimatedBanner from "../../elements/AnimatedBanner";
 
@@ -86,8 +90,8 @@ const MobileProfileBanner = () => {
           {tHome("resume.paragraph_1")}
         </p>
 
-        {/* Download CV Button */}
-        <div className="mt-4 flex justify-center">
+        {/* Download CV & Contact Buttons */}
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
           <a
             href="/cv/Muhammad-Arifin-CV.pdf"
             download="Muhammad-Arifin-CV.pdf"
@@ -95,6 +99,14 @@ const MobileProfileBanner = () => {
           >
             <DownloadIcon size={16} />
             <span>{isId ? "Unduh CV" : "Download CV"}</span>
+          </a>
+
+          <a
+            href={`mailto:${CONTACT_EMAIL}`}
+            className="inline-flex items-center gap-2 rounded-xl border border-neutral-300 bg-neutral-100/80 px-4 py-2 text-xs font-semibold text-neutral-800 transition-all duration-200 hover:border-primary hover:text-neutral-950 dark:border-neutral-700 dark:bg-neutral-900/70 dark:text-neutral-100 dark:hover:border-primary dark:hover:text-primary"
+          >
+            <MailIcon size={16} />
+            <span>{isId ? "Hubungi Saya" : "Contact Me"}</span>
           </a>
         </div>
       </div>

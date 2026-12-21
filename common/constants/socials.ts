@@ -26,8 +26,8 @@ export const SOCIAL_PROFILES: SocialProfileItem[] = [
   {
     key: "linkedin",
     name: "LinkedIn",
-    handle: "in/arifin27",
-    href: "https://www.linkedin.com/in/arifin27/",
+    handle: "in/muhammadaarifin",
+    href: "https://www.linkedin.com/in/muhammadaarifin/",
     taglineId: "Koneksi profesional",
     taglineEn: "Professional network",
     accentGlow: "group-hover:border-sky-400/70",
