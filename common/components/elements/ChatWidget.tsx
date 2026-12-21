@@ -13,6 +13,7 @@ import {
 import BatmanMascot from "./BatmanMascot";
 
 const SESSION_TOKEN_LIMIT = 8000;
+const AUTO_PEEK_KEY = "chat-auto-peek-shown";
 
 interface TokenUsage {
   promptTokens: number;
@@ -52,6 +53,47 @@ const ChatWidget = () => {
     total: 0,
   });
   const scrollRef = useRef<HTMLDivElement | null>(null);
+  const autoCloseTimerRef = useRef<number | null>(null);
+  const userInteractedRef = useRef(false);
+
+  const cancelAutoClose = () => {
+    userInteractedRef.current = true;
+    if (autoCloseTimerRef.current !== null) {
+      window.clearTimeout(autoCloseTimerRef.current);
+      autoCloseTimerRef.current = null;
+    }
+  };
+
+  // Auto-open once on desktop (xl) for 6 seconds unless the visitor interacts
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.innerWidth < 1280) return;
+
+    try {
+      if (window.sessionStorage.getItem(AUTO_PEEK_KEY) === "true") return;
+      window.sessionStorage.setItem(AUTO_PEEK_KEY, "true");
+    } catch {
+      return;
+    }
+
+    const openTimer = window.setTimeout(() => {
+      if (userInteractedRef.current) return;
+      setIsOpen(true);
+      autoCloseTimerRef.current = window.setTimeout(() => {
+        if (!userInteractedRef.current) {
+          setIsOpen(false);
+        }
+      }, 6000);
+    }, 1200);
+
+    return () => {
+      window.clearTimeout(openTimer);
+      if (autoCloseTimerRef.current !== null) {
+        window.clearTimeout(autoCloseTimerRef.current);
+        autoCloseTimerRef.current = null;
+      }
+    };
+  }, []);
 
   const greeting = isId
     ? "Halo! Ada yang ingin ditanyakan seputar proyek, keahlian, pengalaman, atau cara menghubungi Muhammad Arifin?"
@@ -168,7 +210,10 @@ const ChatWidget = () => {
       {/* Desktop: Batman Mascot itself acts as the AI launcher */}
       <BatmanMascot
         isChatOpen={isOpen}
-        onToggleChat={() => setIsOpen((prev) => !prev)}
+        onToggleChat={() => {
+          cancelAutoClose();
+          setIsOpen((prev) => !prev);
+        }}
       />
 
       {/* Chat Dialog + Mobile/Tablet Mini Batman FAB */}
@@ -180,19 +225,22 @@ const ChatWidget = () => {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 12, scale: 0.96 }}
               transition={{ duration: 0.18 }}
+              onMouseEnter={cancelAutoClose}
+              onPointerDown={cancelAutoClose}
+              onFocus={cancelAutoClose}
               className="pointer-events-auto relative mb-3 w-[calc(100vw-2rem)] max-w-[350px]"
               role="dialog"
-              aria-label={isId ? "Tanya Batman" : "Ask Batman"}
+              aria-label="Chat"
             >
             <div className="relative flex h-[430px] max-h-[72vh] w-full flex-col overflow-hidden rounded-2xl border border-neutral-300/90 bg-light/95 shadow-2xl backdrop-blur-xl dark:border-neutral-800 dark:bg-neutral-950/95">
             {/* Header */}
             <div className="flex items-center justify-between border-b border-neutral-200 px-3.5 py-2.5 dark:border-neutral-800">
               <div>
                 <h3 className="text-sm font-bold leading-tight text-neutral-900 dark:text-neutral-50">
-                  {isId ? "Tanya Batman" : "Ask Batman"}
+                  Chat
                 </h3>
                 <p className="text-[10px] text-neutral-500 dark:text-neutral-400">
-                  {isId ? "Info Proyek & Karier" : "Projects & Career Guide"}
+                  {isId ? "Info Portofolio" : "Portfolio Info"}
                 </p>
               </div>
 

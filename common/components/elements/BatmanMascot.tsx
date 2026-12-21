@@ -5,17 +5,17 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useLocale } from "next-intl";
 
 const QUOTES_ID = [
-  "Klik aku untuk tanya soal Arifin! 💬",
-  "Aku Batman-nya Arifin! 🦇",
+  "Ada yang ingin ditanyakan? 💬",
   "Tanya proyek & skill di sini ⚡",
+  "Klik untuk membuka chat",
   "Salam dari Palembang! 🇮🇩",
 ];
 
 const QUOTES_EN = [
-  "Click me to ask about Arifin! 💬",
-  "Arifin's Bat-Guide! 🦇",
+  "Have a question? 💬",
   "Ask about projects & skills ⚡",
-  "Click me to chat! ✨",
+  "Click to open chat",
+  "Scroll down to explore!",
 ];
 
 interface BatmanMascotProps {
@@ -78,7 +78,7 @@ const BatmanMascot: React.FC<BatmanMascotProps> = ({
       {/* Interactive Hovering Chibi Batman Mascot */}
       <motion.button
         type="button"
-        aria-label={isChatOpen ? "Tutup Arifin AI" : "Buka Arifin AI"}
+        aria-label={isChatOpen ? "Close chat" : "Open chat"}
         onClick={handleClick}
         onMouseEnter={() => {
           if (!isChatOpen) setShowBubble(true);
