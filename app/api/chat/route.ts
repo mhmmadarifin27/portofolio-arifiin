@@ -8,6 +8,32 @@ interface ChatMessageInput {
 
 const GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions";
 const FALLBACK_MODEL = "llama-3.3-70b-versatile";
+const RATE_LIMIT_WINDOW_MS = 60_000;
+const RATE_LIMIT_MAX_REQUESTS = 15;
+
+const rateLimitMap = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const timestamps = (rateLimitMap.get(ip) ?? []).filter(
+    (ts) => now - ts < RATE_LIMIT_WINDOW_MS,
+  );
+  if (timestamps.length >= RATE_LIMIT_MAX_REQUESTS) {
+    rateLimitMap.set(ip, timestamps);
+    return true;
+  }
+  timestamps.push(now);
+  rateLimitMap.set(ip, timestamps);
+
+  // Periodically prune stale IPs to bound memory
+  if (rateLimitMap.size > 500) {
+    for (const [key, list] of rateLimitMap.entries()) {
+      const fresh = list.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
+      if (fresh.length === 0) rateLimitMap.delete(key);
+    }
+  }
+  return false;
+}
 
 async function callGroq(
   apiKey: string,
@@ -31,6 +57,19 @@ async function callGroq(
 
 export async function POST(req: Request) {
   try {
+    const forwarded = req.headers.get("x-forwarded-for");
+    const clientIp =
+      forwarded?.split(",")[0]?.trim() ||
+      req.headers.get("x-real-ip") ||
+      "unknown";
+
+    if (isRateLimited(clientIp)) {
+      return NextResponse.json(
+        { error: "Too many requests. Please wait a minute and try again." },
+        { status: 429 },
+      );
+    }
+
     const apiKey = process.env.GROQ_API_KEY;
     if (!apiKey) {
       return NextResponse.json(
@@ -81,8 +120,9 @@ export async function POST(req: Request) {
 
     if (!res.ok) {
       const errText = await res.text().catch(() => "");
+      console.error("[api/chat] Groq error:", res.status, errText);
       return NextResponse.json(
-        { error: "Failed to get response from Groq.", detail: errText },
+        { error: "Failed to get response from AI service." },
         { status: 502 },
       );
     }
