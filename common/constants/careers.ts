@@ -51,6 +51,11 @@ export const CAREERS: CareerProps[] = [
         caption: "Internal information system development at RSKM IT unit",
         caption_id: "Pengembangan sistem informasi internal di ruang IT RSKM",
       },
+      {
+        src: "/images/careers/docs/rskm-team.jpg",
+        caption: "Internship team & mentor at RS Khusus Mata Provinsi Sumatera Selatan",
+        caption_id: "Kebersamaan tim magang bersama pembimbing di RSKM Provinsi Sumatera Selatan",
+      },
     ],
     isShow: true,
   },

@@ -16,7 +16,7 @@ import {
 } from "react-icons/hi2";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLocale } from "next-intl";
-import { differenceInMonths, differenceInYears, format } from "date-fns";
+import { differenceInMonths, format } from "date-fns";
 
 import SpotlightCard from "@/common/components/elements/SpotlightCard";
 import { CareerDocItem, CareerProps } from "@/common/types/careers";
@@ -60,8 +60,9 @@ const CareerCard = ({
   const startDate = new Date(start_date);
   const endDate = end_date ? new Date(end_date) : new Date();
 
-  const durationYears = differenceInYears(endDate, startDate);
-  const durationMonths = differenceInMonths(endDate, startDate) % 12;
+  const totalMonths = Math.max(1, differenceInMonths(endDate, startDate) + 1);
+  const durationYears = Math.floor(totalMonths / 12);
+  const durationMonths = totalMonths % 12;
 
   const yearText =
     locale === "en" ? `year${durationYears > 1 ? "s" : ""}` : "tahun";
