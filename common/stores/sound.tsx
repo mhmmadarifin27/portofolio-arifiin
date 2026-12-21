@@ -10,9 +10,8 @@ import React, {
   useSyncExternalStore,
 } from "react";
 
+// Pre-trimmed 50s loop (original 20s-70s) with ID3 stripped for zero-seek instant playback
 const BGM_SRC = "/audio/bgm.mp3";
-const BGM_START_SECONDS = 20;
-const BGM_LOOP_END_SECONDS = 70;
 const BGM_VOLUME = 0.65;
 const BGM_STORAGE_KEY = "bgm-playing";
 
@@ -32,41 +31,23 @@ const bgmListeners = new Set<() => void>();
 
 // Module-level singleton Audio instance so locale switches never interrupt playback
 let sharedBgmAudio: HTMLAudioElement | null = null;
-let sharedAudioInitialized = false;
 
 function getSharedBgmAudio(): HTMLAudioElement | null {
   if (typeof window === "undefined") return null;
   if (!sharedBgmAudio) {
     const audio = new Audio(BGM_SRC);
     audio.volume = BGM_VOLUME;
+    audio.loop = true;
     audio.preload = "auto";
-
-    audio.addEventListener("loadedmetadata", () => {
-      if (!sharedAudioInitialized && audio.currentTime < BGM_START_SECONDS) {
-        audio.currentTime = BGM_START_SECONDS;
-        sharedAudioInitialized = true;
-      }
-    });
-
-    audio.addEventListener("timeupdate", () => {
-      if (audio.currentTime >= BGM_LOOP_END_SECONDS) {
-        audio.currentTime = BGM_START_SECONDS;
-        if (readBgmPlaying()) {
-          audio.play().catch(() => {});
-        }
-      }
-    });
-
-    audio.addEventListener("ended", () => {
-      audio.currentTime = BGM_START_SECONDS;
-      if (readBgmPlaying()) {
-        audio.play().catch(() => {});
-      }
-    });
-
+    audio.load();
     sharedBgmAudio = audio;
   }
   return sharedBgmAudio;
+}
+
+// Start buffering immediately on client module load for instant first-tap response
+if (typeof window !== "undefined") {
+  getSharedBgmAudio();
 }
 
 function readBgmPlaying(): boolean {
@@ -150,7 +131,13 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
     audio.volume = BGM_VOLUME;
 
     let unlockCleanup: (() => void) | undefined;
-    const gestureEvents = ["click", "touchend", "pointerdown", "keydown"] as const;
+    const gestureEvents = [
+      "touchstart",
+      "pointerdown",
+      "click",
+      "touchend",
+      "keydown",
+    ] as const;
 
     const removeGestureListeners = () => {
       gestureEvents.forEach((evt) =>
@@ -162,14 +149,6 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
       if (!readBgmPlaying() || !audio.paused) {
         removeGestureListeners();
         return;
-      }
-      if (
-        !sharedAudioInitialized &&
-        audio.readyState >= 1 &&
-        audio.currentTime < BGM_START_SECONDS
-      ) {
-        audio.currentTime = BGM_START_SECONDS;
-        sharedAudioInitialized = true;
       }
       audio
         .play()
@@ -217,14 +196,6 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
     const audio = getSharedBgmAudio();
     if (audio) {
       if (next) {
-        if (
-          !sharedAudioInitialized &&
-          audio.readyState >= 1 &&
-          audio.currentTime < BGM_START_SECONDS
-        ) {
-          audio.currentTime = BGM_START_SECONDS;
-          sharedAudioInitialized = true;
-        }
         audio.play().catch(() => {});
       } else {
         audio.pause();
