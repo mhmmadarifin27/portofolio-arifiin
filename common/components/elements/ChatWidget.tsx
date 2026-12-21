@@ -395,7 +395,7 @@ const ChatWidget = () => {
                   isId ? "Tanya tentang Arifin..." : "Ask about Arifin..."
                 }
                 disabled={isLoading}
-                className="flex-1 rounded-xl border border-neutral-300 bg-light px-3 py-2 text-xs text-neutral-900 outline-none focus:border-primary dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
+                className="flex-1 rounded-xl border border-neutral-300 bg-light px-3 py-2 text-base text-neutral-900 outline-none focus:border-primary dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 sm:text-xs"
               />
               <button
                 type="submit"

@@ -85,7 +85,7 @@ const ContactForm = () => {
               type="text"
               placeholder={isId ? "Nama kamu" : "Your name"}
               {...register("name", { required: true })}
-              className="w-full rounded-xl border border-neutral-300/90 bg-light/90 px-4 py-2.5 text-sm text-neutral-900 outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-neutral-700/80 dark:bg-neutral-950/70 dark:text-neutral-100"
+              className="w-full rounded-xl border border-neutral-300/90 bg-light/90 px-4 py-2.5 text-base text-neutral-900 outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-neutral-700/80 dark:bg-neutral-950/70 dark:text-neutral-100 sm:text-sm"
             />
             {errors.name && (
               <p className="text-[11px] text-red-400">
@@ -109,7 +109,7 @@ const ContactForm = () => {
                 required: true,
                 pattern: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
               })}
-              className="w-full rounded-xl border border-neutral-300/90 bg-light/90 px-4 py-2.5 text-sm text-neutral-900 outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-neutral-700/80 dark:bg-neutral-950/70 dark:text-neutral-100"
+              className="w-full rounded-xl border border-neutral-300/90 bg-light/90 px-4 py-2.5 text-base text-neutral-900 outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-neutral-700/80 dark:bg-neutral-950/70 dark:text-neutral-100 sm:text-sm"
             />
             {errors.email && (
               <p className="text-[11px] text-red-400">
@@ -135,7 +135,7 @@ const ContactForm = () => {
                 : "Tell me briefly about your project, timeline, or question..."
             }
             {...register("message", { required: true })}
-            className="w-full resize-none rounded-xl border border-neutral-300/90 bg-light/90 px-4 py-3 text-sm text-neutral-900 outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-neutral-700/80 dark:bg-neutral-950/70 dark:text-neutral-100"
+            className="w-full resize-none rounded-xl border border-neutral-300/90 bg-light/90 px-4 py-3 text-base text-neutral-900 outline-none transition-all focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-neutral-700/80 dark:bg-neutral-950/70 dark:text-neutral-100 sm:text-sm"
           />
           {errors.message && (
             <p className="text-[11px] text-red-400">

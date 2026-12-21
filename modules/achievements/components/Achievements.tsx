@@ -94,7 +94,7 @@ const Achievements = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={isId ? "Cari sertifikat..." : "Search certificates..."}
-            className="w-full rounded-full border border-neutral-300/80 bg-light py-1.5 pl-9 pr-8 text-xs text-neutral-900 outline-none transition-colors focus:border-primary dark:border-neutral-700 dark:bg-neutral-950/70 dark:text-neutral-100"
+            className="w-full rounded-full border border-neutral-300/80 bg-light py-1.5 pl-9 pr-8 text-base text-neutral-900 outline-none transition-colors focus:border-primary dark:border-neutral-700 dark:bg-neutral-950/70 dark:text-neutral-100 sm:text-xs"
           />
           {searchQuery && (
             <button
