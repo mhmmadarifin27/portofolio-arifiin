@@ -56,9 +56,7 @@ const AnimatedBanner: React.FC<AnimatedBannerProps> = ({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const prefersReducedMotion = false;
 
     const pixelScale = 3;
     let vw = 0;
