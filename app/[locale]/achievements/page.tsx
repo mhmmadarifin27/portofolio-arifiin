@@ -16,7 +16,7 @@ export async function generateMetadata({
 }: AchievementsPageProps): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "AchievementsPage" });
-  const domain = process.env.DOMAIN || "http://localhost:3000";
+  const domain = process.env.DOMAIN || "https://muhammadarifin.web.id";
 
   return {
     title: `${t("title")} ${METADATA.exTitle}`,

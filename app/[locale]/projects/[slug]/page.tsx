@@ -49,7 +49,7 @@ export const generateMetadata = async ({
   const displayTitle = isId && project.title_id ? project.title_id : project.title;
   const displayDesc =
     isId && project.description_id ? project.description_id : project.description;
-  const domain = process.env.DOMAIN || "http://localhost:3000";
+  const domain = process.env.DOMAIN || "https://muhammadarifin.web.id";
 
   return {
     title: `${displayTitle} ${METADATA.exTitle}`,

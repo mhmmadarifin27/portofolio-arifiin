@@ -50,11 +50,7 @@ const CustomCursor: React.FC = () => {
   useEffect(() => {
     const checkEnabled = () => {
       const isDesktopWidth = window.innerWidth >= 1024;
-      const prefersReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-
-      const shouldEnable = isDesktopWidth && !prefersReducedMotion;
+      const shouldEnable = isDesktopWidth;
 
       setEnabled(shouldEnable);
       if (shouldEnable) {

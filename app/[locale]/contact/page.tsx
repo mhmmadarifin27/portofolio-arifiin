@@ -10,7 +10,7 @@ type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "ContactPage" });
-  const domain = process.env.DOMAIN || "http://localhost:3000";
+  const domain = process.env.DOMAIN || "https://muhammadarifin.web.id";
   return {
     title: `${t("title")} ${METADATA.exTitle}`,
     description: t("description"),
