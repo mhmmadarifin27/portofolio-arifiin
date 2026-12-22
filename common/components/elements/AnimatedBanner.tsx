@@ -42,9 +42,11 @@ const AnimatedBanner: React.FC<AnimatedBannerProps> = ({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const { theme } = useTheme();
   const themeRef = useRef<ThemeId>(theme);
+  const redrawRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     themeRef.current = theme;
+    redrawRef.current?.();
   }, [theme]);
 
   useEffect(() => {
@@ -62,39 +64,53 @@ const AnimatedBanner: React.FC<AnimatedBannerProps> = ({
     let vw = 0;
     let vh = 0;
     let rafId = 0;
+    const startTime = performance.now();
+
+    const renderFrame = (now: number) => {
+      if (vw <= 0 || vh <= 0) return;
+      ctx.imageSmoothingEnabled = false;
+      const t = prefersReducedMotion ? 0 : (now - startTime) / 1000;
+      const drawer = SCENE_DRAWERS[themeRef.current] ?? SCENE_DRAWERS.dark;
+      drawer({ ctx, vw, vh, t, prefersReducedMotion });
+    };
 
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      const cw = Math.max(1, Math.floor(rect.width));
-      const ch = Math.max(1, Math.floor(rect.height));
-      vw = Math.max(64, Math.ceil(cw / pixelScale));
-      vh = Math.max(32, Math.ceil(ch / pixelScale));
-      canvas.width = vw;
-      canvas.height = vh;
-      ctx.imageSmoothingEnabled = false;
+      if (rect.width < 2 || rect.height < 2) return;
+      const nextVw = Math.max(64, Math.ceil(Math.floor(rect.width) / pixelScale));
+      const nextVh = Math.max(32, Math.ceil(Math.floor(rect.height) / pixelScale));
+      if (canvas.width !== nextVw || canvas.height !== nextVh) {
+        vw = nextVw;
+        vh = nextVh;
+        canvas.width = vw;
+        canvas.height = vh;
+        ctx.imageSmoothingEnabled = false;
+      }
+      // Immediately repaint after any resize so reduced-motion devices never get a cleared blank canvas
+      renderFrame(performance.now());
     };
+
+    redrawRef.current = () => renderFrame(performance.now());
 
     resize();
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
 
-    const startTime = performance.now();
-
     const draw = (now: number) => {
-      const t = prefersReducedMotion ? 0 : (now - startTime) / 1000;
-      const drawer = SCENE_DRAWERS[themeRef.current];
-      drawer({ ctx, vw, vh, t, prefersReducedMotion });
-
+      renderFrame(now);
       if (!prefersReducedMotion) {
         rafId = requestAnimationFrame(draw);
       }
     };
 
-    rafId = requestAnimationFrame(draw);
+    if (!prefersReducedMotion) {
+      rafId = requestAnimationFrame(draw);
+    }
 
     return () => {
       cancelAnimationFrame(rafId);
       resizeObserver.disconnect();
+      redrawRef.current = null;
     };
   }, [mediaSrc]);
 
