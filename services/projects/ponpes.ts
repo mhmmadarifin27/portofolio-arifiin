@@ -14,8 +14,7 @@ export const ponpesProject: ProjectItem = {
   description_id:
     "Desain UI/UX website desktop dan prototipe interaktif Figma untuk Pondok Pesantren Al-Azhar—mencakup landing page profil pesantren, pendaftaran santri baru (PPDB) 3 langkah dengan unggah dokumen, cek kelulusan, portal berita & artikel, serta dashboard manajemen admin.",
   image: "/images/projects/ponpes/00-cover-ponpes.png",
-  link_demo:
-    "https://www.figma.com/proto/WX8iRND76KttOlyGSpejLS/ui-ponpes?node-id=63-2404&starting-point-node-id=51%3A4664",
+  link_demo: null,
   link_figma: null,
   link_github: null,
   stacks: ["Figma"],

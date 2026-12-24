@@ -41,13 +41,6 @@ const AnimatedBanner: React.FC<AnimatedBannerProps> = ({
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const { theme } = useTheme();
-  const themeRef = useRef<ThemeId>(theme);
-  const redrawRef = useRef<(() => void) | null>(null);
-
-  useEffect(() => {
-    themeRef.current = theme;
-    redrawRef.current?.();
-  }, [theme]);
 
   useEffect(() => {
     if (mediaSrc) return;
@@ -56,61 +49,103 @@ const AnimatedBanner: React.FC<AnimatedBannerProps> = ({
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const prefersReducedMotion = false;
-
     const pixelScale = 3;
     let vw = 0;
     let vh = 0;
+    let lastCssW = 0;
+    let lastCssH = 0;
     let rafId = 0;
+    let disposed = false;
     const startTime = performance.now();
+    const drawer = SCENE_DRAWERS[theme] ?? SCENE_DRAWERS.dark;
 
-    const renderFrame = (now: number) => {
-      if (vw <= 0 || vh <= 0) return;
-      ctx.imageSmoothingEnabled = false;
-      const t = prefersReducedMotion ? 0 : (now - startTime) / 1000;
-      const drawer = SCENE_DRAWERS[themeRef.current] ?? SCENE_DRAWERS.dark;
-      drawer({ ctx, vw, vh, t, prefersReducedMotion });
-    };
-
-    const resize = () => {
+    const ensureSize = (): boolean => {
       const rect = canvas.getBoundingClientRect();
-      if (rect.width < 2 || rect.height < 2) return;
-      const nextVw = Math.max(64, Math.ceil(Math.floor(rect.width) / pixelScale));
-      const nextVh = Math.max(32, Math.ceil(Math.floor(rect.height) / pixelScale));
-      if (canvas.width !== nextVw || canvas.height !== nextVh) {
-        vw = nextVw;
-        vh = nextVh;
-        canvas.width = vw;
-        canvas.height = vh;
+      const cssW = Math.floor(rect.width || canvas.clientWidth);
+      const cssH = Math.floor(rect.height || canvas.clientHeight);
+      if (cssW < 2 || cssH < 2) {
+        vw = 0;
+        vh = 0;
+        return false;
+      }
+
+      const nextVw = Math.max(64, Math.ceil(cssW / pixelScale));
+      const nextVh = Math.max(32, Math.ceil(cssH / pixelScale));
+
+      // Always sync logical dimensions even if the DOM canvas retained its width/height
+      // from a previous mount (React StrictMode, HMR, or bfcache restore).
+      vw = nextVw;
+      vh = nextVh;
+
+      if (
+        cssW !== lastCssW ||
+        cssH !== lastCssH ||
+        canvas.width !== vw ||
+        canvas.height !== vh
+      ) {
+        lastCssW = cssW;
+        lastCssH = cssH;
+        if (canvas.width !== vw) canvas.width = vw;
+        if (canvas.height !== vh) canvas.height = vh;
         ctx.imageSmoothingEnabled = false;
       }
-      // Immediately repaint after any resize so reduced-motion devices never get a cleared blank canvas
-      renderFrame(performance.now());
+      return true;
     };
 
-    redrawRef.current = () => renderFrame(performance.now());
-
-    resize();
-    const resizeObserver = new ResizeObserver(resize);
-    resizeObserver.observe(canvas);
+    const renderFrame = (now: number) => {
+      if (!ensureSize()) return;
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.imageSmoothingEnabled = false;
+      const t = Math.max(0, (now - startTime) / 1000);
+      try {
+        drawer({ ctx, vw, vh, t, prefersReducedMotion: false });
+      } finally {
+        ctx.restore();
+      }
+    };
 
     const draw = (now: number) => {
-      renderFrame(now);
-      if (!prefersReducedMotion) {
+      rafId = 0;
+      if (disposed) return;
+      try {
+        renderFrame(now);
+      } finally {
+        if (!disposed) {
+          rafId = requestAnimationFrame(draw);
+        }
+      }
+    };
+
+    const wake = () => {
+      if (disposed) return;
+      renderFrame(performance.now());
+      if (!rafId) {
         rafId = requestAnimationFrame(draw);
       }
     };
 
-    if (!prefersReducedMotion) {
-      rafId = requestAnimationFrame(draw);
-    }
+    const resizeObserver =
+      typeof ResizeObserver === "function"
+        ? new ResizeObserver(() => wake())
+        : null;
+    resizeObserver?.observe(canvas);
+
+    window.addEventListener("resize", wake, { passive: true });
+    window.addEventListener("pageshow", wake);
+    document.addEventListener("visibilitychange", wake);
+
+    wake();
 
     return () => {
-      cancelAnimationFrame(rafId);
-      resizeObserver.disconnect();
-      redrawRef.current = null;
+      disposed = true;
+      if (rafId) cancelAnimationFrame(rafId);
+      resizeObserver?.disconnect();
+      window.removeEventListener("resize", wake);
+      window.removeEventListener("pageshow", wake);
+      document.removeEventListener("visibilitychange", wake);
     };
-  }, [mediaSrc]);
+  }, [mediaSrc, theme]);
 
   if (mediaSrc) {
     const isVideo = /\.(mp4|webm|ogg)$/i.test(mediaSrc);

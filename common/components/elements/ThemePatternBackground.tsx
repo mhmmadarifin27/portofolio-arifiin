@@ -19,6 +19,7 @@ const ThemePatternBackground: React.FC = () => {
     let height = 0;
     let dpr = 1;
     let rafId = 0;
+    let disposed = false;
 
     // Shared particle arrays for themes that use particles
     interface NodePt {
@@ -73,8 +74,9 @@ const ThemePatternBackground: React.FC = () => {
 
     const resize = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
+      width = window.innerWidth || document.documentElement.clientWidth;
+      height = window.innerHeight || document.documentElement.clientHeight;
+      if (width < 1 || height < 1) return;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -84,11 +86,14 @@ const ThemePatternBackground: React.FC = () => {
     };
 
     resize();
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", resize, { passive: true });
 
     const startTime = performance.now();
 
     const draw = (now: number) => {
+      rafId = 0;
+      if (disposed) return;
+      if (width < 1 || height < 1) resize();
       const t = prefersReducedMotion ? 0 : (now - startTime) / 1000;
       ctx.clearRect(0, 0, width, height);
 
@@ -296,16 +301,28 @@ const ThemePatternBackground: React.FC = () => {
         }
       }
 
-      if (!prefersReducedMotion) {
+      if (!disposed && !prefersReducedMotion) {
         rafId = requestAnimationFrame(draw);
       }
     };
 
+    const onWake = () => {
+      if (disposed) return;
+      if (width < 1 || height < 1) resize();
+      if (!rafId) rafId = requestAnimationFrame(draw);
+    };
+
+    window.addEventListener("pageshow", onWake);
+    document.addEventListener("visibilitychange", onWake);
+
     rafId = requestAnimationFrame(draw);
 
     return () => {
+      disposed = true;
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
+      window.removeEventListener("pageshow", onWake);
+      document.removeEventListener("visibilitychange", onWake);
     };
   }, [theme]);
 

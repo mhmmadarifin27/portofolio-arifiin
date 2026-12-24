@@ -41,21 +41,31 @@ export const THEMES: ThemeMeta[] = [
 const VALID_THEMES = new Set<ThemeId>(THEMES.map((t) => t.id));
 
 const themeListeners = new Set<() => void>();
+let memoryTheme: ThemeId | null = null;
 
 function readStoredTheme(): ThemeId {
   if (typeof window === "undefined") return "dark";
+  if (memoryTheme && VALID_THEMES.has(memoryTheme)) return memoryTheme;
   try {
     const stored = window.localStorage.getItem("theme") as ThemeId | null;
-    return stored && VALID_THEMES.has(stored) ? stored : "dark";
+    if (stored && VALID_THEMES.has(stored)) {
+      memoryTheme = stored;
+      return stored;
+    }
   } catch {
-    return "dark";
+    // ignore storage errors in restricted webviews / private mode
   }
+  return "dark";
 }
 
 function subscribeTheme(callback: () => void) {
   themeListeners.add(callback);
   const onStorage = (e: StorageEvent) => {
-    if (e.key === "theme") callback();
+    if (e.key === "theme") {
+      const next = e.newValue as ThemeId | null;
+      memoryTheme = next && VALID_THEMES.has(next) ? next : "dark";
+      callback();
+    }
   };
   window.addEventListener("storage", onStorage);
   return () => {
@@ -112,6 +122,7 @@ export default function ThemeProviderContext({
     const normalized: ThemeId = VALID_THEMES.has(next as ThemeId)
       ? (next as ThemeId)
       : "dark";
+    memoryTheme = normalized;
     try {
       window.localStorage.setItem("theme", normalized);
     } catch {

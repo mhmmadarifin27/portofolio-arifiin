@@ -14,8 +14,7 @@ export const fitArenaProject: ProjectItem = {
   description_id:
     "Studi kasus desain UI/UX mobile dan prototipe interaktif Figma untuk FitArena—portal layanan publik digital yang menghadirkan transparansi jadwal real-time, reservasi online, pembayaran digital, dan E-Tiket QR untuk fasilitas olahraga milik Pemerintah Kota Palembang & Provinsi Sumatera Selatan.",
   image: "/images/projects/fitarena/00-cover-fitarena.png",
-  link_demo:
-    "https://www.figma.com/proto/6Cp0Dv8u2ba6F8Ev9JQ4mq/Untitled?node-id=0-1&t=QsbfiakWouPbSJzQ-1",
+  link_demo: null,
   link_figma: null,
   link_github: null,
   stacks: ["Figma"],
