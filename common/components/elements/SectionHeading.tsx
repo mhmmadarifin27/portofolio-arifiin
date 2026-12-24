@@ -11,9 +11,9 @@ const SectionHeading = ({
 }: SectionHeadingProps) => {
   return (
     <div
-      className={`flex items-center gap-1.5 text-xl font-medium text-neutral-800 dark:text-neutral-300 ${className}`}
+      className={`flex items-center justify-center gap-2 text-center text-xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100 ${className}`}
     >
-      {icon ? <i>{icon}</i> : null}
+      {icon ? <i className="text-primary">{icon}</i> : null}
       <h2 className="capitalize">{title}</h2>
     </div>
   );

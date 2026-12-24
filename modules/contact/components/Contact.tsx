@@ -19,7 +19,6 @@ import {
   HiOutlineClipboardCopy as CopyIcon,
   HiCheck as CheckIcon,
 } from "react-icons/hi";
-import ContactForm from "./ContactForm";
 
 const SOCIAL_BENTO_ICONS: Partial<Record<SocialKey, React.JSX.Element>> = {
   github: <GithubIcon size={22} />,
@@ -151,9 +150,6 @@ const Contact = () => {
           </motion.a>
         ))}
       </div>
-
-      {/* 3. Sleek Full-Width Message Form Card */}
-      <ContactForm />
     </div>
   );
 };

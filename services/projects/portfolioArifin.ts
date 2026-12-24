@@ -82,7 +82,7 @@ As a Full-Stack Developer & UI/UX Designer, I wanted a personal portfolio that g
 - **Interactive Audio Engine (Click SFX + Singleton BGM):** Crisp Web Audio API click feedback paired with a module-level singleton \`HTMLAudioElement\` (\`sessionStorage\`-synced) so background music plays uninterrupted across locale switches and route transitions.
 - **Modular Project Showcase with Category Filters & Lightbox:** Presents Web, SaaS, Mobile App, UI/UX Design, and E-Commerce case studies with category filtering, Markdown documentation, and a fullscreen image lightbox.
 - **Career Timeline & Work Documentation Gallery:** Expandable experience cards featuring cropped real-world work photos that open in an accessible \`createPortal\` lightbox with \`Esc\` key support.
-- **Contact Hub & Direct Message Form:** Centralized social links (GitHub, LinkedIn, Instagram), 1-click email copy, and a validated \`react-hook-form\` contact form connected to \`/api/email\`.
+- **Contact Hub:** Centralized social links (GitHub, LinkedIn, Instagram), direct email CTA, and 1-click email copy.
 
 ## Architecture & Tech Highlights
 
@@ -104,7 +104,7 @@ Sebagai seorang Full-Stack Developer & UI/UX Designer, saya membutuhkan wadah po
 - **Sistem Audio Interaktif (Click SFX + Singleton BGM):** Efek suara klik halus via Web Audio API dipadukan dengan pemutar musik latar lokal (\`HTMLAudioElement\` singleton + \`sessionStorage\`) yang tetap mengalir mulus tanpa jeda saat pengguna berpindah bahasa maupun halaman.
 - **Etalase Proyek Modular dengan Filter Kategori & Lightbox:** Menampilkan studi kasus Web, SaaS, Mobile App, UI/UX Design, dan E-Commerce lengkap dengan filter kategori, konten Markdown terstruktur, serta galeri *lightbox* layar penuh.
 - **Lini Masa Karier & Galeri Dokumentasi:** Halaman *Tentang* menyajikan perjalanan karier dan pendidikan yang dapat diperluas, lengkap dengan thumbnail dokumentasi kerja nyata yang membuka *portal lightbox* dengan dukungan tombol \`Esc\`.
-- **Halaman Kontak & Formulir Pesan Langsung:** Dilengkapi kartu tautan sosial terpusat (GitHub, LinkedIn, Instagram), tombol salin email 1-klik, serta formulir pesan tervalidasi (\`react-hook-form\`) menuju API Route \`/api/email\`.
+- **Halaman Kontak Terpusat:** Dilengkapi kartu tautan sosial (GitHub, LinkedIn, Instagram), tombol email langsung, serta tombol salin email 1-klik.
 
 ## Arsitektur & Sorotan Teknis
 

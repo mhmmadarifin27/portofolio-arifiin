@@ -9,6 +9,7 @@ import {
   SiHtml5,
   SiJavascript,
   SiNextdotjs,
+  SiNuxt,
   SiNodedotjs,
   SiPrisma,
   SiReact,
@@ -95,7 +96,13 @@ export const STACKS: SkillProps = {
     icon: <SiVuedotjs size={iconSize} />,
     background: "bg-green-400",
     color: "text-green-400",
-    isActive: false,
+    isActive: true,
+  },
+  "Nuxt.js": {
+    icon: <SiNuxt size={iconSize} />,
+    background: "bg-emerald-500",
+    color: "text-emerald-400",
+    isActive: true,
   },
   "React.js": {
     icon: <SiReact size={iconSize} />,

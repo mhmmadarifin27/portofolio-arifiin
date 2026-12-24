@@ -1,0 +1,321 @@
+/* ── Theme-Synced Transparent WebGL Footer (THANK YOU Top Stage) ── */
+.vfoot {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: transparent;
+  color: var(--theme-text, #fafafa);
+  isolation: isolate;
+}
+
+.vfoot-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.85) 16%,
+    #000000 32%,
+    #000000 84%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.85) 16%,
+    #000000 32%,
+    #000000 84%,
+    transparent 100%
+  );
+}
+
+.vfoot-align {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .vfoot-align {
+    padding-right: 6rem;
+  }
+}
+
+.vfoot-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 854px;
+  margin: 0 auto;
+  padding: 0.5rem 1.25rem 6.75rem;
+}
+
+@media (min-width: 1024px) {
+  .vfoot-wrap {
+    padding: 0.65rem 2rem 2.5rem;
+  }
+}
+
+/* ── 1. Giant Interactive Wordmark Stage (Top) ── */
+.vfoot-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(92px, 16vw, 200px);
+  margin-bottom: 2.25rem;
+  user-select: none;
+}
+
+.vfoot-guides {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.vfoot-guides .h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--theme-accent, #fbe400) 42%, transparent) 0%,
+    color-mix(in srgb, var(--theme-text, #fafafa) 10%, transparent) 50%,
+    color-mix(in srgb, var(--theme-accent, #fbe400) 42%, transparent) 100%
+  );
+}
+
+.vfoot-guides .tick {
+  position: absolute;
+  width: 1px;
+  height: 9px;
+  transform: translateY(-50%);
+  background: color-mix(in srgb, var(--theme-accent, #fbe400) 70%, transparent);
+}
+
+.vfoot-guides .lbl {
+  position: absolute;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--theme-text, #fafafa) 52%, transparent);
+}
+
+/* ── 2. Clean Structured Editorial Footer Grid (Below THANK YOU) ── */
+.vfoot-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid color-mix(in srgb, var(--theme-border, #262626) 85%, transparent);
+}
+
+@media (min-width: 640px) {
+  .vfoot-grid {
+    grid-template-columns: minmax(0, 1.35fr) auto;
+    gap: 3rem;
+    align-items: start;
+  }
+}
+
+.vfoot-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.vfoot-brand {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--theme-text, #fafafa);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.vfoot-brand:hover {
+  color: var(--theme-accent, #fbe400);
+}
+
+.vfoot-tagline {
+  max-width: 34ch;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--theme-text, #fafafa) 68%, transparent);
+}
+
+.vfoot-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--theme-text, #fafafa) 58%, transparent);
+}
+
+.vfoot-location-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: var(--theme-accent, #fbe400);
+  box-shadow: 0 0 8px var(--theme-accent, #fbe400);
+}
+
+.vfoot-social-icons {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.vfoot-social-icons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--theme-border, #262626) 95%, transparent);
+  background: color-mix(in srgb, var(--theme-surface, #16161a) 72%, transparent);
+  backdrop-filter: blur(10px);
+  color: color-mix(in srgb, var(--theme-text, #fafafa) 78%, transparent);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.vfoot-social-icons a:hover {
+  border-color: var(--theme-accent, #fbe400);
+  color: var(--theme-accent, #fbe400);
+  transform: translateY(-2px);
+}
+
+.vfoot-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(136px, 1fr));
+  gap: 1.75rem 2rem;
+}
+
+.vfoot-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.vfoot-col-title {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 0.15rem 0.55rem;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--theme-bg, #0c0c0e) 55%, transparent);
+  backdrop-filter: blur(8px);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--theme-text, #fafafa) 78%, transparent);
+}
+
+.vfoot-col ul {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.48rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vfoot-col a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.32rem 0.78rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--theme-border, #262626) 95%, transparent);
+  background: color-mix(in srgb, var(--theme-bg, #0c0c0e) 58%, transparent);
+  backdrop-filter: blur(10px);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: color-mix(in srgb, var(--theme-text, #fafafa) 92%, transparent);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.vfoot-col a:hover {
+  border-color: var(--theme-accent, #fbe400);
+  background: color-mix(in srgb, var(--theme-surface, #16161a) 78%, transparent);
+  color: var(--theme-accent, #fbe400);
+  transform: translateX(3px);
+}
+
+/* ── 3. Clean Bottom Copyright Bar ── */
+.vfoot-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  margin-top: 2.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--theme-border, #262626) 75%, transparent);
+  font-size: 0.76rem;
+  color: color-mix(in srgb, var(--theme-text, #fafafa) 52%, transparent);
+}
+
+.vfoot-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--theme-border, #262626) 90%, transparent);
+  background: color-mix(in srgb, var(--theme-surface, #16161a) 70%, transparent);
+  backdrop-filter: blur(8px);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--theme-text, #fafafa) 78%, transparent);
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.vfoot-top-btn:hover {
+  border-color: var(--theme-accent, #fbe400);
+  color: var(--theme-accent, #fbe400);
+  transform: translateY(-1px);
+}
+
+/* ── Intro Reveal Animation ── */
+.vfoot.intro .vfoot-grid,
+.vfoot.intro .vfoot-bottom {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.vfoot.intro.in .vfoot-grid,
+.vfoot.intro.in .vfoot-bottom {
+  opacity: 1;
+  transform: translateY(0);
+}

@@ -15,26 +15,26 @@ import { PROJECTS_DATA } from "@/services/projects";
 
 const INITIAL_VISIBLE = 4;
 
-type FilterKey = "all" | "web" | "mobile" | "ecommerce" | "uiux";
+type FilterKey = "all" | "web" | "mobile" | "uiux";
 
 const FILTER_OPTIONS: { key: FilterKey; labelEn: string; labelId: string }[] = [
   { key: "all", labelEn: "All Projects", labelId: "Semua Proyek" },
-  { key: "web", labelEn: "Web & SaaS", labelId: "Web & SaaS" },
+  { key: "web", labelEn: "Website", labelId: "Website" },
   { key: "mobile", labelEn: "Mobile App", labelId: "Aplikasi Mobile" },
   { key: "uiux", labelEn: "UI/UX Design", labelId: "Desain UI/UX" },
-  { key: "ecommerce", labelEn: "E-Commerce", labelId: "E-Commerce" },
 ];
 
 const matchesFilter = (item: ProjectItem, filter: FilterKey): boolean => {
   if (filter === "all") return true;
   if (filter === "web") {
     return (
-      item.category === "Web Platform" || item.category === "SaaS / HealthTech"
+      item.category === "Web Platform" ||
+      item.category === "SaaS / HealthTech" ||
+      item.category === "E-Commerce"
     );
   }
   if (filter === "mobile") return item.category === "Mobile App";
   if (filter === "uiux") return item.category === "UI/UX Design";
-  if (filter === "ecommerce") return item.category === "E-Commerce";
   return true;
 };
 
@@ -71,7 +71,7 @@ const Projects = () => {
   return (
     <div className="space-y-6">
       {/* Category Filter Pills */}
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center justify-center gap-2">
         {FILTER_OPTIONS.map((option) => {
           const count = sortedProjects.filter((item) =>
             matchesFilter(item, option.key),
