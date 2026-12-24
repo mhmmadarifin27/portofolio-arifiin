@@ -14,12 +14,14 @@ interface WordmarkProps {
   text?: string;
   beamRgb?: [number, number, number];
   isLight?: boolean;
+  themeKey?: string;
 }
 
 export function Wordmark({
   text = "THANK YOU",
   beamRgb = [251, 228, 0],
   isLight = false,
+  themeKey = "dark",
 }: WordmarkProps) {
   const ref = useRef<HTMLCanvasElement>(null);
   const beamRef = useRef<[number, number, number]>(beamRgb);
@@ -140,18 +142,23 @@ export function Wordmark({
     if ("IntersectionObserver" in window) {
       io = new IntersectionObserver(
         (entries) => {
-          if (entries.some((e) => e.isIntersecting)) { startIntro(); play(); }
-          else pause();
+          if (entries.some((e) => e.isIntersecting)) {
+            startIntro();
+            play();
+          } else {
+            pause();
+            introTriggered = false;
+            introStart = null;
+            footer?.classList.remove("in");
+          }
         },
-        { threshold: 0.05 },
+        { threshold: 0.15 },
       );
       io.observe(c);
     } else {
       startIntro();
       play();
     }
-
-    const introFallback = setTimeout(() => { startIntro(); play(); }, 500);
 
     if ("ResizeObserver" in window) {
       ro = new ResizeObserver(() => {
@@ -179,13 +186,12 @@ export function Wordmark({
       io?.disconnect();
       ro?.disconnect();
       clearTimeout(to);
-      clearTimeout(introFallback);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("pointermove", move);
       document.removeEventListener("pointerleave", leave);
       footer?.classList.remove("intro", "in");
     };
-  }, [text, isLight]);
+  }, [text, isLight, themeKey]);
 
   return (
     <canvas

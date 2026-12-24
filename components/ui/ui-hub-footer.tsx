@@ -153,12 +153,8 @@ export function UIHubFooter({
               text={wordmark}
               beamRgb={palette.beamRgb}
               isLight={palette.isLight}
+              themeKey={theme}
             />
-            <div className="vfoot-guides">
-              <div className="h" />
-              <span className="tick" style={{ left: 0, top: "6%" }} />
-              <span className="tick" style={{ left: "100%", top: "6%" }} />
-            </div>
           </div>
 
           {/* 2. Clean Structured Editorial Footer Grid */}
