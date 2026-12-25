@@ -259,12 +259,12 @@ const CustomCursor: React.FC = () => {
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[9998] h-full w-full"
+        className="pointer-events-none fixed inset-0 z-[99998] h-full w-full"
       />
       <div
         ref={cursorRef}
         aria-hidden="true"
-        className={`pointer-events-none fixed left-0 top-0 z-[9999] transition-opacity duration-150 ${
+        className={`pointer-events-none fixed left-0 top-0 z-[99999] transition-opacity duration-150 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}
       >

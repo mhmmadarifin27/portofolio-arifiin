@@ -15,32 +15,39 @@ export const CAREERS: CareerProps[] = [
     industry: "Healthcare / Government Hospital",
     link: "https://rsmata.sumselprov.go.id/",
     responsibilities: [
-      "Assisted the Planning Division in analyzing operational hospital data and preparing strategic documentation.",
-      "Supported internal digitalization initiatives and information system development across hospital units.",
-      "Provided front-end development and day-to-day IT technical support for staff workflows.",
+      "Designed and built an institutional web profile & self-managed Content Management System (CMS) prototype using Laravel 12 and Tailwind CSS v4.",
+      "Unified public eye-care information—including polyclinic profiles, ophthalmologist schedules, inpatient bed availability, eye-health education, digital library, and patient feedback—into a fast, responsive interface.",
+      "Assisted the Planning Division in analyzing operational hospital data, preparing strategic documentation, and providing day-to-day IT technical support.",
     ],
     responsibilities_id: [
-      "Membantu divisi Perencanaan dalam analisis data operasional rumah sakit serta penyusunan dokumen strategis.",
-      "Mendukung inisiatif digitalisasi internal dan pengembangan sistem informasi di lingkungan rumah sakit.",
-      "Memberikan dukungan pengembangan Front-End serta bantuan teknis IT untuk alur kerja harian staf.",
+      "Merancang dan membangun prototipe sistem web profil sekaligus Content Management System (CMS) mandiri untuk rumah sakit menggunakan Laravel 12 dan Tailwind CSS v4.",
+      "Menyatukan seluruh informasi layanan kesehatan mata—mulai dari profil poliklinik, jadwal dokter spesialis, ketersediaan kamar rawat inap, edukasi kesehatan mata, perpustakaan digital, hingga layanan pengaduan pasien—ke dalam satu antarmuka yang cepat, bersih, dan responsif.",
+      "Membantu divisi Perencanaan dalam analisis data operasional rumah sakit, penyusunan dokumen strategis, serta dukungan teknis IT harian staf.",
     ],
     lessons_learned: [
-      "Gained hands-on experience translating public healthcare operational workflows into structured digital systems.",
-      "Strengthened data analysis, institutional documentation, and cross-unit communication skills.",
+      "Gained hands-on experience translating public eye-care hospital workflows into a modular 10-module CMS with visual accessibility features (A-/A/A+ & High Contrast).",
+      "Strengthened Laravel 12 MVC architecture, dynamic CMS routing, operational data analysis, and cross-unit communication skills.",
     ],
     lessons_learned_id: [
-      "Mendapatkan pengalaman langsung menerjemahkan alur kerja operasional layanan kesehatan ke dalam sistem digital yang terstruktur.",
-      "Mengasah kemampuan analisis data, penyusunan dokumentasi instansi, serta komunikasi lintas divisi.",
+      "Mendapatkan pengalaman langsung menerjemahkan alur kerja layanan rumah sakit khusus mata ke dalam sistem CMS 10 modul yang dilengkapi fitur aksesibilitas penglihatan (A-/A/A+ & Kontras Tinggi).",
+      "Mengasah arsitektur MVC Laravel 12, dynamic CMS routing, analisis data operasional, serta komunikasi lintas divisi.",
     ],
     impact: [
-      "Streamlined operational data reporting and strategic planning documentation for the hospital's Planning Division.",
-      "Accelerated internal digitalization processes to improve daily administrative efficiency.",
+      "Delivered a complete web profile & 10-module CMS prototype uniting hospital services, specialist schedules, bed monitoring, and patient feedback in one modern platform.",
+      "Streamlined operational data reporting and internal digitalization workflows for the hospital's Planning Division and IT unit.",
     ],
     impact_id: [
-      "Mempermudah pelaporan data operasional dan dokumentasi perencanaan strategis bagi divisi Perencanaan rumah sakit.",
-      "Mempercepat proses digitalisasi internal untuk meningkatkan efisiensi administrasi harian.",
+      "Menghasilkan rancangan sistem web profil & CMS mandiri 10 modul yang menyatukan layanan poliklinik, jadwal dokter, ketersediaan kamar, edukasi mata, dan pengaduan pasien dalam satu platform terpadu.",
+      "Mempermudah pelaporan data operasional divisi Perencanaan serta mendukung efisiensi digitalisasi internal rumah sakit.",
     ],
     documentation: [
+      {
+        src: "/images/projects/rskm-sumsel/01-cover-beranda-desktop.png",
+        caption:
+          "RSKM Prov. Sumsel Web Profile & 10-Module CMS Prototype (Laravel 12 & Tailwind CSS v4) unifying polyclinic services, doctor schedules, inpatient bed availability, eye-health education, and patient feedback",
+        caption_id:
+          "Rancangan Sistem Web Profil & CMS Mandiri RSKM Prov. Sumsel (Laravel 12 & Tailwind CSS v4) yang menyatukan profil poliklinik, jadwal dokter spesialis, ketersediaan kamar rawat inap, edukasi kesehatan mata, dan layanan pengaduan pasien",
+      },
       {
         src: "/images/careers/docs/rskm-network.jpg",
         caption: "Network cabling & IT hardware support at RSKM Sumsel",
