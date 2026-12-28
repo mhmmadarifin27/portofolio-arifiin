@@ -14,6 +14,7 @@ import { halalLifestyleProject } from "./halalLifestyle";
 import { sigudaProject } from "./siguda";
 import { sitamaProject } from "./sitama";
 import { rskmPortalProject } from "./rskmPortal";
+import { posyanduTanjungPuleProject } from "./posyanduTanjungPule";
 
 export const PROJECTS_DATA: ProjectItem[] = [
   foodQualityCertificationProject,
@@ -21,6 +22,7 @@ export const PROJECTS_DATA: ProjectItem[] = [
   sigudaProject,
   sitamaProject,
   rskmPortalProject,
+  posyanduTanjungPuleProject,
   posyanduGoProject,
   ponpesCendekiaProject,
   telusuriKostProject,
